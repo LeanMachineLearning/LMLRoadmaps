@@ -894,6 +894,14 @@ targets here:
       `δ`-correct when they stop, a `δ`-correct algorithm being one.
     - Why: one inequality proved under the stronger of two notions of correctness, when the
       algorithm of Identification 5.4 only has the weaker one.
+40. **Experts for the dominated models through separability.** Prerequisite: Identification 5.4,
+    "Experts for the models separable in total variation".
+    - Derive `IdentTask.exists_isExpert_determinesDesignRate_of_absolutelyContinuous`
+      (`Identification/Task/Expert/Dominated.lean`) from the experts for a set of models separable
+      in total variation and the separability of the laws dominated by an s-finite measure on a
+      countably generated space.
+    - Why: one construction proved for the dominated models, when it holds on every set of models
+      separable in total variation, on any observation space.
 
 ## Layer 2: Material Tau Ceti provides
 

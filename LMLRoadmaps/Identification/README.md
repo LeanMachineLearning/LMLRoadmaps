@@ -943,16 +943,32 @@ the alternatives, and conditional domination by any cumulant generating function
      positive `D*`, the algorithm is `δ`-PAC. The proof of [EVR26, Note 49] gives
      `E_θ[τ_δ] ≤ log (1/δ) / (D* - 9η) + C(η)` with a constant `C(η)` of order `exp(Θ(η^{-4}))`;
      no continuity of the optimal proportions is used.
+   - **Sets of measures separable in total variation.** A set `𝒬 : Set (Measure X)` is
+     *separable in total variation* if some countable `D ⊆ 𝒬` has, for every `Q ∈ 𝒬` and every
+     `ε > 0`, some `R ∈ D` with `etvDist Q R < ε` (Mathlib's `etvDist`, with values in `ℝ≥0∞`, so
+     that the predicate has its meaning for sets that contain infinite measures, where `tvDist`
+     vanishes). Prove that the empty set and the countable sets are separable, that a subset of a
+     separable set is separable, and the two links with domination:
+     - a nonempty separable set of probability measures is dominated by one probability measure,
+       the mixture `∑ k, 2⁻¹ ^ (k + 1) • R k` of a dense sequence `R`;
+     - on a countably generated space, the probability measures dominated by an s-finite measure
+       `ρ` form a separable set: their densities with respect to a finite measure equivalent to `ρ`
+       lie in its `L¹`, which is separable.
+   - **Experts for the models separable in total variation** [Ram26, Proposition 3.25(a), for one
+     stream]. On any observation space `𝓨`, let `M'` be a set of models and `D` a countable set of
+     models such that every `θ ∈ M'` and every `ε > 0` have some `θ' ∈ D` whose laws of the arms are
+     all within `ε` of those of `θ` for `etvDist`. Prove that one sequence of experts determines
+     `D*` at every model of `M'`, admissible or not, for every answer. For each model of `D`, each
+     rational radius, each design, each answer and each rational level, take an expert of that
+     answer and design whose value exceeds the level at every model within the radius, when there
+     is one: the integral of a bounded function moves by at most its bound times the distance in
+     total variation.
    - **Experts for the dominated models** [EVR26, Note 55, Lemma 6; Note 49, Lemma 1]. For a
      countably generated `𝓨` and an s-finite measure `ρ a` for each arm, prove that one sequence of
      experts determines `D*` at every model `θ`, admissible or not, with `ν_a(θ) ≪ ρ a` for every
-     arm, for every answer. The experts are the block bets of the EValues roadmap's Layer 6.1
-     ("Block bets for a class of alternatives") for the i.i.d. null of the tables of each shape `s`
-     at the alternatives to each answer, dominated by the finite measure
-     `designLaw (fun a ↦ (ρ a).toFinite) s`; their bets on `m` tables are experts of shape `m • s`
-     (LMLExplore's `designBlockEquiv`), and `designRate_eq_iSup_bipolarRate` gives the supremum.
-     With these experts, the algorithm attains `D*` at every dominated model
-     [EVR26, Note 49, Theorem 3].
+     arm, for every answer. It is the case of the previous bullet for the models dominated by the
+     `ρ a`, which form a set separable in total variation (Generalization 1.40). With these
+     experts, the algorithm attains `D*` at every dominated model [EVR26, Note 49, Theorem 3].
    - **The classes of models on which `D*` is attained** [EVR26, Note 55, Theorem 7]. For every set
      `M'` of admissible models, prove that the following are equivalent:
      - some sequence of experts determines `D*` at every model of `M'` with a single correct
@@ -1371,6 +1387,8 @@ Section 4.6 describes the stack-of-rewards model.
   NeurIPS 2017.
 - [R16] D. Russo, *Simple Bayesian algorithms for best arm identification*, COLT 2016; Operations
   Research 68 (2020).
+- [Ram26] A. Ramdas, *A complete characterization of sequential testability and change
+  detectability in i.i.d. models*, arXiv:2609.05752v2 (Layer 5.4).
 - [SdHMKV20] X. Shang, R. de Heide, P. Ménard, E. Kaufmann and M. Valko, *Fixed-confidence
   guarantees for Bayesian best-arm identification*, AISTATS 2020.
 - [SLM14] M. Soare, A. Lazaric and R. Munos, *Best-arm identification in linear bandits*,

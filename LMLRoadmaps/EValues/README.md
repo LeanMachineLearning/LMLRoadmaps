@@ -609,6 +609,11 @@ of nulls of the literature.
      is the infimum of the relative entropy from `Q` to the countable mixtures of members, with no
      other hypothesis [EVR26, Note 48]; [GdHK24, Theorem 1] (all priors, finiteness assumed) and
      [LRR25, Corollary 4.11] are cases.
+   - **Log-optimal e-variables are numeraires** [LRR25, Proposition 2.4]. For a finite measure `Q`
+     and a null of measures of mass at most one, prove that an e-variable whose expected logarithm
+     under `Q` is at least `maxUtility Q S logUtility`, when that value is finite, is `Q`-almost
+     surely Statlib's `numeraire Q S`. Statlib proves the converse, the log-optimality of the
+     numeraire.
    - **The conditional numeraire.** If `κ` is the conditional law given a statistic `T` under every
      member of `S`, `P.map T ≪ Q.map T` for every `P ∈ S`, and `κ ∘ₘ Q.map T` is in the effective
      null and dominates the probability measure `Q`, then `Q.rnDeriv (κ ∘ₘ Q.map T)` is the
@@ -726,6 +731,20 @@ of nulls of the literature.
        `ofReal_integral_sub_log_integral_exp_le_klDiv`), and the finiteness of the three
        quantities: derive the formula under Slater's condition, with its maximum attained, as a
        corollary.
+     - **When $\mathrm{KL}_{\inf}$ is finite** [EVR26, Note 20, Corollary]. For any set `Φ` of
+       measurable constraints and a probability measure `Q`, prove that a finite
+       `klInf Q (constraintNull Φ)` forces `Q ≪ constraintNull Φ` (Layer 1.2) and the
+       integrability of $\log^+|f|$ under `Q` for every `f ∈ Φ`: for `P` in the null,
+       `(1 + |f|) / (1 + ∫ |f| ∂P)` is an e-variable for `{P}`, whose expected logarithm under `Q`
+       is at most `klDiv Q P`. So for finitely many constraints the dual formula holds whenever
+       $\mathrm{KL}_{\inf}$ is finite. Under the integrability, prove that the three quantities
+       are finite exactly when `Q ≪ constraintNull Φ`, that a bet then attains the supremum, and
+       that otherwise they are `⊤` and no bet attains it, every bet having a finite expected
+       logarithm.
+     - **I.i.d. observations.** When the value is finite, prove that the numeraire of
+       `sampleNull (constraintNull Φ) n` under `Q^{⊗n}` is `Q^{⊗n}`-almost surely the product of
+       `n` copies of an optimal bet: the product is an e-variable for that null, and its expected
+       logarithm `n * klInf Q (constraintNull Φ)` is the value `a n` of Layer 6.1.
    - Derive as corollaries, with no separate proofs: Honda and Takemura's formula for laws on
      `[0, 1]` and on `(-∞, 1]` with one mean constraint [HT15, Proposition 1, Theorem 2], hence the
      $\mathrm K^\pm$ of Identification 1.4 for the laws on `[0, 1]`; the formula for a mean and a

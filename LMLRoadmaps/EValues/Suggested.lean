@@ -294,7 +294,7 @@ def pointwiseClosure {𝓧 : Type*} [MeasurableSpace 𝓧] (S : Set (Measure �
 
 /-- On a countable alphabet, the effective null of `n` i.i.d. observations is the set of the
 measures below a mixture of the products of the members of the pointwise closure (Layer 1.1)
-[EVR26, Note 43, Theorem 2]. -/
+[DS26, Theorem 4.14]. -/
 theorem effectiveSet_sampleNull_eq_of_countable {𝓧 : Type*} [MeasurableSpace 𝓧] [Countable 𝓧]
     [MeasurableSingletonClass 𝓧] {S₁ : Set (Measure 𝓧)} (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P)
     (hS₁_ne : S₁.Nonempty) (n : ℕ) :
@@ -782,13 +782,13 @@ def blockSetFunction {𝓧 : Type*} [MeasurableSpace 𝓧] (P : Measure 𝓧) :
   fun k A ↦ Measure.pi (fun _ : Fin (k + 1) ↦ P) A
 
 /-- The generalized null laws of `S₁`: the closure of the laws of the blocks of its members, for the
-convergence on every set of every block (Layer 6.1, Conventions) [EVR26, Note 43]. -/
+convergence on every set of every block (Layer 6.1, Conventions) [DS26, Definition 4.15]. -/
 def generalizedNullLaws {𝓧 : Type*} [MeasurableSpace 𝓧] (S₁ : Set (Measure 𝓧)) :
     Set ((k : ℕ) → Set (Fin (k + 1) → 𝓧) → ℝ≥0∞) :=
   closure (blockSetFunction '' S₁)
 
 /-- The optimal growth rate is the smallest divergence rate from the alternative to a generalized
-null law, and the smallest value is attained (Layer 6.1) [EVR26, Note 43, Theorem 4]. -/
+null law, and the smallest value is attained (Layer 6.1) [DS26, Theorem 4.16]. -/
 theorem isLeast_iSup_partitionDivergence_generalizedNullLaws {𝓧 : Type*} [MeasurableSpace 𝓧]
     (Q₁ : Measure 𝓧) [IsProbabilityMeasure Q₁] {S₁ : Set (Measure 𝓧)}
     (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) (hS₁_ne : S₁.Nonempty) :
@@ -830,15 +830,16 @@ def seqTauEnvelope (Φ : Measure Ω → EReal) (Q : Measure Ω) : EReal :=
     liminf (fun k ↦ Φ (R k)) atTop
 
 /-- The optimal growth rate is the supremum over `n` of the neighbourhood envelopes of the
-smallest relative entropy to the `n`-sample null, divided by `n` (Layer 6.1) [EVR26, Note 15]. -/
-theorem bipolarRate_eq_iSup_tauEnvelope_div {𝓧 : Type*} [MeasurableSpace 𝓧] (Q₁ : Measure 𝓧)
+smallest relative entropy to the `n`-sample null, divided by `n` (Layer 6.1) [DS26, Theorem 4.3
+(2)]. -/ theorem bipolarRate_eq_iSup_tauEnvelope_div {𝓧 : Type*} [MeasurableSpace 𝓧] (Q₁ : Measure
+𝓧)
     [IsProbabilityMeasure Q₁] (S₁ : Set (Measure 𝓧)) (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) :
     bipolarRate Q₁ S₁ = ⨆ n : ℕ, tauEnvelope (fun R ↦ klInf R (sampleNull S₁ (n + 1)))
       (Measure.pi fun _ : Fin (n + 1) ↦ Q₁) / ((n + 1 : ℕ) : EReal) := by
   sorry
 
 /-- The optimal growth rate is at most the sequential envelope of the smallest relative entropy
-(Layer 6.1) [EVR26, Note 19]. -/
+(Layer 6.1) [DS26, Theorem 4.18]. -/
 theorem bipolarRate_le_seqTauEnvelope {𝓧 : Type*} [MeasurableSpace 𝓧] (Q₁ : Measure 𝓧)
     [IsProbabilityMeasure Q₁] (S₁ : Set (Measure 𝓧)) (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) :
     bipolarRate Q₁ S₁ ≤ seqTauEnvelope (fun R ↦ klInf R S₁) Q₁ := by
@@ -920,7 +921,7 @@ theorem ofReal_kl_div_maxEPower_le_lintegral_min_hittingAfter {𝓧 : Type*} [Me
   sorry
 
 /-- The regret of the numeraire of the `n`-sample null against a mixture of i.i.d. laws
-(Layer 6.1) [EVR26, Note 14, Theorem (1)]. -/
+(Layer 6.1) [DS26, Theorem 5.9]. -/
 theorem maxLogGrowth_le_eintegral_log_numeraire_bind_add {𝓧 : Type*} [MeasurableSpace 𝓧]
     (Q₁ : Measure 𝓧) [IsProbabilityMeasure Q₁] (S₁ : Set (Measure 𝓧))
     (hS₁ : ∀ P ∈ S₁, P univ ≤ 1) (ν : Measure (Measure 𝓧)) [IsProbabilityMeasure ν]
@@ -956,17 +957,17 @@ theorem isEProcess_timeMixture_and_ae_tendsto_log_div {𝓧 : Type*} [Measurable
 
 /-- A process attains the optimal growth rate on a class `𝒬` of alternatives when, under the
 i.i.d. law of every probability measure of `𝒬`, `(1/n) log (E n)` tends to the rate almost surely
-(Layer 6.1) [EVR26, Note 55]. -/
+(Layer 6.1) [DS26, Definition 5.1]. -/
 def AttainsBipolarRate {𝓧 : Type*} [MeasurableSpace 𝓧] (E : ℕ → (ℕ → 𝓧) → ℝ≥0∞)
     (S₁ 𝒬 : Set (Measure 𝓧)) : Prop :=
   ∀ (Q : Measure 𝓧) [IsProbabilityMeasure Q], Q ∈ 𝒬 →
     ∀ᵐ ω ∂Measure.infinitePi (fun _ : ℕ ↦ Q),
       Tendsto (fun n : ℕ ↦ ENNReal.log (E n ω) / (n : EReal)) atTop (𝓝 (bipolarRate Q S₁))
 
-/-- **The classes on which one e-process attains the rate** (Layer 6.1) [EVR26, Note 55,
-Proposition 1]: an e-process at the rate on `𝒬`, sample e-variables at the rate on `𝒬`, and a
-countable family of bounded block bets that determines the rate on `𝒬` exist together. -/
-theorem exists_attainsBipolarRate_tfae {𝓧 : Type*} [MeasurableSpace 𝓧] {S₁ : Set (Measure 𝓧)}
+/-- **The classes on which one e-process attains the rate** (Layer 6.1) [DS26, Proposition 5.2]: an
+e-process at the rate on `𝒬`, sample e-variables at the rate on `𝒬`, and a countable family of
+bounded block bets that determines the rate on `𝒬` exist together. -/ theorem
+exists_attainsBipolarRate_tfae {𝓧 : Type*} [MeasurableSpace 𝓧] {S₁ : Set (Measure 𝓧)}
     (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) (𝒬 : Set (Measure 𝓧)) :
     List.TFAE [
       ∃ E : ℕ → (ℕ → 𝓧) → ℝ≥0∞, IsEProcess E piLT (iidNull S₁) ∧ AttainsBipolarRate E S₁ 𝒬,
@@ -985,7 +986,7 @@ theorem exists_attainsBipolarRate_tfae {𝓧 : Type*} [MeasurableSpace 𝓧] {S�
 /-- From a countable family of bounded block bets with the rate below the supremum of their
 normalized means on a class `𝒬`, one nondecreasing e-process, valid at every random time, attains
 the rate on `𝒬` almost surely and in expectation, and its tests attain the bound on expected
-stopping times (Layers 6.1 and 6.3) [EVR26, Notes 13 and 55]. -/
+stopping times (Layers 6.1 and 6.3) [DS26, Proposition 5.2, last sentence]. -/
 theorem exists_isEProcess_monotone_attainsBipolarRate_of_le_iSup {𝓧 : Type*} [MeasurableSpace 𝓧]
     {S₁ : Set (Measure 𝓧)} (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) {𝒬 : Set (Measure 𝓧)}
     {len : ℕ → ℕ} {g : (i : ℕ) → (Fin (len i) → 𝓧) → ℝ} (hgb : ∀ i, ∃ C, ∀ x, |g i x| ≤ C)

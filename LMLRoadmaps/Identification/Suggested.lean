@@ -504,7 +504,7 @@ def designGrowth (μ : α → Measure 𝓨) (Λ : Set (α → Measure 𝓨)) (x 
 
 namespace IdentTask
 
-/-- `A` is `δ`-correct when it stops (README Conventions) [EVR26, Notes 49 and 55]: on every
+/-- `A` is `δ`-correct when it stops (README Conventions) [DS26, Definition 2.13]: on every
 admissible model, with probability at most `δ`, it stops and outputs an answer that is not
 correct. Nothing is asked when it does not stop. -/
 def IsDeltaCorrectOnStop (task : IdentTask α Θ ℐ 𝓨) (A : IdentAlg Unit α 𝓨 ℐ) (δ : ℝ) : Prop :=
@@ -531,7 +531,7 @@ def altInstances (task : IdentTask α Θ ℐ 𝓨) (i : ℐ) : Set (α → Measu
   (fun θ' a ↦ task.ν θ' a) '' task.alt i
 
 /-- **The lower bound with the rate of the designs**, for algorithms `δ`-correct when they stop
-(README Layers 2.3 and 5.4) [EVR26, Notes 41 and 55]: `kl(δ, 1 - δ) ≤ D* E_θ[τ]`. LMLExplore's
+(README Layers 2.3 and 5.4) [DS26, Corollary 6.8]: `kl(δ, 1 - δ) ≤ D* E_θ[τ]`. LMLExplore's
 `IdentTask.IsDeltaCorrect.klBer_le_designRate_mul_expectedStoppingTime` is the case of
 `δ`-correct algorithms. -/
 theorem IsDeltaCorrectOnStop.klBer_le_designRate_mul_expectedStoppingTime
@@ -545,7 +545,7 @@ theorem IsDeltaCorrectOnStop.klBer_le_designRate_mul_expectedStoppingTime
         (expectedStoppingTime A (Environment.bandit (task.ν θ)) : EReal) :=
   sorry
 
-/-- A sequence of experts (README Layer 5.4) [EVR26, Note 55, Definition 4]: for every `e`, the
+/-- A sequence of experts (README Layer 5.4) [DS26, Section 6.3]: for every `e`, the
 answer `j e`, the block shape `S e ≠ 0` and the bounded measurable function `g e` on the tables of
 the design `S e` form an expert: `exp (g e)` is an e-variable of one table for the laws of the
 arms at every alternative to `j e`. -/
@@ -582,12 +582,12 @@ end IdentTask
 
 /-! ### The algorithm -/
 
-/-- The sampling rule of the algorithm that learns the design (README Layer 5.4) [EVR26, Note 49,
-Section 3], for the block shapes `S e`, the functions `g e` and the integer bounds `c e` of the
-experts: round `t` occupies a window of time fixed in advance, in which every admitted expert
-(`e + |S e| + c e ≤ log₂ t`) reads `t²` fresh blocks to estimate its value, then the admitted
-expert of largest estimate reads `⌊2^t / |S e|⌋` fresh blocks, and a fixed arm fills the window. -/
-def learnDesignAlg (S : ℕ → α → ℕ) (g : (e : ℕ) → ((Σ a, Fin (S e a)) → 𝓨) → ℝ) (c : ℕ → ℕ) :
+/-- The sampling rule of the algorithm that learns the design (README Layer 5.4) [DS26, Theorem
+6.10], for the block shapes `S e`, the functions `g e` and the integer bounds `c e` of the experts:
+round `t` occupies a window of time fixed in advance, in which every admitted expert
+(`e + |S e| + c e ≤ log₂ t`) reads `t²` fresh blocks to estimate its value, then the admitted expert
+of largest estimate reads `⌊2^t / |S e|⌋` fresh blocks, and a fixed arm fills the window. -/ def
+learnDesignAlg (S : ℕ → α → ℕ) (g : (e : ℕ) → ((Σ a, Fin (S e a)) → 𝓨) → ℝ) (c : ℕ → ℕ) :
     Algorithm Unit α 𝓨 :=
   sorry
 
@@ -610,9 +610,8 @@ namespace IdentTask
 variable [Countable ℐ] [MeasurableSingletonClass ℐ] {j : ℕ → ℐ} {S : ℕ → α → ℕ}
   {g : (e : ℕ) → ((Σ a, Fin (S e a)) → 𝓨) → ℝ} {c : ℕ → ℕ} {w : ℐ → ℝ≥0}
 
-/-- **Validity of the algorithm that learns the design** [EVR26, Note 55, Theorem 5; Note 49,
-Theorem 2]: for every sequence of experts, on every model, dominated or not, it is `δ`-correct when
-it stops. -/
+/-- **Validity of the algorithm that learns the design** [DS26, Theorem 6.10 (1)]: for every
+sequence of experts, on every model, dominated or not, it is `δ`-correct when it stops. -/
 theorem isDeltaCorrectOnStop_learnDesign (task : IdentTask α Θ ℐ 𝓨)
     (hg : task.IsExpertSeq j S g) (hc : ∀ e y, |g e y| ≤ c e) (hw : ∀ i, 0 < w i)
     (hw1 : ∑' i, (w i : ℝ≥0∞) ≤ 1) {δ : ℝ} (hδ : δ ∈ Set.Ioo 0 1) :
@@ -620,7 +619,7 @@ theorem isDeltaCorrectOnStop_learnDesign (task : IdentTask α Θ ℐ 𝓨)
   sorry
 
 /-- **The algorithm that learns the design attains `D*` wherever its experts determine it**
-[EVR26, Note 55, Theorem 5; Note 49, Theorem 3]: at every admissible model `θ` with a single
+[DS26, Theorem 6.10 (2)]: at every admissible model `θ` with a single
 correct answer `i`, at which the experts determine `D* > 0`, it stops almost surely; almost surely,
 for every `t > 1 / D*`, `τ_δ ≤ t log (1/δ)` for all small `δ`; and `E_θ[τ_δ] / log (1/δ) → 1 / D*`,
 with `1 / ∞ = 0`. -/
@@ -643,7 +642,7 @@ theorem tendsto_expectedStoppingTime_learnDesign_div_log [Nonempty α]
   sorry
 
 omit [MeasurableSingletonClass ℐ] in
-/-- **Experts for the dominated models** [EVR26, Note 55, Lemma 6; Note 49, Lemma 1]: on a countably
+/-- **Experts for the dominated models** [DS26, Corollary 6.12]: on a countably
 generated observation space, with an s-finite measure `ρ a` for each arm, one sequence of experts
 determines `D*` at every model whose laws are dominated by the `ρ a`, for every answer. -/
 theorem exists_isExpertSeq_determinesDesignRate_of_absolutelyContinuous [Nonempty α] [Nonempty ℐ]
@@ -662,7 +661,7 @@ theorem exists_isExpertSeq_determinesDesignRate_of_countable [Nonempty α] [None
       task.IsExpertSeq j S g ∧ ∀ p ∈ T, task.DeterminesDesignRate j S g p.1 p.2 :=
   sorry
 
-/-- **The classes of models on which `D*` is attained** [EVR26, Note 55, Theorem 7]: one sequence
+/-- **The classes of models on which `D*` is attained** [DS26, Theorem 6.17]: one sequence
 of experts determines `D*` on a set `M'` of admissible models exactly when some algorithms,
 `δ`-correct when they stop, have `limsup_{δ → 0} E_θ[τ_δ] / log (1/δ) ≤ 1 / D*` on `M'`. -/
 theorem exists_isExpertSeq_iff_exists_identAlg_limsup_le (task : IdentTask α Θ ℐ 𝓨)
@@ -707,7 +706,7 @@ def testEnvelope (G : α → Set (𝓨 → ℝ)) (Λ : Set (α → Measure 𝓨)
   ⨆ (F : α → Finset (𝓨 → ℝ)) (q : α → (𝓨 → ℝ) → ℝ) (ε : ℝ) (_ : ∀ a, ↑(F a) ⊆ G a)
     (_ : IsTestBoxAround F q ε μ), ⨅ κ ∈ testBox F q ε, weightedKLInf Λ x κ
 
-/-- **The lower bound on the growth of the designs** [EVR26, Note 55, Proposition 8; Csi84]:
+/-- **The lower bound on the growth of the designs** [DS26, Proposition 6.18; Csi84]:
 `Ψ^G_x(μ) ≤ D̄(x)` for test functions integrable under the instances of `Λ`, bounded or not. -/
 theorem testEnvelope_le_designGrowth {G : α → Set (𝓨 → ℝ)} {Λ : Set (α → Measure 𝓨)}
     {μ : α → Measure 𝓨} (hΛ : ∀ ν ∈ Λ, ∀ a, IsProbabilityMeasure (ν a))
@@ -718,7 +717,7 @@ theorem testEnvelope_le_designGrowth {G : α → Set (𝓨 → ℝ)} {Λ : Set (
 
 namespace IdentTask
 
-/-- **Experts from countably many test functions** [EVR26, Note 55, Proposition 8]: one sequence of
+/-- **Experts from countably many test functions** [DS26, Proposition 6.18]: one sequence of
 experts, depending on the task and the test functions only, determines `D*` at every model and
 answer at which `Ψ^G_w = Ψ_w` against the alternatives for the rational allocations; there
 `D* = 1 / T*` when the answer is the only correct one. -/
@@ -736,7 +735,7 @@ theorem exists_isExpertSeq_determinesDesignRate_of_testEnvelope_eq [Nonempty α]
             (((task.charTime θ)⁻¹ : ℝ≥0∞) : EReal)) :=
   sorry
 
-/-- **Alternatives in a weakly compact set** [EVR26, Note 55, Corollary 9]: on a separable
+/-- **Alternatives in a weakly compact set** [DS26, Corollary 6.19]: on a separable
 pseudo-metrizable observation space with its Borel σ-algebra, one sequence of experts determines
 `D*` at every model and answer whose alternatives have their laws in a weakly compact set `K` with
 the same weighted entropy infima; there `D̄(x) = Ψ_x` and `D* = 1 / T*`. -/
@@ -778,9 +777,9 @@ def unitIntervalBaiTask : IdentTask α (α → ProbabilityMeasure ℝ) α ℝ wh
   isMarkovKernel_ν _ := inferInstance
   correct θ := {a | ∀ b ≠ a, ∫ x, x ∂(θ b : Measure ℝ) < ∫ x, x ∂(θ a : Measure ℝ)}
 
-/-- **`0 < D* = 1 / T* < ∞` for the best arm among the laws on `[0, 1]`** [EVR26, Note 55,
-Corollary 9], at every model, with at least two arms. -/
-theorem designRate_eq_inv_charTime_unitIntervalBaiTask [Nontrivial α]
+/-- **`0 < D* = 1 / T* < ∞` for the best arm among the laws on `[0, 1]`** [DS26, Corollary 6.19], at
+every model, with at least two arms. -/ theorem designRate_eq_inv_charTime_unitIntervalBaiTask
+[Nontrivial α]
     {θ : α → ProbabilityMeasure ℝ} (hθ : θ ∈ (unitIntervalBaiTask (α := α)).M) {i : α}
     (hi : i ∈ (unitIntervalBaiTask (α := α)).correct θ) :
     designRate (fun a ↦ (unitIntervalBaiTask (α := α)).ν θ a)
@@ -789,10 +788,10 @@ theorem designRate_eq_inv_charTime_unitIntervalBaiTask [Nontrivial α]
     (unitIntervalBaiTask (α := α)).charTime θ ≠ 0 ∧ (unitIntervalBaiTask (α := α)).charTime θ ≠ ⊤ :=
   sorry
 
-/-- **One algorithm at `T*` for the best arm among the laws on `[0, 1]`** [EVR26, Note 55,
-Corollary 9]: the algorithm that learns the design, with the experts of the weakly compact
-alternatives, is `δ`-PAC and has `E_θ[τ_δ] / log (1/δ) → T*(θ)` at every model. -/
-theorem exists_isDeltaPAC_tendsto_charTime_unitIntervalBaiTask [Nontrivial α] :
+/-- **One algorithm at `T*` for the best arm among the laws on `[0, 1]`** [DS26, Corollary 6.19]:
+the algorithm that learns the design, with the experts of the weakly compact alternatives, is
+`δ`-PAC and has `E_θ[τ_δ] / log (1/δ) → T*(θ)` at every model. -/ theorem
+exists_isDeltaPAC_tendsto_charTime_unitIntervalBaiTask [Nontrivial α] :
     ∃ A : ℝ → IdentAlg Unit α ℝ α,
       (∀ δ ∈ Set.Ioo (0 : ℝ) 1, (unitIntervalBaiTask (α := α)).IsDeltaPAC (A δ) δ) ∧
       ∀ θ ∈ (unitIntervalBaiTask (α := α)).M,
@@ -802,11 +801,11 @@ theorem exists_isDeltaPAC_tendsto_charTime_unitIntervalBaiTask [Nontrivial α] :
           (𝓝 ((unitIntervalBaiTask (α := α)).charTime θ)) :=
   sorry
 
-/-- **Exponential families, without an algorithm** [EVR26, Note 55, Corollary 10], for any task on
+/-- **Exponential families, without an algorithm** [DS26, Corollary 6.21], for any task on
 vectors of means of per-arm exponential families `(ρ a, T a)` (README Layer 5.4): at a model `θ`
 at which the costs `θ' ↦ D(θ', w, ¬i)` are lower semicontinuous on `∏ a, S a`,
 `D̄(x) = ⨅ λ ∈ ¬i, ∑ a, x a d_a(θ a, λ a)` and `D* = 1 / T*(θ)`. Best arm identification in one
-family is the case of [EVR26, Note 55, Corollary 10]. -/
+family is the case of [DS26, Corollary 6.21]. -/
 theorem designRate_eq_inv_charTime_of_expFamily (task : IdentTask α (α → ℝ) ℐ 𝓨)
     (ρ : α → Measure 𝓨) [∀ a, IsProbabilityMeasure (ρ a)] (T : α → 𝓨 → ℝ)
     (hT : ∀ a, Measurable (T a)) (κ : α → ℝ → Measure 𝓨) [∀ a x, IsProbabilityMeasure (κ a x)]

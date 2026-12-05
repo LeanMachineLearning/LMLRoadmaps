@@ -102,9 +102,9 @@ Outside this roadmap:
   classes (Layer 1.4), their lower bounds (Layer 2.3), the elimination algorithms for
   sub-Gaussian or bounded arms (Layers 7, 8.1–8.2) and the algorithm of Layer 5.4, which attains
   $T^*$ for the best arm among the laws on $[0,1]$, are in scope;
-- the Borel model of [EVR26, Note 55, Counterexample 11], in which no algorithm attains $D^*$ at
+- the Borel model of [DS26, Counterexample A.5], in which no algorithm attains $D^*$ at
   every model, and the one-stream counterexample it is built on
-  [EVR26, Note 55, Counterexample 2]: their proofs rest on an analytic set that is not Borel.
+  [DS26, Counterexample A.4]: their proofs rest on an analytic set that is not Borel.
 
 ## Conventions
 
@@ -157,7 +157,7 @@ Cramér rate function (Layer 1.2), also `ℝ≥0∞`-valued.
 - It is *$\delta$-correct* on a task [DK19] if on every model $\theta\in M$, with probability at
   least $1-\delta$, it stops and outputs a correct answer.
 - It is *$\delta$-PAC* if moreover it stops almost surely on every model of $M$.
-- It is *$\delta$-correct when it stops* [EVR26, Notes 49 and 55] if on every model $\theta\in M$,
+- It is *$\delta$-correct when it stops* [DS26, Definition 2.13] if on every model $\theta\in M$,
   with probability at most $\delta$, it stops and outputs an answer that is not correct for
   $\theta$; nothing is asked when it does not stop. So $\delta$-PAC $\Rightarrow$ $\delta$-correct
   $\Rightarrow$ LML's `IsPAC` at level $\delta$ $\Rightarrow$ $\delta$-correct when it stops, and
@@ -539,7 +539,7 @@ product models with $\mathrm K_{\inf}$ costs [AJG20, JDK23a].
      $\theta$ with a single correct answer and an alternative, at which the algorithm stops almost
      surely, $\mathbb E_\theta[\tau]\ge\mathrm{kl}(\delta,1-\delta)/D^*(\theta)$, with $D^*$ the
      rate of designs for the alternatives of $\theta$ and the Wald inequality with a design of the
-     EValues roadmap's Layer 6.4 [EVR26, Notes 41 and 55]. Layer 5.4 proves it for algorithms
+     EValues roadmap's Layer 6.4 [DS26, Corollary 6.8]. Layer 5.4 proves it for algorithms
      $\delta$-correct when they stop; the case of $\delta$-correct algorithms is LMLExplore's
      `IdentTask.IsDeltaCorrect.klBer_le_designRate_mul_expectedStoppingTime`. $D^*\le1/T^*$, with
      equality on finite alphabets and strict inequality in the instances of EValues 6.4, so that
@@ -891,7 +891,7 @@ the alternatives, and conditional domination by any cumulant generating function
      multiple-answer task with finitely many answers whose costs satisfy either continuity
      hypothesis of Layer 3.3 [DK19, Theorems 10–11, Corollary 12, Lemmas 13–17].
 
-4. **Learning the design** [EVR26, Note 49; Note 55, Section 2]. The tasks have countably many
+4. **Learning the design** [DS26, Sections 6.3, 6.4]. The tasks have countably many
    answers and observations in any measurable space `𝓨`, with no domination and no countable
    generation; their models may have several correct answers, and the guarantees bear on the
    models with a single correct answer. Write `D*(θ, ¬i)` for the rate of the designs of the
@@ -907,7 +907,7 @@ the alternatives, and conditional domination by any cumulant generating function
      stops almost surely. The proof is that of LMLExplore's
      `IdentTask.IsDeltaCorrect.klBer_le_designRate_mul_expectedStoppingTime`, which becomes its
      corollary (Generalization 1.39).
-   - **Experts** [EVR26, Note 55, Definition 4]. An *expert* is a triple `(j, S, g)` of an answer
+   - **Experts** [DS26, Section 6.3]. An *expert* is a triple `(j, S, g)` of an answer
      `j`, a block shape `S : α → ℕ` with `S ≠ 0` and a bounded measurable function `g` on the
      tables `(Σ a, Fin (S a)) → 𝓨` of the design `S`, such that `∫ exp g dλ^(S) ≤ 1` for every
      alternative `λ` to `j`, where `λ^(S)` is LMLExplore's `designLaw` of the laws of the arms at
@@ -917,7 +917,7 @@ the alternatives, and conditional domination by any cumulant generating function
      `D*` at `θ` for the answer `i`* if the values at `θ` of its experts of the answer `i` have
      supremum `D*(θ, ¬i)`. Prove that a countable family of experts, with a zero expert `(i, 1, 0)`
      added (one observation of each arm, `g = 0`), is a sequence of experts with the same values.
-   - **The algorithm** [EVR26, Note 49, Section 3; Note 55, Theorem 5]. Given a sequence of
+   - **The algorithm** [DS26, Theorem 6.10]. Given a sequence of
      experts, integer bounds `c e ≥ sup |g e|` and weights `w j > 0` with `∑' j, w j ≤ 1`, round
      `t` occupies a window of time fixed in advance. Every expert admitted in round `t`
      (`e + |S e| + c e ≤ log₂ t`) reads `t²` fresh blocks of its shape and estimates its value by
@@ -928,7 +928,7 @@ the alternatives, and conditional domination by any cumulant generating function
      such `j` in a fixed order. Construct it as an `IdentAlg` whose sampling rule does not depend
      on `δ`, with its run lemmas. These windows are those of the Lean proof in [EVR26]; the rounds
      of [EVR26, Note 49] have random lengths and estimate from all the records since admission.
-   - **Guarantees** [EVR26, Note 55, Theorem 5; Note 49, Theorems 2 and 3]. Prove that for every
+   - **Guarantees** [DS26, Theorem 6.10]. Prove that for every
      `δ ∈ (0, 1)` the algorithm is `δ`-correct when it stops, at every model, dominated or not:
      each block is fresh given the past, so the product of an answer `j` is a nonnegative
      supermartingale under every alternative to `j`, and Ville's inequality with the weights bounds
@@ -963,13 +963,13 @@ the alternatives, and conditional domination by any cumulant generating function
      answer and design whose value exceeds the level at every model within the radius, when there
      is one: the integral of a bounded function moves by at most its bound times the distance in
      total variation.
-   - **Experts for the dominated models** [EVR26, Note 55, Lemma 6; Note 49, Lemma 1]. For a
+   - **Experts for the dominated models** [DS26, Corollary 6.12]. For a
      countably generated `𝓨` and an s-finite measure `ρ a` for each arm, prove that one sequence of
      experts determines `D*` at every model `θ`, admissible or not, with `ν_a(θ) ≪ ρ a` for every
      arm, for every answer. It is the case of the previous bullet for the models dominated by the
      `ρ a`, which form a set separable in total variation (Generalization 1.40). With these
-     experts, the algorithm attains `D*` at every dominated model [EVR26, Note 49, Theorem 3].
-   - **The classes of models on which `D*` is attained** [EVR26, Note 55, Theorem 7]. For every set
+     experts, the algorithm attains `D*` at every dominated model [DS26, Theorem 6.10 (2)].
+   - **The classes of models on which `D*` is attained** [DS26, Theorem 6.17]. For every set
      `M'` of admissible models, prove that the following are equivalent:
      - some sequence of experts determines `D*` at every model of `M'` with a single correct
        answer, for that answer;
@@ -997,8 +997,8 @@ the alternatives, and conditional domination by any cumulant generating function
      and one algorithm attains it at all the models of any countable set. On an uncountable class
      it may not: in a Borel model with one arm on `[0, 1]² × {0, 1}`, `D* = 1/T* > 0` at every
      model and no family of algorithms `δ`-correct when they stop attains `D*` at every model
-     [EVR26, Note 55, Counterexample 11] (outside this roadmap: Scope).
-   - **Experts from test functions** [EVR26, Note 55, Proposition 8; Csi84]. For each arm `a` let
+     [DS26, Counterexample A.5] (outside this roadmap: Scope).
+   - **Experts from test functions** [DS26, Proposition 6.18; Csi84]. For each arm `a` let
      `G a` be a set of measurable real functions on `𝓨`, bounded or not, the *test functions*. A
      *box* is a set `{κ | ∀ a, ∀ g ∈ F a, g is κ a-integrable and |∫ g dκ a - q a g| ≤ ε}` of
      instances `κ : α → Measure 𝓨` of probability measures, in the model or not, for finite sets
@@ -1028,7 +1028,7 @@ the alternatives, and conditional domination by any cumulant generating function
        the `G a` only, that determines `D*` at every model `θ` for the answer `i` at which
        `Ψ^G_w = Ψ_w`, against the alternatives to `i`, for every allocation `w` with rational
        coordinates. There `D* = 1/T*(θ)` when `i` is the only correct answer of `θ`.
-   - **Alternatives in a weakly compact set** [EVR26, Note 55, Corollary 9]. Let `𝓨` be a separable
+   - **Alternatives in a weakly compact set** [DS26, Corollary 6.19]. Let `𝓨` be a separable
      pseudo-metrizable space with its Borel σ-algebra, and give `α → ProbabilityMeasure 𝓨` the
      product of the topologies of convergence in distribution. Prove that one sequence of experts,
      depending on the task only, determines `D*` at every model `θ` for the answer `i` such that
@@ -1061,7 +1061,7 @@ the alternatives, and conditional domination by any cumulant generating function
        the algorithm with these experts is `δ`-PAC on this task for every `δ ∈ (0, 1)`, with
        `E_θ[τ_δ] / log (1/δ) → T*(θ)` at every model: the lower bound of Layer 2.3 is attained on
        this nonparametric class, by an algorithm that is not explicit.
-   - **Exponential families, without an algorithm** [EVR26, Note 55, Corollary 10]. For a task on
+   - **Exponential families, without an algorithm** [DS26, Corollary 6.21]. For a task on
      vectors of means of per-arm exponential families (the product model of Layer 1.4 with `κ a x`
      the member of mean `x` of `(ρ a, T a)`, for `x` in an open set `S a` of means of the family,
      and admissible models in `∏ a, S a`), take the statistic `T a` as the only test function of
@@ -1074,7 +1074,7 @@ the alternatives, and conditional domination by any cumulant generating function
      members being affine in `T a`. With `S a` all the means of the family, the continuity theorem
      of Layer 3.3 gives the semicontinuity at every admissible model of every task under its
      per-arm hypotheses, which the instances of Layer 1.2 satisfy; best arm identification in one
-     family, the case of [EVR26, Note 55, Corollary 10], has it from LMLExplore's
+     family, the case of [DS26, Corollary 6.21], has it from LMLExplore's
      `continuousWithinAt_altCost_baiTask_restrict`. So `D* = 1/T*`, which EValues 6.4 derives from
      Track-and-Stop (Layer 5.2), holds with no algorithm, for every such task and with `D̄`; and the
      algorithm of this item with these experts attains `T*` at all these models, with no
@@ -1084,7 +1084,7 @@ Generalization: arbitrary tasks, where [GK16] treats best arm identification; th
 designs on any observation space, attained by one algorithm on every class of models on which a
 sequence of experts determines it, dominated or not, with these classes characterized (item 4),
 where Track-and-Stop has exponential families and `T*`; `D* = 1/T*` for every task on per-arm
-exponential families whose costs are lower semicontinuous, where [EVR26, Note 55, Corollary 10]
+exponential families whose costs are lower semicontinuous, where [DS26, Corollary 6.21]
 treats best arm identification in one family.
 
 ## Layer 6: Game-based, Top Two and Frank–Wolfe sampling rules
@@ -1289,7 +1289,7 @@ all runs. Check in particular:
 - **Fixed budget:** the fixed-budget lower bound of Layer 8.4 and the upper bounds of
   Layers 8.1–8.2 agree up to the $\log K$ factors stated.
 - **Learning the design:** with the experts of the dominated models, the algorithm of Layer 5.4
-  attains $D^*$ at every dominated model [EVR26, Note 49, Theorem 3]; for best arm identification
+  attains $D^*$ at every dominated model [DS26, Theorem 6.10 (2)]; for best arm identification
   in one exponential family, the experts of the statistic give $D^*=1/T^*$, which EValues 6.4
   derives from Track-and-Stop; on a finite observation space with all its subsets measurable,
   where $\mathrm{KL}(\mu_a,\cdot)$ is continuous with values in $[0,\infty]$, the bullet on
@@ -1334,6 +1334,8 @@ Section 4.6 describes the stack-of-rewards model.
   games*, NeurIPS 2019.
 - [DMSV20] R. Degenne, P. Ménard, X. Shang and M. Valko, *Gamification of pure exploration for
   linear bandits*, ICML 2020.
+- [DS26] R. Degenne and G. Serré, *The optimal rates of sequential testing and bandit
+  identification*, arXiv:2612.05673v1.
 - [DZ98] A. Dembo and O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed.,
   Springer (1998), Section 2.2 (Cramér's theorem).
 - [dRvEGK14] S. de Rooij, T. van Erven, P. D. Grünwald and W. M. Koolen, *Follow the leader if you

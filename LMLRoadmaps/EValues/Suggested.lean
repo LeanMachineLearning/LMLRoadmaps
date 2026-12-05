@@ -164,6 +164,13 @@ theorem IsPToECalibrator.isEVar_comp {f : ℝ≥0∞ → ℝ≥0∞} (hf : IsPTo
     IsEVar (f ∘ p) S := by
   sorry
 
+/-- A calibrator equal to `x⁻¹` at a point `p ∈ (0, 1]` bets everything on `{p-value ≤ p}`: it is
+`p⁻¹ 𝟙[0, p]` on `(0, ∞]` (Layer 0.2) [VW21, Remark 2.3]. -/
+theorem IsPToECalibrator.eq_indicator_of_eq_inv {f : ℝ≥0∞ → ℝ≥0∞} (hf : IsPToECalibrator f)
+    {p : ℝ≥0∞} (hp0 : 0 < p) (hp1 : p ≤ 1) (hfp : f p = p⁻¹) {x : ℝ≥0∞} (hx : 0 < x) :
+    f x = (Iic p).indicator (fun _ ↦ p⁻¹) x := by
+  sorry
+
 /-- The randomized Markov inequality [RW, Theorem 2.9; RM26, Theorem 1.2]. -/
 theorem measure_le_mul_eq_lintegral_min {P : Measure Ω} [IsProbabilityMeasure P]
     {Y : Ω → ℝ≥0∞} (hY : Measurable Y) {U : Ω → ℝ} (hU : Measurable U)
@@ -343,6 +350,61 @@ theorem partitionDivergence_eq_klIntegral_countablyAdditivePart (R : Measure Ω)
     (hm : m univ ≤ 1) :
     partitionDivergence R ⇑m = klIntegral R (countablyAdditivePart ⇑m) := by
   sorry
+
+section Grow
+
+variable {Θ 𝓨 : Type*} [MeasurableSpace Θ] [MeasurableSpace 𝓨]
+
+/-- The priors on a set `s` of parameters: the probability measures carried by `s` (Layer 1.6). -/
+def priorsOn (s : Set Θ) : Set (Measure Θ) :=
+  {W | IsProbabilityMeasure W ∧ W sᶜ = 0}
+
+/-- The worst-case growth of `E` over the Bayes marginals of a set `𝒲` of priors, with an offset
+`f` (Layer 1.6): GROW for `f = 0`, REGROW when `f θ` is the largest e-power at `κ θ`. -/
+def worstCaseGrowth (κ : Kernel Θ 𝓨) (𝒲 : Set (Measure Θ)) (f : Θ → ℝ) (E : 𝓨 → ℝ≥0∞) :
+    EReal :=
+  ⨅ W ∈ 𝒲, (∫ᵉ y, ENNReal.log (E y) ∂(κ ∘ₘ W) - ((∫ θ, f θ ∂W : ℝ) : EReal))
+
+/-- **GROW and REGROW with an attained joint information projection** (Layer 1.6) [GdHK24,
+Theorem 1 and its generalisations]: the numeraire under the Bayes marginal of a prior that attains
+the joint information projection over a convex set of priors maximizes the worst-case growth among
+all the e-variables for the null. -/
+theorem isGreatest_worstCaseGrowth_numeraire (κ : Kernel Θ 𝓨) [IsMarkovKernel κ] {Θ₀ Θ₁ : Set Θ}
+    (hΘ₀ : MeasurableSet Θ₀) (hΘ₁ : MeasurableSet Θ₁) {𝒲₁ : Set (Measure Θ)}
+    (h𝒲₁ : 𝒲₁ ⊆ priorsOn Θ₁) (h𝒲₁_conv : Convex ℝ≥0∞ 𝒲₁) {f : Θ → ℝ} (hf : Measurable f)
+    (hf_bdd : ∃ C, ∀ θ ∈ Θ₁, |f θ| ≤ C) {W₁ : Measure Θ} (hW₁ : W₁ ∈ 𝒲₁)
+    (h_min : ∀ W ∈ 𝒲₁, maxEPower (κ ∘ₘ W₁) (κ '' Θ₀) - ((∫ θ, f θ ∂W₁ : ℝ) : EReal) ≤
+      maxEPower (κ ∘ₘ W) (κ '' Θ₀) - ((∫ θ, f θ ∂W : ℝ) : EReal))
+    (h_fin : maxEPower (κ ∘ₘ W₁) (κ '' Θ₀) ≠ ⊤)
+    (h_kl : ∀ W ∈ 𝒲₁, klDiv (κ ∘ₘ W) (κ ∘ₘ W₁) ≠ ⊤) :
+    IsGreatest (worstCaseGrowth κ 𝒲₁ f '' {E | IsEVar E (κ '' Θ₀)})
+        (maxEPower (κ ∘ₘ W₁) (κ '' Θ₀) - ((∫ θ, f θ ∂W₁ : ℝ) : EReal)) ∧
+      worstCaseGrowth κ 𝒲₁ f (numeraire (κ ∘ₘ W₁) (κ '' Θ₀)) =
+        maxEPower (κ ∘ₘ W₁) (κ '' Θ₀) - ((∫ θ, f θ ∂W₁ : ℝ) : EReal) := by
+  sorry
+
+/-- **The compensation identity** (Layer 1.6) [CT06, §13.1]: the average divergence from the
+members of a channel to a finite measure `ξ` is the mutual information plus the divergence from
+the Bayes marginal to `ξ`. -/
+theorem lintegral_klDiv_eq_lintegral_klDiv_comp_add (κ : Kernel Θ 𝓨) [IsMarkovKernel κ]
+    (W : Measure Θ) [IsProbabilityMeasure W] (ξ : Measure 𝓨) [IsFiniteMeasure ξ] :
+    ∫⁻ θ, klDiv (κ θ) ξ ∂W = ∫⁻ θ, klDiv (κ θ) (κ ∘ₘ W) ∂W + klDiv (κ ∘ₘ W) ξ := by
+  sorry
+
+/-- **The redundancy–capacity theorem** (Layer 1.6) [CT06, Theorem 13.1.1]: a prior on `s` that
+attains the capacity gives a Bayes marginal at which the worst-case divergence is the capacity, and
+the capacity is the minimax redundancy over the measures of mass at most one. -/
+theorem iInf_iSup_klDiv_eq_capacity (κ : Kernel Θ 𝓨) [IsMarkovKernel κ] {s : Set Θ}
+    (hs : MeasurableSet s) {W : Measure Θ} (hW : W ∈ priorsOn s)
+    (h_cap : ∀ W' ∈ priorsOn s,
+      ∫⁻ θ, klDiv (κ θ) (κ ∘ₘ W') ∂W' ≤ ∫⁻ θ, klDiv (κ θ) (κ ∘ₘ W) ∂W)
+    (h_fin : ∀ θ ∈ s, klDiv (κ θ) (κ ∘ₘ W) ≠ ⊤) :
+    ⨆ θ ∈ s, klDiv (κ θ) (κ ∘ₘ W) = ∫⁻ θ, klDiv (κ θ) (κ ∘ₘ W) ∂W ∧
+      ⨅ (ξ : Measure 𝓨) (_ : ξ univ ≤ 1), ⨆ θ ∈ s, klDiv (κ θ) ξ =
+        ∫⁻ θ, klDiv (κ θ) (κ ∘ₘ W) ∂W := by
+  sorry
+
+end Grow
 
 /-! ## Layer 2: test supermartingales, optional stopping and Ville's inequality -/
 
@@ -945,6 +1007,65 @@ theorem exists_isEProcess_monotone_attainsBipolarRate_of_le_iSup {𝓧 : Type*} 
           (𝓝[>] 0) (𝓝 (bipolarRate Q S₁).toENNReal⁻¹) := by
   sorry
 
+section RateProfiles
+
+variable {𝓧 : Type*} [MeasurableSpace 𝓧]
+
+/-- The lower rate `liminf (1/n) E_Q[log (E n)]` of a process under the i.i.d. law of `Q`
+(Layer 6.1) [Ram26, §3.6]. -/
+def lowerRate (E : ℕ → (ℕ → 𝓧) → ℝ≥0∞) (Q : Measure 𝓧) : EReal :=
+  liminf (fun n : ℕ ↦
+    (∫ᵉ ω, ENNReal.log (E n ω) ∂Measure.infinitePi (fun _ : ℕ ↦ Q)) / (n : EReal)) atTop
+
+/-- A cash-hedged e-process: an e-process for the i.i.d. null, in the filtration `piLT`, with
+values at least `1/2` (Layer 6.1) [Ram26, §3.6]. -/
+def IsCashHedged (S₁ : Set (Measure 𝓧)) (E : ℕ → (ℕ → 𝓧) → ℝ≥0∞) : Prop :=
+  IsEProcess E piLT (iidNull S₁) ∧ ∀ n ω, (2 : ℝ≥0∞)⁻¹ ≤ E n ω
+
+/-- A profile is attainable on `𝒬` when some cash-hedged e-process has at least that lower rate at
+every alternative of `𝒬` (Layer 6.1) [Ram26, §3.6]. -/
+def IsAttainableProfile (S₁ 𝒬 : Set (Measure 𝓧)) (r : Measure 𝓧 → EReal) : Prop :=
+  ∃ E, IsCashHedged S₁ E ∧ ∀ Q ∈ 𝒬, r Q ≤ lowerRate E Q
+
+/-- Attainable profiles are closed under countable suprema (Layer 6.1) [Ram26,
+Proposition 3.27 (i)]. -/
+theorem IsAttainableProfile.iSup {S₁ 𝒬 : Set (Measure 𝓧)} (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P)
+    {r : ℕ → Measure 𝓧 → EReal} (hr : ∀ i, IsAttainableProfile S₁ 𝒬 (r i)) :
+    IsAttainableProfile S₁ 𝒬 (fun Q ↦ ⨆ i, r i Q) := by
+  sorry
+
+end RateProfiles
+
+section BlockGeometry
+
+variable {𝓧 : Type*} [MeasurableSpace 𝓧]
+
+/-- The closure of the convex hull of the block laws `P^{⊗n}`, `P ∈ S`, among the set functions on
+`Fin n → 𝓧` with the topology of the convergence on every set (Layer 6.2, Conventions); on the
+measurable sets, its members are finitely additive probability measures. -/
+def blockHull (S : Set (Measure 𝓧)) (n : ℕ) : Set (Set (Fin n → 𝓧) → ℝ≥0∞) :=
+  closure (convexHull ℝ≥0∞ ((fun P ↦ ⇑(Measure.pi fun _ : Fin n ↦ P)) '' S))
+
+/-- The total-variation distance between two sets of set functions of mass one (Conventions). -/
+def tvDistSets {α : Type*} [MeasurableSpace α] (A B : Set (Set α → ℝ≥0∞)) : ℝ≥0∞ :=
+  ⨅ μ ∈ A, ⨅ ν ∈ B, ⨆ (s : Set α) (_ : MeasurableSet s), (ν s - μ s)
+
+/-- **The fixed-block minimax identity** (Layer 6.2) [Ram26, Proposition 3.8]: the best uniform
+gap of a test of `n` observations between the alternatives `𝒜` and the null is the total-variation
+distance between the closed convex hulls of their block laws, and this distance is attained. -/
+theorem iSup_testGap_eq_tvDistSets_blockHull {S₁ 𝒜 : Set (Measure 𝓧)}
+    (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) (h𝒜 : ∀ Q ∈ 𝒜, IsProbabilityMeasure Q)
+    (hS₁_ne : S₁.Nonempty) (h𝒜_ne : 𝒜.Nonempty) (n : ℕ) :
+    ⨆ (φ : (Fin n → 𝓧) → ℝ≥0∞) (_ : Measurable φ) (_ : φ ≤ 1),
+        ((⨅ Q ∈ 𝒜, ∫⁻ x, φ x ∂Measure.pi fun _ : Fin n ↦ Q) -
+          ⨆ P ∈ S₁, ∫⁻ x, φ x ∂Measure.pi fun _ : Fin n ↦ P) =
+      tvDistSets (blockHull S₁ n) (blockHull 𝒜 n) ∧
+    ∃ μ ∈ blockHull S₁ n, ∃ ν ∈ blockHull 𝒜 n,
+      tvDistSets {μ} {ν} = tvDistSets (blockHull S₁ n) (blockHull 𝒜 n) := by
+  sorry
+
+end BlockGeometry
+
 section Designs
 
 variable {α 𝓨 : Type*} [Fintype α] [MeasurableSpace 𝓨]
@@ -1059,6 +1180,28 @@ theorem eClosure (H : ι → Set (Measure Ω)) (f : Finset ι → Finset ι → 
       ∃ e, IsECollection e H ∧ ∀ ω, 𝓡 ω ⊆ {R | ∀ S, f S R ≤ α * e S ω} := by
   sorry
 
+/-- Positive regression dependence of p-values on a set `N` of hypotheses, in cross-multiplied
+form (Layer 8.3) [BY01; Goe26]: for `i ∈ N` and a measurable upper set `D`, `P (p ∈ D ∣ p i ≤ s)`
+is nondecreasing in `s`. -/
+def IsPRDS (p : ι → Ω → ℝ≥0∞) (P : Measure Ω) (N : Set ι) : Prop :=
+  ∀ i ∈ N, ∀ D : Set (ι → ℝ≥0∞), MeasurableSet D → IsUpperSet D → ∀ ⦃s t : ℝ≥0∞⦄, s ≤ t →
+    P ({ω | (p · ω) ∈ D} ∩ {ω | p i ω ≤ s}) * P {ω | p i ω ≤ t} ≤
+      P ({ω | (p · ω) ∈ D} ∩ {ω | p i ω ≤ t}) * P {ω | p i ω ≤ s}
+
+/-- Positive regression dependence of `ℝ≥0∞`-valued statistics on a set `N` of hypotheses, for
+upper tails (Layer 8.5) [WR22, §3]: for `i ∈ N` and a measurable lower set `D`,
+`P (E ∈ D ∣ t ≤ E i)` is nonincreasing in `t`. -/
+def IsUpperPRDS (E : ι → Ω → ℝ≥0∞) (P : Measure Ω) (N : Set ι) : Prop :=
+  ∀ i ∈ N, ∀ D : Set (ι → ℝ≥0∞), MeasurableSet D → IsLowerSet D → ∀ ⦃s t : ℝ≥0∞⦄, s ≤ t →
+    P ({ω | (E · ω) ∈ D} ∩ {ω | t ≤ E i ω}) * P {ω | s ≤ E i ω} ≤
+      P ({ω | (E · ω) ∈ D} ∩ {ω | s ≤ E i ω}) * P {ω | t ≤ E i ω}
+
+/-- E-values are PRDS exactly when their inverses are PRDS as p-values (Layer 8.5) [WR22,
+Fact 1]. -/
+theorem isUpperPRDS_inv_iff {p : ι → Ω → ℝ≥0∞} {P : Measure Ω} {N : Set ι} :
+    IsUpperPRDS (fun i ω ↦ (p i ω)⁻¹) P N ↔ IsPRDS p P N := by
+  sorry
+
 end MultipleTesting
 
 /-! ## Layer 9: change detection -/
@@ -1075,5 +1218,53 @@ theorem IsEDetector.inv_le_lintegral_hittingAfter {M : ℕ → Ω → ℝ≥0∞
     (α : ℝ≥0∞) :
     α⁻¹ ≤ ∫⁻ ω, ENat.toENNReal (hittingAfter M (Ici α⁻¹) 0 ω) ∂P := by
   sorry
+
+section ARL
+
+variable {𝓧 : Type*} [MeasurableSpace 𝓧]
+
+/-- An alarm: a stopping time of the observations with values in `[1, ∞]` (Layer 9.3). -/
+def IsAlarm (T : (ℕ → 𝓧) → WithTop ℕ) : Prop :=
+  IsStoppingTime piLT T ∧ ∀ ω, 1 ≤ T ω
+
+/-- **Optional-horizon ARL validity** at scale `γ` (Layer 9.3) [Ram26, Definition 4.3]: under
+every pre-change law, the alarm comes before a stopping time `σ` with probability at most
+`E[σ] / γ`. -/
+def IsOptionallyARLValid (S₁ : Set (Measure 𝓧)) (γ : ℝ≥0∞) (T : (ℕ → 𝓧) → WithTop ℕ) : Prop :=
+  IsAlarm T ∧ ∀ P ∈ S₁, ∀ σ : (ℕ → 𝓧) → WithTop ℕ, IsStoppingTime piLT σ →
+    Measure.infinitePi (fun _ : ℕ ↦ P) {ω | T ω ≤ σ ω ∧ T ω < ⊤} ≤
+      (∫⁻ ω, ENat.toENNReal (σ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ P)) / γ
+
+/-- The robust average run length of an alarm (Layer 9.3). -/
+def robustARL (S₁ : Set (Measure 𝓧)) (T : (ℕ → 𝓧) → WithTop ℕ) : ℝ≥0∞ :=
+  ⨅ P ∈ S₁, ∫⁻ ω, ENat.toENNReal (T ω) ∂Measure.infinitePi (fun _ : ℕ ↦ P)
+
+/-- **Fixed-horizon ARL validity** at scale `γ` (Layer 9.3) [Ram26, Definition 4.4]. -/
+def IsFixedHorizonARLValid (S₁ : Set (Measure 𝓧)) (γ : ℝ≥0∞) (T : (ℕ → 𝓧) → WithTop ℕ) :
+    Prop :=
+  IsAlarm T ∧ γ ≤ robustARL S₁ T ∧
+    ∀ n : ℕ, 1 ≤ n → ∀ P ∈ S₁, Measure.infinitePi (fun _ : ℕ ↦ P) {ω | T ω ≤ n} ≤ n / γ
+
+/-- The sequence that starts with `x` and continues with `y`. -/
+def appendSeq {k : ℕ} (x : Fin k → 𝓧) (y : ℕ → 𝓧) : ℕ → 𝓧 :=
+  fun i ↦ if h : i < k then x ⟨i, h⟩ else y (i - k)
+
+/-- **The robust Lorden delay** under the post-change law `Q` (Layer 9.3) [Ram26, (4.6)]: the
+worst conditional expected delay over the pre-change law, the changepoint and the pre-change
+observations. -/
+def lordenDelay (S₁ : Set (Measure 𝓧)) (Q : Measure 𝓧) (T : (ℕ → 𝓧) → WithTop ℕ) : ℝ≥0∞ :=
+  ⨆ P ∈ S₁, ⨆ k : ℕ, essSup (fun x : Fin k → 𝓧 ↦
+    ∫⁻ y, (ENat.toENNReal (T (appendSeq x y)) - k) ∂Measure.infinitePi (fun _ : ℕ ↦ Q))
+    (Measure.pi fun _ : Fin k ↦ P)
+
+/-- **Optional-horizon validity is e-detector representability**, scale by scale (Layer 9.3)
+[Ram26, Proposition 4.5]: the canonical e-detector is `γ * 𝟙{T ≤ t}`. -/
+theorem isOptionallyARLValid_iff_exists_isEDetector (S₁ : Set (Measure 𝓧)) {γ : ℝ≥0∞}
+    (hγ : 1 ≤ γ) {T : (ℕ → 𝓧) → WithTop ℕ} (hT : IsAlarm T) :
+    IsOptionallyARLValid S₁ γ T ↔ ∃ M : ℕ → (ℕ → 𝓧) → ℝ≥0∞,
+      IsEDetector M piLT (iidNull S₁) ∧ (∀ ω, M 0 ω = 0) ∧ ∀ ω, T ω = hittingAfter M (Ici γ) 1 ω := by
+  sorry
+
+end ARL
 
 end LMLRoadmaps.EValues

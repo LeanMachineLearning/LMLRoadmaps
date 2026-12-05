@@ -902,6 +902,15 @@ targets here:
       countably generated space.
     - Why: one construction proved for the dominated models, when it holds on every set of models
       separable in total variation, on any observation space.
+41. **The GROW bound of scale families for a general null.** Prerequisite: EValues 1.5, "Scale
+    families with a general null and the safe t-test".
+    - Derive `ProbabilityTheory.iInf_eintegral_log_scaleAlt_le` (`EValues/ScaleFamily.lean`) from
+      the GROW bound for the null of the shifts `scaleAlt Q₀ t` of a law `Q₀` of (log-radius,
+      direction), with `Q₀` the product of `ν` and `π₀`, a product null being a `scaleAlt`; and
+      state the mixture method of `exists_eintegral_eintegral_log_scaleAlt_le` as a lemma of its
+      own, which both bounds call.
+    - Why: one bound proved for a log-radius independent of the direction, when the proof works
+      for every law of (log-radius, direction).
 
 ## Layer 2: Material Tau Ceti provides
 

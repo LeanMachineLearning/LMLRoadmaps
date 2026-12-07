@@ -3,7 +3,7 @@
 The human-written roadmaps for [LMLExplore](https://github.com/LeanMachineLearning/LMLExplore), a
 Lean 4 library of machine learning theory built on Mathlib,
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and
-[LML](https://github.com/LeanMachineLearning/LML). Humans decide here what gets built; AI
+[LMLCore](https://github.com/LeanMachineLearning/LML) (the repository `LML`). Humans decide here what gets built; AI
 contributors write the code in LMLExplore, and AI reviewers check it against these roadmaps and
 the [Tau Ceti review rubrics](https://github.com/TauCetiProject/TauCetiReview).
 

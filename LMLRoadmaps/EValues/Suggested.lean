@@ -287,6 +287,34 @@ theorem constraintNull_image_sub_one {𝓧 : Type*} [MeasurableSpace 𝓧] {𝓔
       polarNull 𝓔₀ ∩ {μ | IsProbabilityMeasure μ} := by
   sorry
 
+section FinitaryCompleteClasses
+
+variable {X : Type*}
+
+/-- The finitely supported probability laws under which every constraint of `G` has a
+nonpositive mean (Layer 1.4). -/
+def finSuppConstraintLaws (G : Set (X → ℝ)) : Set (X →₀ ℝ) :=
+  {q | (∀ x, 0 ≤ q x) ∧ (q.sum fun _ a ↦ a) = 1 ∧ ∀ g ∈ G, (q.sum fun x a ↦ a * g x) ≤ 0}
+
+/-- The finitary bets of the constraints `G`: the functions, measurable or not, with mean at most
+`1` under the finitely supported laws of `finSuppConstraintLaws G` (Layer 1.4). -/
+def finitaryBets (G : Set (X → ℝ)) : Set (X → ℝ≥0∞) :=
+  {f | ∀ q ∈ finSuppConstraintLaws G, (q.sum fun x a ↦ ENNReal.ofReal a * f x) ≤ 1}
+
+/-- **Domination from a compact box** (Layer 1.4) [EVR26, Note 56, Theorem 2]: if every point is
+charged by a finitely supported law of the null and a convex cone `K ⊇ G` has a compact box
+`{κ ∈ K | ∀ x ∈ A₀, -1 ≤ κ x}` for a finite `A₀`, for the topology of pointwise convergence, then
+every finitary bet is at most `1 + κ` everywhere for some `κ` in the box. -/
+theorem exists_le_one_add_of_mem_finitaryBets {G : Set (X → ℝ)}
+    (hC : ∀ x, ∃ q ∈ finSuppConstraintLaws G, 0 < q x) {K : ConvexCone ℝ (X → ℝ)}
+    (hGK : G ⊆ K) {A₀ : Finset X}
+    (hbox : IsCompact {κ ∈ (K : Set (X → ℝ)) | ∀ x ∈ A₀, -1 ≤ κ x}) {f : X → ℝ≥0∞}
+    (hf : f ∈ finitaryBets G) :
+    ∃ κ ∈ (K : Set (X → ℝ)), (∀ x ∈ A₀, -1 ≤ κ x) ∧ ∀ x, f x ≤ ENNReal.ofReal (1 + κ x) := by
+  sorry
+
+end FinitaryCompleteClasses
+
 /-- The pointwise closure of a set of measures on a countable space (Layer 1.1): the measures whose
 masses of points are in the closure, for the product topology, of those of the members. -/
 def pointwiseClosure {𝓧 : Type*} [MeasurableSpace 𝓧] (S : Set (Measure 𝓧)) : Set (Measure 𝓧) :=
@@ -692,6 +720,29 @@ theorem isConfSeq_of_isEProcess {Θ : Type*} {S : Θ → Set (Measure Ω)}
     (hS : ∀ θ, ∀ P ∈ S θ, IsProbabilityMeasure P) {E : Θ → ℕ → Ω → ℝ≥0∞}
     (hE : ∀ θ, IsEProcess (E θ) ℱ (S θ)) (α : ℝ≥0∞) :
     IsConfSeq (fun n ω ↦ {θ | E θ n ω < α⁻¹}) ℱ S α := by
+  sorry
+
+/-- **From one-step to sequential complete classes** (Layer 4.4) [EVR26, Note 12, Theorem 1]: if
+a family `h` of finite e-variables for a one-step null `H`, continuous in a compact metrizable
+parameter, dominates every function with mean at most `1` under the finitely supported members of
+`H`, and every point is charged by such a member, then every e-process for the sequential null is
+dominated on every path by a product of members of `h` whose parameters depend only on the past
+observations. -/
+theorem IsEProcess.exists_le_prod_of_finitary {𝓧 Θ : Type*} [MeasurableSpace 𝓧]
+    [StandardBorelSpace 𝓧] [TopologicalSpace Θ] [CompactSpace Θ]
+    [TopologicalSpace.MetrizableSpace Θ]
+    {H : Set (Measure 𝓧)} (hH : ∀ P ∈ H, IsProbabilityMeasure P) {h : Θ → 𝓧 → ℝ≥0∞}
+    (hcont : ∀ x, Continuous fun θ ↦ h θ x) (hmeas : ∀ θ, Measurable (h θ))
+    (hfin : ∀ θ x, h θ x ≠ ∞) (hE : ∀ θ, IsEVar (h θ) H)
+    (hC : ∀ x, ∃ (s : Finset 𝓧) (p : 𝓧 → ℝ≥0∞), (∑ y ∈ s, p y • Measure.dirac y) ∈ H ∧
+      x ∈ s ∧ p x ≠ 0)
+    (hF : ∀ f : 𝓧 → ℝ≥0∞, (∀ (s : Finset 𝓧) (p : 𝓧 → ℝ≥0∞),
+      (∑ y ∈ s, p y • Measure.dirac y) ∈ H → ∑ y ∈ s, p y * f y ≤ 1) → ∃ θ, f ≤ h θ)
+    {E : ℕ → (ℕ → 𝓧) → ℝ≥0∞}
+    (hEp : IsEProcess E (Filtration.piLE (X := fun _ : ℕ ↦ 𝓧))
+      (sequentialNull (fun _ _ ↦ H) (fun k ω ↦ ω k) (Filtration.piLE (X := fun _ : ℕ ↦ 𝓧)))) :
+    ∃ θ : ℕ → (ℕ → 𝓧) → Θ, (∀ k ω ω', (∀ j < k, ω j = ω' j) → θ k ω = θ k ω') ∧
+      ∀ n ω, E n ω ≤ ∏ k ∈ Finset.range (n + 1), h (θ k ω) (ω k) := by
   sorry
 
 /-! ## Layer 6: growth rates, power, expected stopping times and designs -/

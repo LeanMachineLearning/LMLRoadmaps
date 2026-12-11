@@ -10,6 +10,7 @@ import Mathlib.Probability.Process.HittingTime
 import Mathlib.Probability.ConditionalProbability
 import Mathlib.Probability.HasCondDistrib
 import Mathlib.Probability.ProductMeasure
+import Mathlib.Topology.Semicontinuity.Basic
 import Statlib.EValues.NumeraireExistence
 import Statlib.EValues.RIPr
 
@@ -223,6 +224,91 @@ theorem exists_powered_test_iff {S : Set (Measure Ω)} (Q : Measure Ω) [IsProba
     (∃ α : ℝ≥0∞, 0 < α ∧ α < 1 ∧ ∃ φ : Ω → ℝ≥0∞, Measurable φ ∧ (∀ ω, φ ω ≤ 1) ∧
         (∀ P ∈ S, ∫⁻ ω, φ ω ∂P ≤ α) ∧ α < ∫⁻ ω, φ ω ∂Q) ↔
       Q ∉ effectiveSet S := by
+  sorry
+
+/-! ### Layer 1.3: relative expected-utility optimality -/
+
+/-- `Qa` vanishes on the common measurable null sets of `S`.
+This is `MeasureTheory.Measure.AbsolutelyContinuousSet` in LMLExplore. -/
+def absolutelyContinuousNull (Qa : Measure Ω) (S : Set (Measure Ω)) : Prop :=
+  ∀ s : Set Ω, MeasurableSet s → (∀ P ∈ S, P s = 0) → Qa s = 0
+
+/-- The absolutely continuous and singular parts of a finite measure relative to a null class
+(Layer 1.3). The two measures are unique even when the carrying set is not. -/
+def IsNullClassLebesgueDecomposition (S : Set (Measure Ω)) (Q Qa Qs : Measure Ω) : Prop :=
+  Q = Qa + Qs ∧ absolutelyContinuousNull Qa S ∧
+    ∃ N : Set Ω, MeasurableSet N ∧ (∀ P ∈ S, P N = 0) ∧ Qs Nᶜ = 0
+
+/-- The generalized Lebesgue decomposition for a finite measure [Kon26, §6.1] (Layer 1.3). -/
+theorem existsUnique_nullClassLebesgueDecomposition (S : Set (Measure Ω)) (Q : Measure Ω)
+    [IsFiniteMeasure Q] :
+    ∃! q : Measure Ω × Measure Ω, IsNullClassLebesgueDecomposition S Q q.1 q.2 := by
+  sorry
+
+/-- The utility difference is almost surely defined and has at least one signed part with finite
+integral [Kon26, Definition 2] (Layer 1.3). -/
+def relativeUtilityWellDefined (Q : Measure Ω) (f g : Ω → EReal) : Prop :=
+  (∀ᵐ ω ∂Q, ¬ (f ω = ⊤ ∧ g ω = ⊤) ∧ ¬ (f ω = ⊥ ∧ g ω = ⊥)) ∧
+    EIntegrable (fun ω ↦ f ω - g ω) Q
+
+/-- Relative expected-utility optimality for a composite null (Layer 1.3). -/
+def IsRelativeUtilityOptimal (E : Ω → ℝ≥0∞) (S : Set (Measure Ω))
+    (Q : Measure Ω) (U : ℝ≥0∞ → EReal) : Prop :=
+  IsEVar E S ∧ ∀ F, IsEVar F S →
+    relativeUtilityWellDefined Q (fun ω ↦ U (E ω)) (fun ω ↦ U (F ω)) ∧
+      0 ≤ ∫ᵉ ω, U (E ω) - U (F ω) ∂Q
+
+/-- A real hypograph on finite nonnegative stakes (Layer 1.3). -/
+def RelativeUtilityConcave (U : ℝ≥0∞ → EReal) : Prop :=
+  Convex ℝ {p : ℝ × ℝ | 0 ≤ p.1 ∧ (p.2 : EReal) ≤ U (ENNReal.ofReal p.1)}
+
+/-- The utility takes finite values at every strictly positive finite stake (Layer 1.3). -/
+def RelativeUtilityFiniteOnPositive (U : ℝ≥0∞ → EReal) : Prop :=
+  ∀ z : ℝ≥0, 0 < z → U z ≠ ⊥ ∧ U z ≠ ⊤
+
+/-- A composite pointwise certificate in the effective null, with complementary slackness
+[Kon26, Theorem 3] (Layer 1.3). -/
+def HasRelativeUtilitySupport (E : Ω → ℝ≥0∞) (S : Set (Measure Ω))
+    (Qa : Measure Ω) (U : ℝ≥0∞ → EReal) : Prop :=
+  ∃ (P : Measure Ω) (lam : ℝ≥0),
+    P ∈ effectiveSet S ∧ P ≪ Qa ∧ (lam = 0 ∨ (∫⁻ ω, E ω ∂P) = 1) ∧
+      ∀ᵐ ω ∂Qa, E ω ≠ ⊤ ∧ ∀ z : ℝ≥0,
+        U z - (((lam : ℝ≥0∞) * P.rnDeriv Qa ω * z : ℝ≥0∞) : EReal) ≤
+          U (E ω) - (((lam : ℝ≥0∞) * P.rnDeriv Qa ω * E ω : ℝ≥0∞) : EReal)
+
+/-- The effective-null certificate suffices for relative optimality without concavity of the
+utility [Kon26, Theorem 3] (Layer 1.3). -/
+theorem IsEVar.isRelativeUtilityOptimal_of_support {E : Ω → ℝ≥0∞} {S : Set (Measure Ω)}
+    (hE : IsEVar E S) (Qa : Measure Ω) [IsFiniteMeasure Qa]
+    (hS : ∀ P ∈ S, P univ ≤ 1) (hQa : absolutelyContinuousNull Qa S)
+    {U : ℝ≥0∞ → EReal} (hU : Measurable U)
+    (hFinite : ∀ᵐ ω ∂Qa, U (E ω) ≠ ⊥ ∧ U (E ω) ≠ ⊤)
+    (hSupport : HasRelativeUtilitySupport E S Qa U) : IsRelativeUtilityOptimal E S Qa U := by
+  sorry
+
+/-- The incremental logarithmic bound [Kon26, Equation (8)] (Layer 1.3). -/
+def RelativeUtilityLogGrowth (U : ℝ≥0∞ → EReal) : Prop :=
+  ∃ K : ℝ≥0, ∀ x y : ℝ≥0, 1 ≤ x → x ≤ y →
+    U y - U x ≤ (((K : ℝ) * Real.log ((y : ℝ) / (x : ℝ)) : ℝ) : EReal)
+
+/-- Logarithmic growth is equivalent to universal relative-optimizer existence on all measurable
+spaces for subprobability null families (Layer 1.3). Sufficiency is [Kon26, Corollary 4]. -/
+theorem relativeUtilityLogGrowth_iff_forall_exists (U : ℝ≥0∞ → EReal)
+    (hCcv : RelativeUtilityConcave U) (hUpper : UpperSemicontinuous U)
+    (hFinite : RelativeUtilityFiniteOnPositive U) :
+    RelativeUtilityLogGrowth U ↔
+      ∀ (Ω : Type) [MeasurableSpace Ω] (S : Set (Measure Ω)) (Qa : Measure Ω),
+        IsFiniteMeasure Qa → (∀ P ∈ S, P univ ≤ 1) → absolutelyContinuousNull Qa S →
+        ∃ E : Ω → ℝ≥0∞, IsRelativeUtilityOptimal E S Qa U := by
+  sorry
+
+/-- Failure of logarithmic growth already prevents attainment for a dominated simple-null pair
+of probability measures on the natural numbers (Layer 1.3). -/
+theorem exists_simplePair_not_relativeUtilityOptimal_of_not_logGrowth (U : ℝ≥0∞ → EReal)
+    (hCcv : RelativeUtilityConcave U) (hUpper : UpperSemicontinuous U)
+    (hFinite : RelativeUtilityFiniteOnPositive U) (hGrowth : ¬ RelativeUtilityLogGrowth U) :
+    ∃ P Q : Measure ℕ, IsProbabilityMeasure P ∧ IsProbabilityMeasure Q ∧ Q ≪ P ∧
+      ¬ ∃ E : ℕ → ℝ≥0∞, IsRelativeUtilityOptimal E {P} Q U := by
   sorry
 
 /-- The null generated by a set of constraints [LRR26, Definition 2.1]. -/

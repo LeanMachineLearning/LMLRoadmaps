@@ -914,7 +914,8 @@ of nulls of the literature.
      for real `λ ≠ 0`, $k(0,x)=(x^2-1)/2$ and $k(\pm\infty,x)=-1$, prove that every nonnegative
      function $1+ax+\int k(\lambda,x)\,\nu(d\lambda)$, for a real `a` and a finite measure `ν` on
      `EReal`, is an e-variable, and that every e-variable is dominated at every point by one of
-     them [EVR26, Note 21], as the case `d = 1`, `ψ λ = λ ^ 2 / 2` of the next bullet.
+     them [EVR26, Note 21], as the case `d = 1`, `ψ λ = λ ^ 2 / 2` of the next bullet. The form of
+     the admissible e-variables is stated, without a proof, in [KAL26, Figure 1].
    - **Two-sided sub-ψ nulls in $\mathbb R^d$** [EVR26, Note 56, Theorem 9, Corollaries 9.4 and
      9.5, Remark 9.6, Examples 9.7–9.11]. For `D ⊆ ℝ^d` containing a closed ball of radius `r > 0`
      around `0` and `ψ : D → [0, ∞)` with (A1) `c₁ |λ| ^ 2 ≤ ψ λ ≤ c₂ |λ| ^ 2` for `|λ| ≤ r`,
@@ -2531,6 +2532,9 @@ Original sources cited in the layers:
   testing*, Biometrika 111 (2024), arXiv:2204.12447v6 (Layer 7.3).
 - [IWR26] N. Ignatiadis, R. Wang and A. Ramdas, *Tiny but uniform improvements of adaptive BH
   procedures via compound e-values*, arXiv:2603.21424 (Layer 8.2).
+- [KAL26] W. M. Koolen, S. Agrawal and M. Larsson, *A map of sub-Gaussian e-variables*, ERCIM News
+  145 (2026), 21–23, https://ercim-news.ercim.eu/en145/special/a-map-of-sub-gaussian-e-variables
+  (Layer 1.4).
 - [KCG16] E. Kaufmann, O. Cappé and A. Garivier, *On the complexity of best-arm identification in
   multi-armed bandit models*, J. Mach. Learn. Res. 17 (2016), arXiv:1407.4443 (Layer 6.4).
 - [KG22] W. M. Koolen and P. Grünwald, *Log-optimal anytime-valid e-values*, Int. J. Approx.

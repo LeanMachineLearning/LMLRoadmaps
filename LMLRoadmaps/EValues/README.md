@@ -74,7 +74,8 @@ Suggested homes: `LMLExplore/EValues/` for the material of this roadmap, mirrori
 `LMLExplore/Probability/Martingale/` for the convergence and optional stopping of `ℝ≥0∞`-valued
 supermartingales, the exact Ville identity and the Snell envelope,
 `LMLExplore/MeasureTheory/Function/` for the essential supremum of a family of functions,
-`LMLExplore/MeasureTheory/Measure/` for the Yosida–Hewitt decomposition,
+`LMLExplore/MeasureTheory/Measure/` for the Yosida–Hewitt decomposition and the generalized
+Lebesgue decomposition relative to a set of measures,
 `LMLExplore/InformationTheory/` for the redundancy–capacity theorem, and
 `LMLExplore/Analysis/Convex/` for Lagrange duality.
 
@@ -82,8 +83,9 @@ supermartingales, the exact Ville identity and the Snell envelope,
 
 This roadmap owns e-values and e-processes: their definitions for composite nulls, their validity,
 optimality and growth, their merging, and their use in sequential testing, confidence sequences,
-multiple testing, conformal prediction and change detection. It also owns six general tools that it
-needs and that no dependency provides: the Yosida–Hewitt decomposition of finitely additive set
+multiple testing, conformal prediction and change detection. Its general tools include relative
+expected-utility comparisons and the generalized Lebesgue decomposition for a set of measures
+(Layer 1.3), the Yosida–Hewitt decomposition of finitely additive set
 functions (Layer 1.1), Lagrange duality for convex programs with finitely many constraints (Layer
 1.4), the redundancy–capacity theorem of universal coding (Layer 1.6), the convergence and optional
 stopping of `ℝ≥0∞`-valued supermartingales at arbitrary stopping times (Layer 2.2), the essential
@@ -513,8 +515,8 @@ null, where the effective null and the bipolar theorem pair the integral with on
 
 ## Layer 1: Optimal e-variables
 
-Statlib provides the numeraire for any set of measures, any finite measure and any utility, its
-uniqueness and optimality, and the duality
+For its structured `Utility` class, Statlib provides the numeraire theory and the log-utility
+duality
 `maxUtility P S logUtility = ⨅ μ ∈ effectiveSet S, klIntegral P μ`. This layer identifies
 numeraires, describes the effective null, and computes both sides of the duality for the classes
 of nulls of the literature.
@@ -714,7 +716,8 @@ of nulls of the literature.
      null and dominates the probability measure `Q`, then `Q.rnDeriv (κ ∘ₘ Q.map T)` is the
      numeraire. Without `P.map T ≪ Q.map T` the statement is false, on a four-point space. The
      two-sample numeraires of Layer 1.5 are instances.
-3. **Utilities beyond the logarithm** [LRR25, Theorem 6.1; Kon26, Corollary 6].
+3. **Relative expected utility and utilities beyond the logarithm** [LRR25, Theorem 6.1;
+   Kon26, Definition 2 and §§5–7].
    - For the power utility $x\mapsto x^{1-\gamma}/(1-\gamma)$, $\gamma>1$ (a Statlib `Utility`),
      prove that the maximal expected utility is
      $\frac1{1-\gamma}\exp\big((1-\gamma)\inf_{P\in\mathrm{eff}(\mathcal P)}R_{1/\gamma}(Q\|P)\big)$,
@@ -727,14 +730,83 @@ of nulls of the literature.
      gain of
      [LGH24] does not change from a σ-convex set to its closure, so the σ-convex and Choquet-convex
      hulls of [LGH24] give the same value, two conjectures of [LGH24] [EVR26, Note 27].
-   - Extend Statlib's existence theorem `IsEVarClass.exists_max_eintegral_utility` to bounded
-     concave upper semicontinuous utilities without a derivative, and deduce the composite
-     Neyman–Pearson lemma [Kon26, Corollary 6] for any null and any `Q`, with `Qᵃ` the part of `Q`
+   - **Relative expected utility** [Kon26, Definition 2, Lemmas 1–3]. For a measurable extended-real
+     utility `U : ℝ≥0∞ → EReal`, compare the acts `U ∘ E` and `U ∘ F` by integrating their
+     difference under the alternative component. Require almost-sure definedness of the
+     pointwise subtraction and finiteness of the integral of at least one signed part. Reuse
+     Statlib's `EIntegrable` and `∫ᵉ`. Give almost-sure congruence, reversal of comparisons and
+     addition of comparisons through an integrable benchmark. An optimizer is valid for `S`
+     and has a well-defined, nonnegative expected difference against every valid e-variable.
+   - **Lebesgue decomposition relative to a null class** [Kon26, §6.1]. For any finite measure `Q`
+     and any set `S` of measures on the same measurable space, give the unique decomposition
+     `Q = Qᵃ + Qˢ` with `Qᵃ` absolutely continuous with respect to `S` in the sense of Layer 1.2
+     and `Qˢ` carried by a measurable set null for every member of `S`. Characterize these
+     measures by restriction to a common null set of maximal `Q`-measure and its complement.
+     Recover the ordinary Lebesgue decomposition for a singleton, and show that replacement of
+     `S` by `effectiveSet S` leaves both parts unchanged. The expected-utility comparisons below
+     use the finite measure `Qᵃ`, with its original mass.
+   - **Neyman–Pearson certificates for general utility** [Kon26, Theorems 1 and 3, Propositions 2
+     and 5, Corollary 3]. Let `S` consist of measures of mass at most one. For a finite `Qᵃ ≪ S`,
+     a valid e-variable `E*` with finite utility `Qᵃ`-almost surely is optimal if `P* ∈ effectiveSet S`,
+     `P* ≪ Qᵃ`, and some finite `λ ≥ 0` satisfy complementary slackness and the pointwise condition
+     that `E*` maximizes `U z - λ * P*.rnDeriv Qᵃ * z` over finite `z ≥ 0`, `Qᵃ`-almost surely.
+     Define complementary slackness by `λ = 0 ∨ ∫⁻ E* ∂P* = 1`. For nondecreasing concave utility
+     finite on `(0, ∞)`, an integrable nonpositive expected right directional derivative towards
+     every valid competitor implies existence of such a certificate. An optimum implies that
+     first-order condition if shrinking `E*` by some factor in `(0, 1)` gives a loss of finite
+     expectation. For a singleton null `{P}` with `P` a probability measure, give the simple-null
+     sufficiency certificate in terms of the `P`-almost-sure maximization of
+     `(Qᵃ.rnDeriv P) * U z - λ * z`, with the utility term zero where the density vanishes.
+     For the simple-null certificate use concavity, nondecreasing utility and interior finiteness
+     to derive necessity directly, without the shrinking-loss hypothesis.
+   - **Existence for a fixed simple pair** [Kon26, Theorem 2]. For a concave utility, upper
+     semicontinuous on finite stakes and finite on `(0, ∞)`, assume
+     `limsup_{z → ∞} U(z) / z ≤ 0`. With a finite likelihood ratio and a positive multiplier,
+     the simple-null pointwise maximizers form a nonempty compact interval. Its smallest element
+     is nondecreasing in the likelihood ratio and nonincreasing in the multiplier, and defines
+     a measurable selector. Finite null expectation of this selector for each positive
+     multiplier gives existence of an optimizer and a simple-null certificate.
+   - **Existence from benchmarked gains** [Kon26, Theorem 4]. Let `U` be measurable, concave and
+     upper semicontinuous. Fix a valid benchmark `E₀` with finite utility almost surely and
+     well-defined expected differences against every competitor under `Qᵃ`. If the positive
+     differences `(U(E) - U(E₀))⁺` are uniformly integrable over valid `E` with nonnegative
+     expected difference, prove that a relative utility optimizer exists. For utility finite on
+     `(0, ∞)` with `limsup_{z → ∞} U(z) / z ≤ 0`, integrability of benchmark utility and a uniform
+     bound on expected evidence in the benchmark class imply this uniform integrability.
+     Use Statlib's forward-convex-combinations lemma and closure of e-variables under `liminf`.
+   - **Logarithmic growth and universal existence.** For concave upper semicontinuous `U`, finite
+     on `(0, ∞)`, prove that the following are equivalent:
+     - there is a finite `K ≥ 0` with `U(y) - U(x) ≤ K * log (y / x)` for all finite `1 ≤ x ≤ y`;
+     - a relative utility optimizer exists on every measurable space for every null `S` of
+       measures of mass at most one and every finite alternative `Qᵃ ≪ S`;
+     - a relative utility optimizer exists for every simple null `P` and alternative `Q` on
+       every measurable space, with `P`, `Q` probability measures and `Q ≪ P`.
+     [Kon26, Corollaries 1 and 4] give the sufficiency direction. The necessity direction is an
+     additional target beyond [Kon26, arXiv v10]. When the bound fails, construct a countable
+     simple-null counterexample with `Q ≪ P` and use the necessary scalar certificate to show
+     that every finite multiplier forces a stake that exceeds the null budget on some atom.
+   - **Log and capped-power applications** [Kon26, Corollaries 7–9]. Derive relative log-optimality
+     from the numeraire characterizations of Layer 1.2, with a nonzero finite alternative
+     component normalized by its total mass in the likelihood ratio. For `α ∈ [0, 1]`, use
+     `U_{α,h}(z) = U_h(min z α⁻¹)`, where `U_h(z) = (z^h - 1) / h` for `h ≠ 0` and `U_0 = log`.
+     For `h < 1` and a valid capped candidate `E*`, assume a finite `h`-moment in the uncapped
+     positive-power case. Prove equivalence of relative optimality, the integrable nonpositive
+     first-order inequality with integrand `(E*)^(h - 1) * (E - E*)` for every capped competitor,
+     and the support formula `E* = min ((λ * P*.rnDeriv Qᵃ)^(-1 / (1 - h))) α⁻¹` with
+     complementary slackness. The candidate is positive `Qᵃ`-almost surely. Derive existence for
+     `h ≤ 1` with a finite cap or `h ≤ 0`, existence for uncapped `0 < h < 1` with uniformly
+     bounded expected evidence among competitors beating a benchmark with finite `h`-moment,
+     and existence for uncapped `h = 1` with a finite first-moment benchmark and a uniformly
+     integrable benchmark class. Recover [Kon26, Corollary 6] as the capped case `h = 1`.
+   - Use Statlib's `IsEVarClass.exists_max_eintegral_utility` for bounded concave upper
+     semicontinuous utilities and deduce the composite
+     Neyman–Pearson lemma [Kon26, Corollary 6] for any null of measures of mass at most one
+     and finite `Q`, with `Qᵃ` the part of `Q`
      absolutely continuous with respect to the null: for `α ∈ (0, 1)`, an e-variable maximizing
      `∫⁻ min E α⁻¹ ∂Qᵃ` exists and can be chosen `[0, α⁻¹]`-valued; and a `[0, α⁻¹]`-valued
      e-variable is such a maximizer exactly when, for some `P* ∈ effectiveSet S` with
      `P* ≪ Qᵃ` and some `λ* ∈ [0, ∞)` with complementary slackness
-     `λ* * (∫⁻ E ∂P* - 1) = 0`, it is `Qᵃ`-almost surely `α⁻¹` where
+     `λ* = 0 ∨ ∫⁻ E ∂P* = 1`, it is `Qᵃ`-almost surely `α⁻¹` where
      `λ* * P*.rnDeriv Qᵃ < 1`, `0` where `λ* * P*.rnDeriv Qᵃ > 1`, and any value in `[0, α⁻¹]`
      where `λ* * P*.rnDeriv Qᵃ = 1`. The `[0, α⁻¹]`-valued
      e-variables are the level-`α` tests divided by `α` [RW, Fact 3.6], so this contains the

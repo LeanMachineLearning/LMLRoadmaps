@@ -31,17 +31,31 @@ as corollaries, never as separate targets. The headline results are:
   normalized maximal expected logarithm of `n`-sample e-variables [RR26]: it bounds the growth of
   every e-process almost surely, is the exponent of the Stein lemma for composite nulls, and gives
   the sharp bound $\mathbb E_Q[\tau_\alpha]\ge\log(1/\alpha)/d$ on the level-`α` sequential tests
-  [EVR26]; it equals $\mathrm{KL}_{\inf}$ under lower semicontinuity [RR26], which gives the bound
-  of [ARR26]; the existence of power-one tests against composite alternatives is characterized
-  by finite-block events, and the attainment of the rate by one e-process at every alternative of
-  a class by countable rate recovery [Ram26];
+  [EVR26]; it is, on every measurable space, the smallest relative entropy to an explicit set of
+  measures of one observation, the i.i.d. saturation of the null [EVR26]; it equals
+  $\mathrm{KL}_{\inf}$ under lower semicontinuity [RR26], which gives the bound of [ARR26]; the
+  existence of power-one tests against composite alternatives is characterized by finite-block
+  events, and the attainment of the rate by one e-process at every alternative of a class by
+  countable rate recovery [Ram26];
+- an e-process computed from the null and the empirical measure, which attains the rate for finite
+  nulls, countable alphabets, weakly compact nulls and all the sets of Gaussian laws, and the limits
+  of such constructions [EVR26];
+- the second-order term of the growth and of the expected stopping times, with a test optimal up to
+  a constant against a finite null [EVR26];
+- the growth rates, the optimal tests and the universal e-processes for Markov, hidden Markov and
+  stationary nulls [EVR26];
+- the implications between ten properties of a null and an alternative (convexity, a reverse
+  information projection in the null, numeraires that are products or form an e-process, a test
+  supermartingale at the rate, `d = KL_inf`, …), with a counterexample for each other pair [EVR26];
 - the Wald inequality with a design: for data that an algorithm collects from several sources,
   the expected logarithm of every e-variable at a stopping time is at most the rate `D*` of the
   designs times the expected number of observations, so that $\mathbb E[\tau]\ge
   \mathrm{kl}(\delta,1-\delta)/D^*$ for every `δ`-correct identification algorithm, with
-  `D* ≤ 1 / T*` and an algorithm that learns the design and attains `D*` [EVR26];
+  `D* ≤ 1 / T*`, an algorithm that learns the design and attains `D*`, and `D*` as the value of the
+  game of [GK16] played against the saturation of the set of alternatives [EVR26];
 - testing by betting: against a conditional mean constrained to a convex set, every e-process is
-  dominated by a betting wealth [Cle26b]; and confidence sequences by duality;
+  dominated by a betting wealth [Cle26b]; and confidence sequences by duality, with confidence bands
+  for distribution functions valid under arbitrary dependence and of sharp width [EVR26];
 - merging: the e-merging functions are the functions dominated by weighted means [Wan25; Cle26],
   and the admissible merging functions of sequential e-values are the martingale merging
   functions [VW24];
@@ -49,8 +63,9 @@ as corollaries, never as separate targets. The headline results are:
   for compound e-values, closed e-BH, closed BH [Goe26], online e-BH and stopped e-BH are
   instances;
 - exchangeability, conformal e-prediction and nonparametric two-sample testing; change detection
-  under ARL control, which the finite-block events of power one characterize, with optimal
-  detection delays exactly under countable rate recovery [Ram26].
+  under ARL control, which the finite-block events of power one characterize, with optimal detection
+  delays exactly under countable rate recovery [Ram26], and the constant of the delay under each
+  form of control of the false alarms [EVR26].
 
 Build the surrounding library at the generality of the literature:
 - e-variables, e-processes and p-variables for arbitrary sets of measures, with no dominating
@@ -75,23 +90,29 @@ Suggested homes: `LMLExplore/EValues/` for the material of this roadmap, mirrori
 supermartingales, the exact Ville identity and the Snell envelope,
 `LMLExplore/MeasureTheory/Function/` for the essential supremum of a family of functions,
 `LMLExplore/MeasureTheory/Measure/` for the Yosida–Hewitt decomposition,
-`LMLExplore/InformationTheory/` for the redundancy–capacity theorem, and
-`LMLExplore/Analysis/Convex/` for Lagrange duality.
+`LMLExplore/InformationTheory/` for the redundancy–capacity theorem and the relative entropy of
+marginals, partitions and limits, `LMLExplore/Analysis/Convex/` for Lagrange duality,
+`LMLExplore/Computability/` for hyperarithmetical predicates, and
+`LMLExplore/EValues/DependentNulls/` for Layer 10.
 
 ## Scope and dependencies
 
 This roadmap owns e-values and e-processes: their definitions for composite nulls, their validity,
 optimality and growth, their merging, and their use in sequential testing, confidence sequences,
-multiple testing, conformal prediction and change detection. It also owns six general tools that it
+multiple testing, conformal prediction and change detection. It also owns ten general tools that it
 needs and that no dependency provides: the Yosida–Hewitt decomposition of finitely additive set
 functions (Layer 1.1), Lagrange duality for convex programs with finitely many constraints (Layer
 1.4), the redundancy–capacity theorem of universal coding (Layer 1.6), the convergence and optional
 stopping of `ℝ≥0∞`-valued supermartingales at arbitrary stopping times (Layer 2.2), the essential
-supremum of a family of functions with the discrete-time Snell envelope (Layer 3.1), and
-first-passage times of random walks with positive drift (Layer 6.3). It owns the dual formula of
-$\mathrm K_{\inf}$ for nonparametric classes (Layer 1.4), which the Identification roadmap's Layer
-1.4 defines and does not compute, and the Wald inequality with a design (Layer 6.4), which the
-Identification roadmap's Layers 2.3 and 5.4 and the Bandits roadmap's Layer 4.4 use.
+supremum of a family of functions with the discrete-time Snell envelope (Layer 3.1), first-passage
+times of random walks with positive drift (Layer 6.3), the relative entropy of marginals, partitions
+and limits on arbitrary spaces (Layer 1.1), the Choquet capacity of the largest e-power (Layer 1.4),
+the likelihood ratio of two measures without absolute continuity (Layer 4.1) and hyperarithmetical
+predicates (Layer 4.6). The limit theorems, the ergodic theorems and the entropy rates that it uses
+belong to the LimitTheorems roadmap. It owns the dual formula of $\mathrm K_{\inf}$ for
+nonparametric classes (Layer 1.4), which the Identification roadmap's Layer 1.4 defines and does not
+compute, and the Wald inequality with a design (Layer 6.4), which the Identification roadmap's
+Layers 2.3 and 5.4 and the Bandits roadmap's Layer 4.4 use.
 
 **Statlib.** Statlib, a dependency of LML at LMLExplore's pin, already contains the theory of
 e-variables at a fixed sample size: definitions, convexity, the existence of the numeraire for any
@@ -129,7 +150,12 @@ growth rate of e-processes are all derived from Statlib's numeraire and duality.
 | Sets of measures separable in total variation, and their links with domination | Identification roadmap, Layer 5.4; LMLExplore `MeasureTheory/Measure/TotalVariation/Separable.lean` (`MeasureTheory.IsTVSeparable`) |
 | Gaussian, Gamma, chi, Student and Cauchy laws, finite Gaussian mixtures | Mathlib `gaussianReal`, `gammaMeasure`, `cauchyMeasure`, `gaussianReal_add_gaussianReal_of_indepFun`; Tau Ceti `Probability/Distributions/` (`chiMeasure`, `studentTMeasure`, `hasLaw_studentT_of_gaussian_chiSquared`, `gaussianMixtureMeasure`) |
 | Exchangeability | Tau Ceti `Probability/Exchangeability/` (`TauCeti.Probability.ExchangeableAt`, `TauCeti.Probability.Exchangeable`) |
-| KL and Rényi divergences | Mathlib `InformationTheory.klDiv`; Statlib `renyiDiv` |
+| KL and Rényi divergences | Mathlib `InformationTheory.klDiv`; Statlib `renyiDiv`, `renyiDiv_infinitePi` |
+| Limits and compactness of families of measures, null sets and cardinals; ergodic theorems; entropy rates; Markov laws along a path, of order `k` and hidden; random walks, the law of the iterated logarithm; Gaussian vectors and the vector central limit theorem; regular variation; conditional laws of adapted sequences | LimitTheorems roadmap, Layers 0–7 |
+| Choquet capacities and the capacitability of analytic sets | Tau Ceti `MeasureTheory/Constructions/Polish/Capacitability.lean` (`IsChoquetCapacity`) |
+| The law with given masses of the cells of a partition | Tau Ceti `Measure.fitLaw` |
+| The arithmetical hierarchy | Tau Ceti `Computability/Hierarchy/` (namespace `TauCeti.ArithmeticalHierarchy`) |
+| Poisson equation of a finite chain, expected hitting times | ReinforcementLearning roadmap, Layers 1.3 and 1.8 |
 | Algorithm–environment pairs, runs, pull counts, identification algorithms and `δ`-correctness | LML `SequentialLearning/` (`IsAlgEnvSeq`, `IdentAlg`, `pullCount`); Identification roadmap, Layers 0.2 and 2 |
 
 Build missing material in this roadmap where it is listed as a target, and consume existing
@@ -138,14 +164,16 @@ implementations directly.
 **Relation to the other roadmaps.** The exponential supermartingales of Identification 4.2, the
 betting confidence sequences of OnlineLearning 16.4 and the time-uniform bounds of LMLExplore's
 `Probability/Martingale/` are constructions of test supermartingales; this roadmap supplies the
-vocabulary in which they are e-processes and confidence sequences (Layers 2.1 and 5.2), and does
-not respecify them. The betting martingale of OnlineLearning 16.4 is the case of one mean
-constraint on `[0, 1]` of Layer 4.4. Regret bounds of bettors, portfolios and predictors belong to
-the OnlineLearning roadmap and enter Layers 4.2 and 6.3 as hypotheses. The dual formula of
-Layer 1.4 computes the $\mathrm K^\pm$ of Identification 1.4 for nonparametric classes. Layer 6.4
-owns the e-value tool for adaptively collected data; Identification 5.4 (an algorithm that learns
-the design) and 8.5 (certified fixed-budget identification) own the algorithms and their guarantees,
-and Identification 2.3 and Bandits 4.4 the lower bounds.
+vocabulary in which they are e-processes and confidence sequences (Layers 2.1 and 5.2), and does not
+respecify them. The betting martingale of OnlineLearning 16.4 is the case of one mean constraint on
+`[0, 1]` of Layer 4.4. Regret bounds of bettors, portfolios and predictors belong to the
+OnlineLearning roadmap and enter Layers 4.2 and 6.3 as hypotheses. The dual formula of Layer 1.4
+computes the $\mathrm K^\pm$ of Identification 1.4 for nonparametric classes. Layer 6.4 owns the
+e-value tool for adaptively collected data; Identification 5.4 (an algorithm that learns the
+design), 5.5 (several correct answers), 5.6 (second-order terms) and 8.5 (certified fixed-budget
+identification) own the algorithms and their guarantees, and Identification 2.3 and Bandits 4.4 the
+lower bounds. The LimitTheorems roadmap owns the probability that Layers 5.4–5.6, 6.5, 6.6, 9.3 and
+10 use and that is not about e-values.
 
 **Outside this roadmap:**
 - e-processes indexed by continuous time, for which the literature has no standard theory beyond
@@ -315,11 +343,12 @@ names keep their names.
 
 ## Restatements of merged code
 
-The Generalization roadmap's e-values targets (its Layer 0, targets 0.17–0.26, and Layer 1,
-targets 1.26–1.39) restate the merged e-values code in the conventions above: the operations on
-nulls, the polarity, the quasi-sure filter, tests, `klInf` and `maxEPower`, the filtration `piLT`,
-one conditional null that may depend on the past, and the canonical nulls of calibrators and
-merging functions. The items of this roadmap that define those objects are their prerequisites.
+The Generalization roadmap's e-values targets (its Layer 0, targets 0.17–0.26, and Layer 1, targets
+1.26–1.39, 1.42–1.45, 1.47, 1.48 and 1.51–1.54) restate the merged e-values code in the conventions
+above: the operations on nulls, the polarity, the quasi-sure filter, tests, `klInf` and `maxEPower`,
+the filtration `piLT`, one conditional null that may depend on the past, and the canonical nulls of
+calibrators and merging functions. The items of this roadmap that define those objects are their
+prerequisites.
 
 Layer 4.2 generalizes `LMLExplore.predictorLikelihoodRatio`,
 `LMLExplore.supermartingale_predictorLikelihoodRatio`,
@@ -355,6 +384,15 @@ generalizes
 `ProbabilityTheory.IsEProcess.exists_le_prod_lintegral_exp`
 (`EValues/SubGaussian/SequentialCompleteClass.lean`), which becomes its instance.
 
+Layer 6.1's formula for the rate contains `ProbabilityTheory.bipolarRate_eq_klInf_iidSaturation`
+(`EValues/BipolarRate/Countable.lean`: countable alphabets) and
+`ProbabilityTheory.bipolarRate_eq_klInf_iidSaturation_of_countablyAdditivePart_eq_pi`
+(`EValues/BipolarRate/GeneralizedNullLaws.lean`: nulls whose generalized null laws have product
+countably additive parts), and Layer 6.4's formula for `D*` contains
+`designRate_eq_iSup_weightedKLInf_of_finite` and
+`designRate_eq_iSup_iInf_sum_mul_klIntegral_of_countable` (`EValues/BipolarRate/Design/`: finite and
+countable alphabets). The pull requests that build these formulas derive the merged statements.
+
 ## Layers and dependencies
 
 | Layer | Content | Prerequisites |
@@ -363,12 +401,13 @@ generalizes
 | 1 | Optimal e-variables: the effective null, numeraires, constraint nulls, $\mathrm{KL}_{\inf}$, GROW and REGROW | Layer 0; Statlib `EValues/`; Identification 1.2–1.4 |
 | 2 | Test supermartingales, optional stopping and the exact Ville identity | Layer 0; Bandits 1.1 |
 | 3 | E-processes | Layers 0, 2 |
-| 4 | Constructions: likelihood ratios, predictors, universal inference, betting | Layers 1–3; Identification 4.2; OnlineLearning 10–11 |
-| 5 | Confidence sequences | Layers 3–4; Identification 4.2 |
-| 6 | Growth rates, power, expected stopping times and designs | Layers 1, 3–4; OnlineLearning 11.4, 13.2; LML `SequentialLearning/` |
+| 4 | Constructions: likelihood ratios, predictors, universal inference, betting, explicit e-processes | Layers 1–3, 6.1 for 4.6; Identification 4.2; OnlineLearning 10–11; LimitTheorems 0 |
+| 5 | Confidence sequences, extended Ville sets, confidence bands, the mixture estimate of a mean | Layers 3–4; Identification 4.2; LimitTheorems 4–7 |
+| 6 | Growth rates, power, expected stopping times, designs, second-order terms, properties of a null | Layers 1, 3–4; OnlineLearning 11.4, 13.2; LimitTheorems 0, 4, 5; LML `SequentialLearning/` |
 | 7 | Merging e-values | Layers 0, 2 |
 | 8 | Multiple testing | Layers 0, 3, 7 |
-| 9 | Exchangeability, conformal e-prediction, change detection, two-sample testing | Layers 1, 3–4, 6–8; OnlineLearning 8.3 |
+| 9 | Exchangeability, conformal e-prediction, change detection, two-sample testing | Layers 1, 3–4, 6–8; OnlineLearning 8.3; Identification 5.4 |
+| 10 | Markov, hidden Markov and stationary nulls | Layers 1, 3, 4.2, 6.1–6.3; LimitTheorems 1–3; ReinforcementLearning 1.8 |
 
 ## Layer 0: E-variables, p-variables, calibration, post-hoc validity, nulls and bets
 
@@ -443,6 +482,34 @@ generalizes
    - Corollary: `p` is a post-hoc p-variable (`∫⁻ ⨆ α ∈ Ioo 0 1, 𝟙{p ≤ α} / α ≤ 1`) exactly when
      `p⁻¹`, truncated to `0` on `{1 ≤ p}`, is an e-variable [RW, Proposition 4.4], which is
      [Kon23, Theorem 2] and the e-variable compatibility of [Gru24, Proposition 1].
+   - **Post-hoc tests with general losses** [CLRG26; EVR26, Note 65, Section 2]. For losses
+     `L : 𝓑 → ℝ≥0∞` with values in `(0, ∞)`, indexed by any type of scenarios, a family of tests
+     `δ b` is type-I risk safe for `S` when `∫⁻ ⨆ b, L b * δ b ∂P ≤ 1` for every `P ∈ S`; the
+     post-hoc validity above is `L α = α⁻¹`. For a simple null `P` and a simple alternative `Q`, a
+     safe family `δ` is `const`-admissible when every safe family with powers at least `∫⁻ δ b ∂Q`,
+     for every `b`, has the same powers. With the likelihood ratio `LR` of `Q` against `P` in
+     `[0, ∞]` (Layer 4.1), `M = ⨆ b, L b` and `1 ≤ M * P {LR ≠ 0}`, prove that for an e-variable
+     `E = h ∘ LR` the family `min 1 (E / L b)` is `const`-admissible exactly when three conditions
+     hold. (S) `E` has mean `1` under `P`, is `0` where `LR = 0`, and is at least `M` where
+     `LR = ∞`. (M) On `{0 < LR < ∞}`, `E` is almost surely a nondecreasing function of `LR`. (G)
+     There `E ≤ M`, and for every gap `(a, b)` of the set of losses, that is, every connected
+     component of the complement in `(0, M)` of its closure, `E` is in the gap for at most one value
+     of `LR`.
+   - Prove the classification of all the `const`-admissible families [EVR26, Note 65, Section 2]: a
+     safe `δ` is `const`-admissible exactly when, `Q`-almost surely, `δ b = min 1 (E / L b)` for
+     `E = ⨆ b, L b * δ b`, with `E ≥ M` where `LR = ∞`, the conditional expectation `Ē` of `E` given
+     `LR` satisfies (S), (M) and (G), and on `{0 < LR < ∞}` one has `E = Ē` where `Ē` is `0` or in
+     the closure of the losses, and `E ∈ [a, b]` where `Ē` is in the gap `(a, b)`. Corollaries: when
+     `Q ≪ P` and `dQ/dP` has no atom, the `const`-admissible families are the `min 1 (E / L b)` for
+     the `E` of mean `1` that are nondecreasing functions of `dQ/dP` with values in the closure of
+     the losses or `0`; when `P` and `Q` have the same null sets, a statistic `h (dQ/dP)` is that of
+     a `const`-admissible family exactly when it satisfies (G) and is a mixture of the e-variables
+     `ψ α / α` of Neyman–Pearson tests of level `α ∈ (0, 1]`, and the mean of finitely many of them,
+     for levels `1 / L (s k)`, gives such a family as soon as its partial means are in the closure
+     of the losses, a condition that is necessary without atoms. Instances: with atoms of `dQ/dP`, a
+     `const`-admissible family whose `E` is not a loss with probability `1/2`, and one whose `E` is
+     not a function of `LR`; and losses that increase to `2`, for which `E = 2` with probability
+     `1/2`.
 5. **Admissibility** [RW, Definition 2.11, Theorem 2.14, Corollary 2.15, Propositions 2.12, 2.13
    and 2.17; LRR26, Lemma 6.2; EVR26, Notes 42, 45 and 46].
    - Define admissibility once, as maximality for the order `≤ᶠ[quasiSure S]` (item 6) on a set of
@@ -540,6 +607,40 @@ of nulls of the literature.
      `maxUtility_eq_iInf_klIntegral_effectiveSet` reads `maxEPower Q S = klInf Q (effectiveSet S)`.
      With `klDiv` in place of `klIntegral` both fail on sub-probability measures: for
      `S = {δ₀ / 2}` and `Q = δ₀`, `maxEPower Q S = log 2` and `klDiv Q (δ₀ / 2) = log 2 - 1 / 2`.
+     A measurable map that generates the σ-algebra, in particular a measurable embedding, preserves
+     both `klInf` and `maxEPower`.
+   - **Relative entropy on arbitrary measurable spaces.** Prove the following with densities, and no
+     regular conditional law; the other roadmaps cite them here.
+     - *Marginals and products.* For a law on a product and a product law, the chain rule and the
+       compensation identity. For a law `V` on a finite product and probability measures `λ i`, the
+       relative entropy of the marginal of `V` on the coordinates of `s` with respect to the product
+       of the `λ i`, `i ∈ s`, is nondecreasing and supermodular in `s` [Han78, for entropies]. For
+       countable families of probability measures, `klDiv (Measure.infinitePi μ) (Measure.infinitePi
+       ν) = ∑' i, klDiv (μ i) (ν i)`, infinite values included.
+     - *Partitions.* Among the laws that give prescribed masses to the cells of a finite partition,
+       the closest to `P` in relative entropy is Tau Ceti's `Measure.fitLaw` [Csi75]. Prove its
+       symmetries (a measurable map that preserves `P` and permutes the cells preserves it when it
+       preserves the masses), and that the relative entropies converge when the masses do and the
+       limit charges the cells that it must charge. If the log-density of `Q` with respect to `P`
+       has oscillation at most `Δ` on each cell, the partition loses at most `Δ ^ 2 / 8` of
+       `klDiv Q P`, by Hoeffding's lemma.
+     - *Maps, limits and supports.* `klIntegral` is invariant along a map that generates the
+       σ-algebra up to the null sets of a measure that dominates both arguments. It converges along
+       an increasing sequence of measures in its second argument, once the first term is finite. It
+       is lower semicontinuous for the total variation distance in its second argument, so
+       `klInf Q S` is attained for a nonempty `S` compact in total variation. `klIntegral Q P`
+       depends on `P` only through its restriction to a set that carries `Q`, and through its part
+       absolutely continuous with respect to a measure that dominates `Q`. The function
+       `Q ↦ klInf Q S` is convex for a convex `S`. For a probability measure of density `exp ∘ f`
+       with respect to `Q`, with `f` integrable, `klDiv Q (Q.withDensity (exp ∘ f)) = -∫ f ∂Q`.
+     - *Finite alphabets.* `klInf U T = -H(U) - log (⨆ P ∈ T, ∏ a, P {a} ^ U {a})` for every set `T`
+       of measures of mass at most one, so that `klInf` is lower semicontinuous in `U` with no
+       compactness of `T`, and `klDiv U ·` is continuous, infinite values included.
+     - *Bounds from masses.* If a set carries `Q` and has mass at most `1 / c` under every member of
+       `S`, then `maxEPower Q S ≥ log c`; if every measurable set charged by `Q` contains a point of
+       mass at least `1 / c` under some member, then `maxEPower Q S ≤ log c`; and the corresponding
+       bounds of `klInf Q S`, with one set for each member and with a member above `c⁻¹ • Q`. They
+       give the values in the examples of Layers 1.4, 6 and 9.
    - A probability measure `Q` admits, for some `α ∈ (0, 1)`, a level-`α` test `φ` for `S` with
      `α < ∫⁻ φ ∂Q` exactly when `Q ∉ effectiveSet S` [RW, Theorem 6.10]: through
      [RW, Fact 3.6], truncate an e-variable with `1 < ∫⁻ E ∂Q` (which exists by the definition of
@@ -642,6 +743,20 @@ of nulls of the literature.
      4.14]. The inclusion `⊇` is the closure of the effective null under mixtures and setwise
      limits; `⊆` uses the compactness of the pointwise closure in `𝓧 → [0, 1]` and of the
      probability measures on it.
+   - **The effective null of a sample, for compact and convex nulls.** On any measurable space:
+     - for a nonempty null `S₁` of probability measures that is compact in total variation,
+       `effectiveSet (sampleNull S₁ n)` is the set of the measures setwise below a mixture
+       `∫ P^{⊗n} dπ(P)` for a probability measure `π` on `S₁` [EVR26, e-values atlas];
+     - for a convex null `S₁` of measures of mass at most one, the `n`-fold product of a member of
+       `effectiveSet S₁` is in `effectiveSet (sampleNull S₁ n)`. The proof replaces the copies one
+       after the other by members of `S₁` and chooses the `n` observations among many positions
+       [EVR26, Note 72];
+     - for a weakly compact convex null of probability measures (compact for the coarsest topology
+       for which the integrals of the bounded measurable functions are continuous), every member of
+       `effectiveSet S` is below a member of `S`, so that `maxEPower Q S = klInf Q S` for every `Q`.
+       Corollaries: for a finite null, and for every null on a finite alphabet with its closed
+       convex hull, `maxEPower Q S` is the smallest relative entropy from `Q` to the convex hull
+       [EVR26, Note 72 and the e-values atlas].
 2. **Identifying numeraires** [LRR25, Theorem 4.1, Corollary 4.2, Theorem 4.7, Corollary 4.11;
    RW, Theorem 6.15, Corollary 6.16].
    - Say that `Q ≪ S` when every measurable set charged by `Q` is charged by some `P ∈ S`. For
@@ -958,6 +1073,57 @@ of nulls of the literature.
      the admissible e-variables are pointwise limits of the nonnegative finite combinations
      `1 + ∑ i, π i * (exp (⟪λ i, x⟫ - ψ (λ i)) - 1)`, and for the one-sided sub-ψ nulls, which are
      not tight, through finite mixtures.
+   - **The dual formula with infinitely many constraints** [EVR26, Note 72]. For any set `Φ` of real
+     functions on a measurable space and every probability measure `Q`, Layer 6.1 (convex nulls)
+     gives `bipolarRate Q (constraintNull Φ) = maxEPower Q (constraintNull Φ)`. Prove that this
+     value is also `klInf Q (constraintNull Φ)` in the three cases below, with no domination and no
+     constraint qualification unless stated.
+     - *Countably many constraints* on a standard Borel space: when `klInf Q (constraintNull Φ)` is
+       finite, and for every `Q` when the means of the negative part of each constraint are bounded
+       over the null, in particular when each constraint is bounded below (a null presented by
+       countably many bets). With no such condition, `maxEPower Q (constraintNull Φ) = klInf Q
+       (sigmaConvexHull (constraintNull Φ))`.
+     - *Sub-ψ nulls* of a separable real Hilbert space, for every set `D` of parameters, every
+       function `ψ` and every `Q`, with no moment condition: the constraints for a countable dense
+       part of the graph of `ψ` suffice.
+     - *Compact families of constraints*, the normalized generators of the finitary complete classes
+       above: for every `Q` the largest e-power is the maximum of the e-powers of the functions
+       `h ℓ ν = 1 + ℓ + ∫ s t ∂ν ≥ 0`, attained; and it is `klInf Q (constraintNull Φ)`, and finite,
+       when the positive parts of the logarithms of the `ℓ ∈ L` and of a common upper bound of the
+       `s t` are `Q`-integrable, or when `klInf` is finite. Prove once that a class of e-variables,
+       below a member of which every e-variable lies `Q`-almost surely, contains one with the
+       largest e-power; optimal mixtures for sub-ψ nulls [LRR26, Theorem 7.4] are a case.
+   - **The value of the one-sided sub-ψ null.** Let `ψ` be convex, continuous and nonnegative on
+     `Λ ⊆ [0, ∞)`, with `0 ∈ Λ` and `ψ 0 = 0`. Prove that `klInf Q` is the maximum, infinite values
+     included, over the probability measures `π` on the closure of `Λ` in `EReal`, of the e-power of
+     the mixture of the bets `exp (l * x - ψ l)`; that with `ψ* x = ⨆ t ∈ Λ, (t * x - ψ t)⁺` and
+     `c = ∫⁻ ψ* ∂Q`, it is at most `c` and at least `c - 2 * log (c + 2) - 2 - log 2`, so that it is
+     finite exactly when `c` is; and that, when it is finite and a maximizer charges `Λ`, with
+     mixture `h`, the infimum over the null is attained exactly when `∫ 1/h ∂Q = 1`, and then at the
+     law of density `1 / h` only. For the two-sided sub-Gaussian null on `ℝ`, prove that `klInf Q`
+     is finite exactly when `Q` has a finite second moment, and that it is `log 2` at the point mass
+     at `1` [EVR26, Note 72].
+   - **Where the dual formula fails** [EVR26, Note 72]. On every uncountable standard Borel space, a
+     set of measurable constraints bounded by `1`, with means at most `-1/8` under one law, for
+     which the largest e-power and the rate are `log (4/3)` and `klInf` is `log 2`. The same values
+     for countably many bounded constraints on a set of reals with the trace of the Borel σ-algebra,
+     so that "standard Borel" cannot be dropped. Countably many constraints, each bounded by `1`
+     almost surely under `Q`, for which the largest e-power is `log 2` and `klInf` is infinite. And
+     `klInf` is not continuous along the finite subfamilies of a countable family: `log 4` for the
+     constraints `𝟙{0} - 𝟙(Ioi n) - 1 / 4` on `ℕ` and the point mass at `0`, `log (8/5)` for each of
+     their nonempty finite subfamilies.
+   - **The largest e-power as a Choquet capacity** [EVR26, Note 72; Kec95]. For an increasing
+     sequence of nulls `S n` such that some `c • Q`, `c > 0`, is in `effectiveSet (S 0)`, prove
+     `maxEPower Q (⋃ n, S n) = ⨅ n, maxEPower Q (S n)`. For the null smoothed with `t • Q`, that is,
+     the measures `(1 - t) • P + t • Q` and `t • Q`, the largest e-power is at most `log (1 / t)`,
+     and exceeds that of `S` by at most `log (1 / (1 - t))`; for a null indexed continuously by a
+     compact metrizable space, its opposite is a Choquet capacity on the parameters (Tau Ceti's
+     `IsChoquetCapacity`). Conclude, with no domination: for a Markov kernel `κ : Kernel Θ 𝓧`, with
+     `Θ` standard Borel and the σ-algebra of `𝓧` countably generated, `maxEPower Q (range κ)` is the
+     infimum of `klIntegral Q (κ ∘ₘ π)` over the priors `π`; and for an analytic set of probability
+     measures on a standard Borel space, it is the infimum over the integral mixtures of its
+     members. On every uncountable standard Borel space there is a null with largest e-power `log 2`
+     whose integral mixtures are all singular to `Q`, so that "analytic" cannot be dropped.
    - Invariant nulls: for a compact
      group acting measurably on `𝓧`, the e-variables for the invariant laws are the functions
      dominated pointwise by $1+f-\bar f$ for a $[-1,\infty]$-valued $f$ with $\bar f\le0$, where
@@ -978,13 +1144,15 @@ of nulls of the literature.
      alternative invariant under `T`, the numeraire is `q / p̄` with `p̄ = (p + p ∘ T) / 2`
      [LRR25, §5.1].
 5. **Exponential families** [GLHBdJ24, Theorem 1, Propositions 1–2].
-   - For the vector exponential families of Identification 1.3 with an open natural-parameter
-     set, build the mean-value parametrization: the gradient of the log-partition function is
-     injective on the natural-parameter set when the statistic is not almost surely in an affine
-     hyperplane, and its inverse parametrizes the family by its means (for `E = ℝ`, Identification
-     1.2's `natParam`, which this item contains as the case `E = ℝ`; Identification 1.3 points
-     here for vector statistics). The mean-value parametrization with the covariance of the
-     statistic, $\Sigma_p(\mu)$, is the setting of the theorem.
+   - For the vector exponential families of Identification 1.3 with an open natural-parameter set,
+     build the mean-value parametrization: the gradient of the log-partition function is injective
+     on the natural-parameter set when the statistic is not almost surely in an affine hyperplane,
+     and its inverse parametrizes the family by its means (for `E = ℝ`, Identification 1.2's
+     `natParam`, which this item contains as the case `E = ℝ`; Identification 1.3 points here for
+     vector statistics). Prove that the mean map is analytic on the natural-parameter set, that its
+     derivative is the covariance of the statistic, positive definite in a minimal family, and that
+     its inverse is smooth on the open set of the means. The mean-value parametrization with the
+     covariance of the statistic, $\Sigma_p(\mu)$, is the setting of the theorem.
    - For a null family $(P_\mu)_{\mu\in M_p}$, an alternative `Q` whose statistic has a moment
      generating function and mean $\mu^*\in M_p$, and the family $(Q_\mu)_{\mu\in M_q}$ of tilts of
      `Q` by the same statistic, under the hypotheses of [GLHBdJ24, Theorem 1] ($M_q$ convex,
@@ -1038,13 +1206,14 @@ of nulls of the literature.
      the Bayes marginals `κ ∘ₘ W` of the priors `W` (probability measures) on `Θ₀` and on `Θ₁`.
      Prove that the Bayes marginals of a σ-convex set of priors form a σ-convex set, so that, for a
      null dominated by a σ-finite measure (LMLExplore's
-     `maxEPower_eq_iInf_klIntegral_of_isSigmaConvex`),
-     `maxEPower (κ ∘ₘ W₁) (κ '' Θ₀) = ⨅ W₀, klIntegral (κ ∘ₘ W₁) (κ ∘ₘ W₀)` over the priors on `Θ₀`,
-     and that the reverse information projection is the only minimizer of `klIntegral Q ·` over the
-     effective null when the minimum is finite. For a set `𝒲₁` of priors on `Θ₁` and a measurable
-     offset `f : Θ → ℝ` bounded on `Θ₁`, the worst-case growth of an e-variable `E` for the null is
-     `⨅ W ∈ 𝒲₁, (∫ᵉ y, ENNReal.log (E y) ∂(κ ∘ₘ W) - ∫ θ, f θ ∂W)`: GROW for `f = 0`, REGROW when
-     `f θ` is the largest e-power at `κ θ`.
+     `maxEPower_eq_iInf_klIntegral_of_isSigmaConvex`), `maxEPower (κ ∘ₘ W₁) (κ '' Θ₀) = ⨅ W₀,
+     klIntegral (κ ∘ₘ W₁) (κ ∘ₘ W₀)` over the priors on `Θ₀`, which Layer 1.4 proves with no
+     domination for a standard Borel `Θ` and a countably generated `𝓨`, and that the reverse
+     information projection is the only minimizer of `klIntegral Q ·` over the effective null when
+     the minimum is finite. For a set `𝒲₁` of priors on `Θ₁` and a measurable offset `f : Θ → ℝ`
+     bounded on `Θ₁`, the worst-case growth of an e-variable `E` for the null is `⨅ W ∈ 𝒲₁, (∫ᵉ y,
+     ENNReal.log (E y) ∂(κ ∘ₘ W) - ∫ θ, f θ ∂W)`: GROW for `f = 0`, REGROW when `f θ` is the largest
+     e-power at `κ θ`.
    - **The attained case.** Let `𝒲₁` be convex, let `W₁* ∈ 𝒲₁` attain the joint information
      projection `⨅ W ∈ 𝒲₁, (maxEPower (κ ∘ₘ W) (κ '' Θ₀) - ∫ θ, f θ ∂W)` with a finite value, and
      let every `κ ∘ₘ W`, `W ∈ 𝒲₁`, be at finite divergence from `κ ∘ₘ W₁*`. Prove that the
@@ -1081,10 +1250,10 @@ of nulls of the literature.
 Generalization: arbitrary nulls and alternatives with no domination, where [GdHK24] and [LGH24]
 assume densities and convexity; the dual formula of $\mathrm{KL}_{\inf}$ for any finite set of
 measurable constraints on any measurable space, where the bandit literature treats one mean
-constraint on bounded or semi-bounded laws [HT15] or a mean and a moment constraint on `ℝ`
-[AJK21]; GROW and REGROW for any Markov kernel, convex sets of priors, offsets and coarsenings,
-through a minimax step along segments of priors, where [GdHK24] states densities and uses a
-saddle-point theorem.
+constraint on bounded or semi-bounded laws [HT15] or a mean and a moment constraint on `ℝ` [AJK21],
+and for countably many constraints, with the examples that show which hypotheses are needed; GROW
+and REGROW for any Markov kernel, convex sets of priors, offsets and coarsenings, through a minimax
+step along segments of priors, where [GdHK24] states densities and uses a saddle-point theorem.
 
 ## Layer 2: Test supermartingales, optional stopping and the exact Ville identity
 
@@ -1118,6 +1287,18 @@ saddle-point theorem.
      probability measure `π` (Tonelli in `ℝ≥0∞`, with no integrability hypothesis); minima of two
      test supermartingales; stopped processes; and optional continuation: `M^A` stopped at `τ`
      times a process `M^B` equal to `1` up to `τ` [RW, Proposition 7.9].
+   - **Mixtures and delayed bets** [EVR26, e-values atlas]. A combination of countably many test
+     supermartingales, with weights of sum at most one, is a test supermartingale, and at least a
+     positive multiple of each; with weights of sum one, the same holds for test martingales. For
+     i.i.d. observations, let `f ≥ 0` be measurable and `N k` finitely many events such that every
+     law `P` of the one-step null satisfies `∫⁻ f ∂P ≤ 1` or gives probability zero to some `N k`.
+     Prove that the process equal to `1` until all the `N k` have been visited, and then multiplied
+     by `f x` at each observation `x`, is a test supermartingale (a test martingale, with
+     equalities); that under an alternative `Q` that charges every `N k`, `(1/n) log (M n)` tends to
+     `∫ᵉ log f ∂Q` almost surely, and in expectation when this mean is nonnegative; and that when it
+     is moreover finite, the expected logarithm of `M n` is at least `n` times it, minus a constant.
+     So the null laws that give probability zero to an event of the alternative do not constrain a
+     bet, up to a constant.
 2. **Convergence and optional stopping in `ℝ≥0∞`** [RW, Fact 7.5; ShSVV11, Theorem 1].
    - A test supermartingale converges almost surely to a limit `M ∞` that is almost surely
      finite, with `∫⁻ M ∞ ≤ ∫⁻ M 0`; derive it from Mathlib's
@@ -1202,6 +1383,15 @@ filtration; an identity in place of Ville's inequality.
      test supermartingale for each `P ∈ S` is an e-process.
    - The running maximum of an e-process is not an e-process in general [RRLK, Remark 16]: give the
      counterexample.
+   - **One process that bounds all the e-processes and all the tests** [EVR26, Notes 58 and 60]. Let
+     `P` be a law and `Ξ` an adapted real process with
+     `∫⁻ ω in {τ < ⊤}, Y ω * exp (-Ξ (τ ω) ω) ∂P ≤ 1` for every stopping time `τ` and every
+     e-variable `Y` for `S` measurable at `τ`. Prove that for every e-process `W` for `S` and
+     `η > 0`, with `P`-probability at least `1 - η`, `log (W n) ≤ Ξ n + log (1 / η)` for all `n`;
+     and that every level-`β` test `τ` of `S` satisfies `P {τ < ⊤ ∧ Ξ τ ≤ log (η / β)} ≤ η`. For a
+     simple null, `Ξ` is the log-likelihood ratio; for every i.i.d. null, Layer 6.1 gives a random
+     walk. The one-time form: if `∫⁻ X * exp (-f) ∂Q ≤ exp c` for every e-variable `X`, then
+     `∫ᵉ log X ∂Q ≤ ∫ f ∂Q + c` for every e-variable `X`.
    - For adapted events `A n`, with `A ∞ = limsup A n`, define time-uniform validity at level `α`,
      `P (⋃ n, A n) ≤ α` for every `P ∈ S`, and prove its equivalence with `P (A T) ≤ α` for every
      random time `T` with values in `WithTop ℕ` and every `P ∈ S`, and with the same for every
@@ -1235,6 +1425,9 @@ filtration; an identity in place of Ville's inequality.
      e-process `E` for `G` [CR26, Theorem 2], and that this lifting property characterizes
      adjusters [CR26, Theorem 3]. Derive the calibration of the running maximum of a test
      supermartingale [ShSVV11, Theorem 4; DdRSSVV11, Theorem 1] as the case `G = ℱ`.
+   - Instance: `x ↦ 2 * x / (2 + log x) ^ 2` is an admissible adjuster. It keeps exponential rates:
+     if `M 0 ≥ 1` and `(1/k) log (M k) → ℓ` in `[0, ∞]`, the adjusted running maximum of `M` over
+     its first `n / m` terms has the rate `ℓ / m` in `n` [EVR26, Note 71].
 5. **The composite Ville theorem** [RLKR23, Lemma 2.1, Theorems 3.1 and 3.7, Example 2.5].
    - Assume, as [RLKR23] does, that `mΩ = ⨆ n, ℱ n`. Define the inverse capital outer measure: for
      any `A ⊆ Ω`,
@@ -1345,6 +1538,20 @@ e-processes for every null, where [KG22] assumes domination.
      martingale for a probability measure `P` with initial value `1` is the likelihood ratio
      process of some probability measure against `P`, built from the conditional densities
      `M (n + 1) / M n` with Mathlib's Ionescu–Tulcea `Kernel.traj` [RRLK, Proposition 4].
+   - **The likelihood ratio without absolute continuity.** For finite measures `Q` and `P`, define
+     `likelihoodRatio Q P : Ω → ℝ≥0∞` as the quotient `q / p` of their densities with respect to
+     `Q + P`, with the value `∞` where `p = 0 < q`. Prove that it is `Q.rnDeriv P` and finite
+     `P`-almost surely, and positive `Q`-almost surely; that where it is finite it is the density of
+     `Q` with respect to `P`; that `klIntegral Q P = ∫ᵉ log (likelihoodRatio Q P) ∂Q`, infinite
+     values included; and that at an atom of `Q` it is the quotient of the masses.
+   - For i.i.d. observations, prove the changes of measure between `Measure.infinitePi fun _ ↦ Q`
+     and `Measure.infinitePi fun _ ↦ P` as inequalities, for nonnegative functions of the first `n`
+     observations multiplied or divided by the product of the likelihood ratios; at a stopping time
+     `τ` of `Filtration.piLT`, the mean under the law of `Q`, on `{τ < ⊤}`, of the inverse of the
+     product at `τ` is at most `P^ℕ {τ < ⊤}`; and if the product is at least `c` when `τ` stops,
+     `c * P^ℕ {τ < ⊤} ≤ Q^ℕ {τ < ⊤}`. With equalities for densities: if `P` has the density `g` with
+     respect to `Q`, the product of the `g (ω k)` changes one law into the other. The numeraire of a
+     simple null (Layer 1.2) and the process of the first bullet are stated with this function.
 2. **Sequential predictors and their regret** [RW, §3.7, §6.6, §7.5, Definition 7.13,
    Proposition 7.14; HRMS21, Lemma 2; Rob70].
    - Let `X k` be `ℱ (k + 1)`-measurable observations in a measurable space `𝓧`, and let
@@ -1392,6 +1599,11 @@ e-processes for every null, where [KG22] assumes domination.
      most the numeraire, `q / p*` with `p*` the density of `ripr Q S`, from the upper envelopes of
      Layer 1.1 [LRR25, Lemma 7.1]: the numeraire dominates universal inference, which is
      inadmissible unless the two agree.
+   - **The loss for a finite null** [EVR26, e-values atlas]. For i.i.d. observations and a null of
+     `k` probability measures that dominate `Q`, prove that the likelihood of `Q` divided by the
+     largest likelihood of the null loses, in expected logarithm under `Q`, at most `log k` with
+     respect to the numeraire of `n` observations, for every `n`. The proof compares it with the
+     likelihood ratio of `Q` to the uniform mixture of the null laws.
 4. **Betting against conditional constraints** [Cle26b, Theorem 1, Proposition 2, Corollary 1;
    WSR24, Proposition 2; Cle25, Theorems 2–3; LRR26, §10; RW, §7.6, Algorithms 7.16–7.17].
    - For finitely many measurable `g : ι → 𝓧 → ℝ` and `ℱ (k + 1)`-measurable observations `X k`,
@@ -1476,11 +1688,110 @@ e-processes for every null, where [KG22] assumes domination.
      alternative `Q₁` and a constant one-step null of masses at most one, this is
      $\prod_{k<n}X^*(X_k)$ with `X* = numeraire Q₁ S₁` (Statlib).
 
+6. **Explicit e-processes from the empirical measure** [KT81; EVR26, Note 71]. Layer 6.1 proves that
+   some e-process attains the rate `d` on a class of alternatives. This item computes one from the
+   null and the observations, for i.i.d. nulls `iidNull S₁` of probability measures on a measurable
+   space `𝓧`.
+   - **The quantized e-process.** For a measurable `f : 𝓧 → ι` with values in a finite type of `r`
+     letters, define `quantizedEProcess S₁ f n` as the Krichevsky–Trofimov probability of the word
+     of the cells of the first `n` observations (LMLExplore's `krichevskyTrofimovMixture` of their
+     counts) divided by the largest likelihood `⨆ P ∈ S₁, ∏ a, (P.map f {a}) ^ c a` of the counts.
+     Prove that it is an e-process; that for every word of length `n` the regret of the mixture with
+     respect to the maximum likelihood is between `0` and
+     `log (√π Γ(n + r/2) / (Γ(r/2) Γ(n + 1/2)))`, a bound that constant words attain and that is at
+     most `((r - 1) / 2) * log (n + r / 2) + log 2`; that on every path the logarithm of the process
+     is `n * klInf û (mapNull f S₁)`, with `û` the empirical law of the cells, up to this regret;
+     and that under every `Q` its rate is almost surely
+     `cellRate Q S₁ f = klInf (Q.map f) (mapNull f S₁)`, infinite values included. The largest
+     likelihood of a set of laws on a finite alphabet and its continuity in the exponents are the
+     tools (Layer 1.1).
+   - **Blocks and mixtures.** For a finite partition of the blocks of `m` observations, apply the
+     construction to the sequence of the blocks, take the running maximum over the complete blocks,
+     and pass it through the logarithmic adjuster of Layer 3.4: prove that this is an e-process for
+     the filtration of the observations, with rate `1/m` times the smallest relative entropy between
+     the laws of the cells. A mixture with positive weights over countably many partitions is an
+     e-process, loses at most the logarithm of the weight of each, and attains the supremum of their
+     rates.
+   - **Partitions determine the rate.** The bipolar rate is the supremum, over `m` and over the
+     finite partitions of the blocks of `m` observations, of the rates of the partitions. For a
+     class `𝒬` of alternatives, prove the equivalence of: some e-process attains the rate on `𝒬`;
+     some sequence of finite partitions of blocks determines the rate on `𝒬`; some sequence of
+     partitions of blocks in two cells does [Ram26, Theorem 3.23, for the first and the third]. They
+     hold for a class separable in total variation (Layer 6.1). So a mixture of quantized
+     e-processes is optimal whenever some e-process is.
+   - **A sequence of refining partitions.** For finite partitions `f k` of `𝓧` that refine each
+     other, prove that the supremum of the `cellRate Q S₁ (f k)` is the smallest relative entropy,
+     attained, from the law of the sequence of the cells under `Q` to the closure of the laws of
+     this sequence under the null, and that it is the lower semicontinuous envelope of `klInf · S₁`
+     at `Q` for the convergence of the masses of the cells. Let `ρ` be a finite measure for which
+     every measurable set is, up to a `ρ`-null set, in the σ-algebra generated by the partitions.
+     Prove that the supremum is `bipolarRate Q S₁` at every `Q ≪ ρ` if and only if, for every `R` in
+     this closure, the measure of density a function of the cells whose image is the part of `R`
+     dominated by the image of `ρ` (Tau Ceti's `Measure.fitLaw`) is in `iidSaturation S₁` (Layer
+     6.1).
+   - **Nulls for which one explicit e-process attains the rate.** Say that `S₁` is locally uniformly
+     absolutely continuous with respect to `ρ` along the partitions when every sequence of members
+     has a subsequence and unions of cells `A i`, of finite `ρ`-measure and covering the space up to
+     a `ρ`-null set, on each of which the subsequence is asymptotically uniformly absolutely
+     continuous. Prove that the mixture over the partitions then attains the rate at every `Q ≪ ρ`,
+     and at every `Q` when the partitions generate the σ-algebra and the null is uniformly
+     absolutely continuous with respect to a finite `ρ`. Instances:
+     - finite nulls, and every null on a countable alphabet, at every `Q`;
+     - with the dyadic cubes of `ℝ^p`, at every `Q` with a density: the nulls whose sequences have a
+       subsequence with densities bounded on the compact sets disjoint from a closed Lebesgue-null
+       set, hence every set of Gaussian laws, degenerate ones included, and every set of unimodal
+       laws on `ℝ`. The density of `Q` cannot be dropped: for the laws `𝒩(θ, v)`, `v > 0`, and the
+       point mass at `0`, the rate is infinite and every dyadic partition has rate `0`;
+     - the one-sided t-test, the null `{𝒩(θ, v) | θ ≤ 0, v > 0}`: the rate is `klInf Q S₁` at every
+       `Q` with a density, and `(1/2) * log (1 + θ ^ 2 / v)` at `𝒩(θ, v)`, `θ > 0`;
+     - nulls closed under vague limits. On a locally compact separable metrizable space, for
+       partitions that separate the compact sets, the supremum of the rates is at least `klInf Q` to
+       the vague limits of the null, with equality when `Q` does not charge the boundaries of the
+       cells and these generate the topology away from them; if every vague limit of the null is
+       below a member of the null, the explicit e-process attains the rate, `klInf Q S₁`, at every
+       `Q`. In particular for the weakly compact nulls of `ℝ^p`, with half-open dyadic cubes, for
+       the laws on `[0, ∞)` with mean at most `m`, and for the laws on `ℝ` symmetric around `0`,
+       which are not weakly compact.
+   - **No sequence of partitions works for every null.** For an atomless `Q` and countably many
+     finite partitions of blocks, there is a countable null, which can be taken with smooth
+     densities on `[0, 1]` for the uniform law `Q`, for which all these partitions have rate `0` and
+     the bipolar rate is infinite. Blocks of bounded length are not enough: for the mixtures
+     `(1 - ε) U + ε volume` of the uniform laws `U` on the finite cosets of the circle, the best
+     rate of the partitions of the blocks of `m` observations is
+     `-(1/m) * log (ε ^ m + m * ε ^ (m - 1) * (1 - ε))`, less than `log (1 / ε)`; and for every
+     `m ≥ 2` there is a countable null of laws with bounded densities on `[0, 1)` for which the
+     partitions of blocks of `m - 1` observations have rate `0` at the uniform law, while a
+     partition in two cells of the blocks of `m` has an infinite rate. So a uniform law can have a
+     certificate of degree `m` against a null (the finite-block events of [Ram26]) and none of a
+     smaller degree, which answers, for `m ≥ 3`, the question of [Ram26, Remark 3.5].
+   - **Finite time.** Prove that the expected logarithm of `quantizedEProcess S₁ f n` is at least
+     `n` times the rate of the partition, minus the regret, when the set of the laws of the cells is
+     convex, with an explicit error of order `√n` in general. For a convex null of laws on `[0, 1]`
+     with log-densities Hölder of exponent `β` and constant `L`, and `Q` with a log-density Hölder
+     of the same exponent, the partition in `2 ^ k` intervals loses at most
+     `(L + L') ^ 2 * 4 ^ (-β k) / 8` (Layer 1.1), and the mixture over `k` with weights
+     `1 / ((k + 1) * (k + 2))` has an expected logarithm at least
+     `n * d - C * n ^ (1 / (1 + 2 β)) * (log n) ^ (2 β / (1 + 2 β))`, with a constant uniform over
+     these nulls and alternatives.
+   - **What cannot be computed** [Rog67]. Define `Σ¹₁` predicates on a `Primcodable` type (the
+     existence of an infinite branch of a tree of finite sequences that depends computably on the
+     argument) and hyperarithmetical predicates (the predicate and its negation are `Σ¹₁`). Prove
+     their closure under computable preimages, Boolean operations and quantification over `ℕ`; that
+     a predicate computable from a hyperarithmetical oracle, and the arithmetical hierarchy relative
+     to one (Tau Ceti's `ArithmeticalHierarchy`), are hyperarithmetical; and Kleene's theorem that
+     the set of the indices of the computable trees with an infinite branch is not. Deduce that
+     there is a null on a countable alphabet, closed in total variation and given by a computable
+     sequence of trees, with rate `log 2` or `(n + 2) * log 2` at the point mass at the letter `n`
+     according to whether the `n`-th tree has an infinite branch, for which no process that attains
+     the rate at these point masses has hyperarithmetical values on the constant words; in
+     particular none is computable.
+
 Generalization: any filtration and any conditional law of the observations, where LMLExplore's
 predictor ratios use a finite alphabet and independent observations of one law; composite nulls
 through domination by test supermartingale families; the complete class for a conditional mean of
 any finite-dimensional statistic in any convex set [Cle26b], where [WSR24] and [Cle25] treat a mean
-on `[0, 1]`.
+on `[0, 1]`; explicit e-processes for nulls on any measurable space, computed from finite
+partitions, where [KT81] codes words on a finite alphabet.
 
 ## Layer 5: Confidence sequences
 
@@ -1519,8 +1830,105 @@ on `[0, 1]`.
      [HRMS20, Theorem 1(b)–(d)], and the stitched boundary of [HRMS21, Theorem 1], of order
      $\sqrt{V\log\log V}$.
 
+4. **The extended Ville sets of a Gaussian mean** [CKC25; WR23; EVR26, Note 65, Section 5]. For
+   densities `f θ` with respect to a σ-finite measure and a prior `Π`, possibly of infinite mass,
+   let `L n y θ₀` be the mixture likelihood ratio `∫ ∏ i, f θ (y i) ∂Π / ∏ i, f θ₀ (y i)`, and let
+   the calibration `g θ₀ c` be the mean under `θ₀` of `min (L 1 · θ₀ / c) 1`, the bound of the
+   extended Ville inequality (Layer 2.3). Define `extendedVilleSet` at level `α` as
+   `{θ₀ | α ≤ g θ₀ (L n y θ₀)}`, a confidence sequence. For Gaussian observations of variance `σ²`
+   and unknown mean:
+   - if the marginal density of one observation is log-concave, equivalently if the posterior
+     variance given one observation is at most `σ²` for every value of it, the sets are intervals
+     for every level, sample size and data. This contains the priors that are the convolution of a
+     log-concave measure and of a finite measure carried by an interval of length `2 σ`;
+   - let `ℓ_α(n)` be the solution of `H_n(ℓ) = α`, where
+     `H_n(ℓ) = ∫ min (φ u) (φ 0 * C_n(ℓ) * exp (-ℓ |u|)) du`, with `φ` the standard Gaussian density
+     and `C_n(ℓ) = √n * exp (-3 ℓ² / (2 n) - ℓ * √(2 / π) * √(1 - 1 / n))`; `H_n` is continuous and
+     nonincreasing from `1` to `0`, and `ℓ_α(1) ≤ ℓ_α(n)`. If the derivative of the logarithm of the
+     marginal density of the mean of `n` observations is at most `ℓ_α(n) / σ` in absolute value, the
+     set at time `n` is an interval for all the data; if the prior has a density `exp (-V)` with
+     `|V'| ≤ ℓ_α(1) / σ`, this holds for every `n`. Instances: a Student prior of scale at least
+     `σ (ν + 1) / (2 √ν ℓ_α(1))`, and the horseshoe prior of large scale (LimitTheorems 6.2);
+   - for a prior density nonincreasing on `(0, ∞)` and regularly varying at infinity of index `-β`,
+     `β > 1` (LimitTheorems 6.1), every `n ≥ 1` and every `α ∈ (0, 1)`, there is `τ₀ > 0` such that
+     for every scale `τ ≤ τ₀ σ` some data give a set that is not an interval. So the symmetric
+     unimodal priors of Student and the horseshoe fail when their scale is small. For the prior
+     `(1 - 10⁻⁸) 𝒩(0, 10⁻⁴) + 10⁻⁸ 𝒩(0, 100)`, with a smooth density, symmetric and decreasing on
+     `[0, ∞)`, one observation `10.3` of variance `1` gives a set at level `0.2` that is not an
+     interval.
+5. **Confidence bands for distribution functions under arbitrary dependence**
+   [HZR26; MH23; EVR26, Note 66]. For a real sequence adapted to a filtration `ℱ`, with conditional
+   laws given `ℱ` (LimitTheorems 7.1), the target is the average `F̄_t` of the conditional
+   distribution functions, and `F̂_t` is the empirical one (LimitTheorems 7.3). A band `(L, U)` is
+   valid at level `α` for a set of times and of points when, for every probability space, filtration
+   and adapted sequence, `F̄_t v ∈ [L_t v, U_t v]` for all these times and points with probability
+   at least `1 - α`.
+   - **A time-uniform band.** Construct a half-width, invariant under strictly increasing
+     transformations of the data, with `F̂ ± W` valid for all `t ≥ 1` and all `v ∈ ℝ`, by a chaining
+     over the dyadic epochs of time and over quantiles of `F̄_t`, with the time-uniform bound for
+     random sets of LimitTheorems 7.2. Prove that for an absolute constant `C` and all large `t` it
+     is at most `C * √(log (log t) / t)`, uniformly in `v`, almost surely: for every exchangeable
+     sequence, for every sequence with uniformly random ranks (LimitTheorems 7.5), and, with the
+     constant `C * (1 + K / κ)`, for conditional laws between `κ ν` and `K ν` for an unknown
+     probability measure `ν`.
+   - **One time.** Construct a band valid at the time `t` for every adapted sequence, whose
+     half-width for i.i.d. observations of any law is at most
+     `C * √(log (2 / α) / t) + C * log (2 / α) * (1 + log t) ^ 3 / t` with probability at least
+     `1 - C * exp (-t ^ (1/4) / 2)`.
+   - **The sharp constant.** Construct a valid time-uniform band whose half-width `W_t v` satisfies,
+     for i.i.d. observations with distribution function `F`,
+     `limsup_t sup_v (√(t / (2 log log t)) W_t v - √(F v (1 - F v))) ≤ 0` almost surely, and the
+     same with the directing law of an exchangeable sequence (Tau Ceti's de Finetti theorem). Prove
+     that the constant is optimal at every point, for every band that covers `F v` at all times with
+     probability at least `1 - α`, from the law of the iterated logarithm (LimitTheorems 4.4).
+     Corollary: for i.i.d. observations adapted to any larger filtration, the deviations
+     `∑ s < t, (𝟙{X s ≤ v} - P (X s ≤ v | ℱ s))` obey the same upper law of the iterated logarithm,
+     uniformly in `v`, and their supremum over `v` is of order `√t` in probability, uniformly over
+     the laws and the filtrations.
+   - **The price of many points on bad data.** For `k` points and one time `t`, the half-width
+     `√(log (2 k / α) / (2 t))` is valid, and there is a law of the observations for which every
+     valid band has, with probability at least `1 - α - β`, a half-width at least
+     `√(K / t) / 8 - 1 / √(8 β t)` at one of them, `K = ⌊log₂ k⌋ ≤ t`. For every `T` there is a law
+     for which `sup_v |F̂_T v - F̄_T v| ≥ 1/8` with probability at least `1 - exp (-T / 8)`: so the
+     uniform deviation does not tend to zero under arbitrary dependence, and the martingale version
+     of the Dvoretzky–Kiefer–Wolfowitz inequality of [YAZ22] fails.
+   - **One time costs a maximum over time.** A band valid at the time `t` satisfies, for i.i.d.
+     observations, `P (sup_v w_t v > w) ≥ P (max_{s ≤ t} sup_v |s (F̂_s v - F v)| > t w) - α`. For
+     one point and a deterministic half-width `c / (2 √t)`, the smallest asymptotically valid `c` is
+     the `1 - α` quantile of the maximum of `|B|` on `[0, 1]`, for a Brownian motion `B`
+     (LimitTheorems 4.5).
+6. **The mixture estimate of a mean** [WR26; EVR26, Note 65, Section 3]. For a probability measure
+   `π` on `[-1, 1]` and observations in `[0, 1]`, the wealth
+   `M n θ = ∫ ∏ i < n, (1 + l * (x i - θ)) ∂π(l)` is an e-process for the laws of mean `θ` (Layer
+   4.4), and a mixture estimate is a minimizer of `M n` over `[0, 1]`.
+   - **Consistency.** Prove the equivalence of: `π` charges `(0, ε)` and `(-ε, 0)` for every
+     `ε > 0`; the mixture estimates are close to the empirical mean, uniformly over the sequences in
+     `[0, 1]`; they converge almost surely to the mean for every law on `[0, 1]`; they converge in
+     probability for the Bernoulli laws. The third holds for pairwise independent observations with
+     the same law.
+   - **The local limit.** Suppose that for a function `R` regularly varying at `0` of index `β > 0`
+     (LimitTheorems 6.1), the masses of `(0, ε]` and `[-ε, 0)` are equivalent to `p R(ε)` and
+     `(1 - p) R(ε)`. Along every sequence in `[0, 1]` whose empirical variance tends to `V > 0`,
+     `√n (t n - x̄ n)` tends to `√V z(p, β)`, where `z(p, β)` is the only minimizer of the limit of
+     the rescaled wealth, has the sign of `p - 1/2`, and is `±∞` for `p ∈ {0, 1}`. So the estimate
+     is equivalent to the empirical mean at the order `1 / √n` exactly when `p = 1/2`, and for
+     i.i.d. observations `√n (T n - θ)` converges in law to `𝒩(σ z(p, β), σ²)`.
+   - Corollaries: a density of `π` that is continuous and positive at `0` gives a consistent and
+     efficient estimator, the question of [WR26, Section 4.1]. A symmetric continuous density that
+     vanishes at `0` can fail: give one that charges both sides, so that the estimator is
+     consistent, and for which, for every law with a nonzero third central moment `m₃`, the estimate
+     is at distance at least `|m₃| n ^ (-1/4) / 7` of the empirical mean along a sequence of sample
+     sizes.
+   - **Mixing laws that depend on `θ`.** For probability measures `π θ` on the admissible bets
+     `[-1 / (1 - θ), 1 / θ]`, with densities continuous and positive at `(θ₀, 0)`, prove the same
+     equivalence for approximate minimizers as soon as the wealth stays large away from `θ₀`: it
+     does when the `π θ` have a density bounded below near `0`, and when the mixture has a sublinear
+     regret with respect to the constant bets. Instance: Cover's universal portfolio (OnlineLearning
+     11.2).
+
 Generalization: parameters of any type with set-valued truth, where [HRMS21] and [WSR24] state
-confidence sequences for a real functional.
+confidence sequences for a real functional; confidence bands for any filtration and any dependence,
+where [HZR26] assumes uniform ranks for its rate.
 
 ## Layer 6: Growth rates, power, expected stopping times and designs
 
@@ -1560,9 +1968,20 @@ the effective null of the `n`-sample null. Write
      `𝓧` with `R ↦ KL_inf(R, S₁)` lower semicontinuous at `Q₁` for the weak topology, in
      particular a weakly compact `S₁` [RR26, Theorem 4.1]; then a test supermartingale on blocks
      has `(1/t k) log` tending to `KL_inf(Q₁, S₁)` almost surely and in expectation [RR26,
-     Proposition 7.1]. For `S₁` weakly compact and convex, `a 1 = KL_inf(Q₁, S₁)` [RR26,
-     Proposition 4.5]; and for any nonempty `S₁`, if `KL_inf(Q₁, S₁) ≤ a 1` then `a n = n * a 1`
-     for every `n`, so that `d = KL_inf(Q₁, S₁)` [EVR26, Note 11].
+     Proposition 7.1]. For any nonempty `S₁`, if `KL_inf(Q₁, S₁) ≤ a 1` then `a n = n * a 1` for
+     every `n`, so that `d = KL_inf(Q₁, S₁)` [EVR26, Note 11].
+   - **Convex nulls** [EVR26, Note 72]. For a convex `S₁` of measures of mass at most one, on any
+     measurable space and with no other hypothesis, prove from the products of effective null laws
+     of Layer 1.1 that `a n = n * a 1` and `d = a 1`: one observation is enough. The product of the
+     numeraires of one observation is then the numeraire of `n` observations. For a weakly compact
+     convex null, `a 1 = KL_inf(Q₁, S₁)` moreover [RR26, Proposition 4.5].
+   - **Elementary values.** At a point mass, `d = log (1 / ⨆ P ∈ S₁, P {x})`. The rate against
+     `S ∪ T` is the smaller of the two rates, so that `d = KL_inf(Q₁, S₁)` for a finite null. The
+     rate of a law carried by the range of a measurable embedding depends only on the restrictions
+     of the null laws to it. It does not change when independent variables of a known law are added
+     to the observations: an event of `n` observations and of auxiliary variables with probability
+     at most `exp (-s)` under the null laws has `s * Q(A) - log 2 ≤ n * d`
+     [EVR26, Notes 60, 61 and 71].
    - The chain in one statement: `a 1 ≤ d ≤ KL_inf(Q₁, S₁)`, with equality on the right under the
      semicontinuity criterion above. On a finite type `𝓧`, `d = KL_inf(Q₁, S₁)` for every null of
      probability measures: `klDiv R P` is jointly lower semicontinuous and, for fixed `R`,
@@ -1574,7 +1993,8 @@ the effective null of the `n`-sample null. Write
    - On a countable type, `d` is the minimum of `∑' x, Q₁ {x} * log (Q₁ {x} / R {x})` over the
      pointwise limits `R` of members of `S₁`, which are sub-probability measures: `d` is `klInf`
      from `Q₁` to the pointwise closure of `S₁`; with probability measures only the corresponding
-     statement is false. On any measurable space,
+     statement is false. On any measurable space, `d` is the minimum over the saturation of the next
+     bullet, and
      `d = ⨆ k, ⨆ π, (1/k) * ⨅ P ∈ S₁, H_π (Q₁^k | P^k)` over the finite measurable partitions `π` of
      the `k`-fold product, with `H_π` the relative entropy of the restrictions to `π` [DS26,
      Theorems 4.14, 4.16].
@@ -1585,13 +2005,35 @@ the effective null of the `n`-sample null. Write
      `ρ.withDensity sᵢ` in the saturation (`ρ` σ-finite) and weights `wᵢ ≥ 0` with `∑ wᵢ = 1` giving
      `ρ.withDensity (∏ i, sᵢ ^ wᵢ)` in it (Hölder's inequality on each `n`-fold product), along
      which `klIntegral Q₁` is affine; for every `n` the `n`-sample nulls of `S₁` and of the
-     probability measures of its saturation have the same e-variables; `d ≤ klIntegral Q₁ R` for
-     every `R` in the saturation, and `d = 0` exactly when `Q₁` is in it, which is the case of one
-     alternative of item 2 written with the saturation. On a countable type, the pointwise closure
-     of `S₁` (Layer 1.1) lies in the saturation and `d` is `klInf` from `Q₁` to the saturation;
-     for the weakly closed null on `ℕ` of the bullet on finite types, the probability measures of
-     the saturation are the null itself [EVR26, Note 43, Proposition 1, Example 3; DS26, Theorem
-     4.14].
+     probability measures of its saturation have the same e-variables; every measure below the lower
+     limit, on each measurable set, of members of `S₁` is in it, in particular the pointwise closure
+     of `S₁` (Layer 1.1) on a countable type; and it is `effectiveSet S₁` for a convex `S₁`. For the
+     weakly closed null on `ℕ` of the bullet on finite types, the probability measures of the
+     saturation are the null itself [EVR26, Note 43, Proposition 1, Example 3; DS26, Theorem 4.14].
+   - **A formula for the rate** [EVR26, Note 58]. For every measurable space, every probability
+     measure `Q₁` and every null of measures of mass at most one, prove that `d` is the smallest
+     value of `klIntegral Q₁` on the saturation, and that it is attained: the rate is always a
+     `klInf`, `d = klInf Q₁ (iidSaturation S₁)`. For the empty null the saturation is `{0}` and both
+     sides are infinite. The proof builds the minimizer as a limit of the projections of `Q₁` for
+     finitely many e-variables of blocks, through the supermodularity of the relative entropy of
+     marginals and the laws of Layer 1.1 closest to a law with given masses of the cells. Deduce
+     that `d = 0` exactly when `Q₁` is in the saturation, and that `d = klInf Q₁ S₁` exactly when no
+     member of the saturation is closer to `Q₁` than the null is.
+   - **The saturation, from the rates** [EVR26, Note 58]. A finite measure `R` is in the saturation
+     exactly when `bipolarRate Q S₁ ≤ klIntegral Q R` for every probability measure `Q` with a
+     square integrable density with respect to `R`; so two nulls have the same saturation exactly
+     when they have the same rate at every `Q`. On a countable type, `R` is in the saturation of a
+     nonempty null exactly when it is below a geometric mixture of the pointwise closure: for some
+     probability measure `π` on it, `R {x} ≤ exp (∫ log (T {x}) ∂π(T))` for every `x`, with
+     `exp (-∞) = 0`.
+   - **One i.i.d. law bounds every e-process and every test** [EVR26, Note 58]. When `d` is finite,
+     let `S` be a member of the saturation at the minimum, `ξ = log (dQ₁/dS)`, which is
+     `Q₁`-integrable with mean `d`, and `Ξ n = ∑ i < n, ξ (X i)`. Prove that
+     `∫⁻ ω in {τ < ⊤}, Y ω * exp (-Ξ (τ ω) ω) ∂Q ≤ 1` for every stopping time `τ` and every
+     e-variable `Y` at `τ` for the i.i.d. null, so that, by Layer 3.2, every e-process satisfies
+     `log (W n) ≤ Ξ n + log (1 / η)` for all `n` with probability at least `1 - η`, and every
+     level-`β` test stops before `Ξ` exceeds `log (η / β)` with probability at most `η`. The measure
+     `S` depends neither on the e-process nor on the test.
    - **Generalized null laws** [DS26, Definition 4.15, Theorem 4.16; EVR26, Note 43, Corollary 5].
      The laws of the blocks of a measure `P` on `𝓧` are the family `k ↦ P^{⊗(k+1)}` of set functions
      on `Fin (k + 1) → 𝓧`. The generalized null laws of `S₁` are the closure of the families of the
@@ -1611,12 +2053,12 @@ the effective null of the `n`-sample null. Write
      closure and the closed sets of the `ν` with `H_π(Q₁^{⊗(k+1)} | ν k) ≤ (k + 1) (d + ε)`, for
      the finite measurable partitions `π` of the blocks and `ε > 0`. Corollary: if, for every
      generalized null law `ν` and every `k`, the countably additive part of `ν k` is the
-     `(k + 1)`-th power of that of the first block `ν 0` (read on `𝓧`), then
-     `d = ⨅ ν, klIntegral Q₁ (ν 0)_c = klInf Q₁ (iidSaturation S₁)` [EVR26, Note 43, Corollary 5].
-     The countably additive parts of the blocks are below limits of laws of blocks of members,
-     hence in the effective nulls of the sample nulls (Layer 1.1), so that `(ν 0)_c` is in the
-     saturation; and the inequality `klIntegral R m_c ≤ H(R | m)` of Layer 1.1 at the minimizer
-     gives `klIntegral Q₁ (ν 0)_c ≤ d` there.
+     `(k + 1)`-th power of that of the first block `ν 0` (read on `𝓧`), then the minimum of the
+     formula for the rate is attained at such a part: `d = ⨅ ν, klIntegral Q₁ (ν 0)_c` [EVR26, Note
+     43, Corollary 5]. The countably additive parts of the blocks are below limits of laws of blocks
+     of members, hence in the effective nulls of the sample nulls (Layer 1.1), so that `(ν 0)_c` is
+     in the saturation; and the inequality `klIntegral R m_c ≤ H(R | m)` of Layer 1.1 at the
+     minimizer gives `klIntegral Q₁ (ν 0)_c ≤ d` there.
    - **Unions of convex pieces** [EVR26, Note 32]. For a null that is a finite union of closed
      convex pieces of a parametric family, a test supermartingale for the i.i.d. null is one for the
      i.i.d. null of the closed convex hull, so its tests need `log (1/α) / a 1` observations in
@@ -1924,6 +2366,20 @@ the effective null of the `n`-sample null. Write
      convergence to `0` with negative e-power [RW, Proposition 3.12]; and `1 < ∫⁻ X ∂Q` exactly
      when $\mathbb E_Q\log(1-\lambda+\lambda X)>0$ for some $\lambda\in[0,1]$ [RW,
      Theorem 3.14].
+   - **The exponent of the type II error of a bet** [For26; EVR26, Note 65, Section 4]. For
+     probability measures `P₁ ≪ P₀`, an e-variable `E` for `P₀` and its products `W` along i.i.d.
+     observations of law `P₁`, define `Λ(E) = ⨆ s ≥ 0, -log (∫⁻ E ^ (-s) ∂P₁)` in `[0, ∞]`. For
+     every `α ∈ (0, 1]`, prove that `-(1/t) log P(W t ≤ 1/α)` and `-(1/t) log P(⨆ n ≤ t, W n ≤ 1/α)`
+     both tend to `Λ(E)`, with no condition on the moments of `log E`, on its mean or on
+     `P₁ {E = 0}`; and at a fixed time the bounds `P(W t ≤ 1) / t ≤ P(⨆ n ≤ t, W n ≤ 1/α) ≤ P(W t ≤
+     1/α) ≤ ⨅ s ≥ 0, α ^ (-s) * (∫⁻ E ^ (-s) ∂P₁) ^ t`, the first from the cycle lemma
+     (LimitTheorems 4.1, 4.2).
+   - For betting sequences `E 1, E 2, …` of conditional e-variables for `P₀` along a filtration
+     whose first σ-algebra is trivial, prove that the supremum of the `t`-step exponent
+     `(1/t) * ⨆ s ≥ 0, -log (∫⁻ (∏ n ≤ t, E n) ^ (-s) ∂P₁)` is `KL(P₀|ℱ t ‖ P₁|ℱ t) / t`, infinite
+     values included. The bound of [For26] by essential suprema of the conditional relative
+     entropies can be strict: `D / 4` against `D / 2` for two coins whose second one depends on the
+     first, with `D = KL(Ber(1/2) ‖ Ber(q))`.
 3. **Expected stopping times** [ARR26, Theorems 3.1 and 4.1; WSJ26, Theorems 2.3 and 3.3,
    Corollary 2.4; Gut09].
    - Lower bound: for every level-`α` sequential test `τ` for the null (`P (τ < ∞) ≤ α` for the
@@ -1997,6 +2453,13 @@ the effective null of the `n`-sample null. Write
      i.i.d. null of the laws on `[0, ∞)` of mean at most one (the constraint null of `e ↦ e - 1`,
      Layer 1.4), from the almost sure bound of item 1 and the dual formula of Layer 1.4 [EVR26,
      Note 07].
+   - **Rounds of random duration** [EVR26, Note 61]. For a stopping time `τ ≥ 1` of the i.i.d.
+     observations and a payoff `Y ≥ δ > 0` known at `τ`, define the bet on `N` observations that
+     multiplies the payoffs of the rounds, played one after the other on fresh observations, that
+     end within these observations, and `δ` for the unfinished one. Prove that it is an e-variable
+     of `N` observations when `Y` has mean at most one under the null, and that if
+     `E_Q[log Y] ≥ r * E_Q[τ]`, its expected logarithm under `Q` is at least `N * r - C`, with `C`
+     independent of `N`. So bets of random duration and bets of fixed length have the same rates.
 
 4. **Designs** [GK16, Theorem 1; KCG16, Lemma 1; DS26, Section 6]. Data collected by an
    algorithm that chooses which of finitely many sources to observe, as in the Conventions
@@ -2027,24 +2490,144 @@ the effective null of the `n`-sample null. Write
      stopping almost surely at `μ` attain `c` at `μ`, then `D* ≥ 1 / c`; with Identification 5.2
      this gives `D* = 1 / T*` for best arm identification in exponential families, which
      Identification 5.4 also gives with no algorithm.
-   - **When `D*` is the entropy constant** [DS26, Proposition 6.14]. On finite alphabets
-     `D* = 1 / T* μ`, and `D̄ x = ⨅ λ ∈ Λ, ∑ a, x a * klDiv (μ a) (λ a)`, from the finite-alphabet
-     equality of item 1; on countable alphabets `D*` is the same supremum with `klIntegral` in place
-     of `klDiv` and the pointwise closure of `Λ`, from the countable-alphabet description of item 1.
+   - **A formula for `D*`** [EVR26, Note 58]. Define the design saturation of `Λ` as the set of the
+     families `S` of finite measures such that for every shape `n ≠ 0`, `⊗ a, (S a)^{⊗ n a}` is in
+     the effective null of `{⊗ a, (λ a)^{⊗ n a} | λ ∈ Λ}`; for one source it is the saturation of
+     item 1. On every measurable space, prove that for every `x : α → ℝ≥0`, `D̄ x` is the smallest
+     value of `∑ a, x a * klIntegral (μ a) (S a)` over the design saturation, attained, and that `D*
+     = ⨆ w ∈ simplex, ⨅ S ∈ designSaturation Λ, ∑ a, w a * klIntegral (μ a) (S a)`: the constant of
+     the lower bound is always the value of the game of [GK16], played against the design
+     saturation. A family `S` is in the design saturation of a nonempty `Λ` exactly when
+     `D̄ x ≤ ∑ a, x a * klIntegral (μ a) (S a)` for every `x` and every `μ` whose laws have square
+     integrable densities with respect to the `S a` at the sources with `x a ≠ 0`.
+   - **The saturation is a null for every algorithm** [EVR26, Note 58]. For `S` in the design
+     saturation, a stopping time `τ` of a run and an e-variable `Y` at `τ` for `Λ`, prove that under
+     every instance `κ` the mean on `{τ < ⊤}` of `Y` times the likelihood of `S` with respect to `κ`
+     over the observations read is at most `1`. Deduce
+     `∫ᵉ log Y ∂P_κ ≤ ∑ a, E_κ[N_a τ] * klIntegral (κ a) (S a)` when `E_κ[τ] < ∞`, and that the
+     random walk of the log-likelihood ratios of `S` along the run bounds all the e-processes and
+     all the tests along the run, as in item 1.
+   - **When `D*` is the entropy constant** [DS26, Proposition 6.14]. Derive from the formula: on
+     finite alphabets `D* = 1 / T* μ`, and `D̄ x = ⨅ λ ∈ Λ, ∑ a, x a * klDiv (μ a) (λ a)`; on
+     countable alphabets `D*` is the same supremum with `klIntegral` in place of `klDiv` and the
+     pointwise closure of `Λ`.
    - **Instances with `D* < 1 / T*`** [DS26, Examples 6.15, 6.16]: one source on `ℕ` against the
      null of item 1 with `d ≤ log 2` and `KL_inf = ∞`, where `T* = 0` and `D* = log 2`; two sources,
      that one and a Bernoulli one, where `D* ≈ 0.169` and `1 / T* = log (5/4) ≈ 0.223`. In such
      models no algorithm attains the entropy bound, and the algorithm of Identification 5.4 attains
      `D*`.
+5. **Second-order terms** [EVR26, Note 60]. Let `0 < d < ∞`, let `E* n` be the numeraire of `n`
+   observations under `Q₁^{⊗ n}`, and `inf E[τ]` the smallest expected number of observations of a
+   sequential test of level `exp (-b)` of the i.i.d. null under the i.i.d. law `Q` of `Q₁`, over the
+   stopping times of the observations (`minSampleSize`) or over those that also use a variable
+   independent of the observations, known at the start (`minRandSampleSize`).
+   - **From the numeraires to the tests.** Let `r` be nondecreasing and positive, with
+     `r n → ∞`, `r n / n → 0` and `r (u k) / r (v k) → 1` for integers `u k, v k → ∞` with
+     `u k / v k → 1`, for instance `r n = n ^ β` with `β ∈ (0, 1)`; let `ϱ b = r ⌈b / d⌉ / d`. If
+     `(n d - log (E* n)) / r n` tends in law to `V` under `Q`, with negative parts bounded in `L^p`,
+     `p > 1`, and uniformly integrable positive parts, prove that `(n d - a n) / r n → E[V]`, that
+     `(inf E[τ] - b / d) / ϱ b → E[V]` for both infima, and that some tests have
+     `(τ b - b / d) / ϱ b → V` in law and in mean. No test is asymptotically faster in law:
+     `limsup P(τ b ≤ b / d + y * ϱ b) ≤ P(V ≤ y)` for every `y`, which needs only a lower bound of
+     `n d - log (E* n)` that converges in law.
+   - **Finite nulls.** For a finite null that does not contain `Q₁`, prove with no moment condition
+     that the generalized likelihood ratio test, which stops when all the likelihood ratios against
+     the null laws are at least `exp b`, has an expected number of observations at most
+     `inf E[τ] + C`, with `C` independent of `b`. Suppose that the log-likelihood ratios against the
+     least favorable laws (those at relative entropy `d`) have a variance. With `Z` the centered
+     Gaussian vector of their covariance and `c = E[max_P Z_P]`, prove `a n = n d - c √n + o(√n)`,
+     `inf E[τ] = b / d + c √b / d ^ (3/2) + o(√b)`, for the generalized likelihood ratio test too,
+     and the convergence in law of `(log (E* n) - n d) / √n` to `min_P Z_P` and of the normalized
+     stopping times to `max_P Z_P`. Prove that `c ≥ 0`, with `c = 0` exactly when the least
+     favorable laws have the same likelihood ratio, which is also when the limit is Gaussian; that
+     `c = s / √(2 π)` for two of them, with `s²` the variance of the difference of the
+     log-likelihood ratios; and that for one least favorable law `n d - a n → 0`, the other null
+     laws costing `o(1)` observations.
+   - **Finite alphabets, every null.** With `k` letters charged by `Q₁` and `Φ n` the logarithm of
+     the smallest likelihood ratio against the null, prove
+     `E_Q[Φ n] ≤ a n ≤ E_Q[Φ n] + (k - 1) * log (n + 1)`, and that the generalized likelihood ratio
+     test loses at most `C * (1 + log (1 + b))` observations. Prove the expansions of the previous
+     bullet with `c = E[max_P ⟨G, log (q / p)⟩]`, over all the minimizers of `KL(Q₁, ·)` on the
+     closure of the null, with `G` the centered Gaussian vector of covariance `diag q - q qᵀ`;
+     `c = 0` exactly when they agree on the letters charged by `Q₁`.
+   - **Every order below `n`.** For every `β ∈ (0, 1/2)`, give a closed null on three letters with
+     one least favorable law for which `n d - a n` is of exact order `n ^ β` and `inf E[τ] - b / d`
+     of exact order `b ^ β`. For every `d ∈ (0, ∞)` and every `ε n → 0`, give a countable null of
+     laws all at relative entropy `d`, with uniformly bounded log-likelihood ratios that tend
+     uniformly to `d`, for which `n d - a n ≥ n * ε n` for large `n` and
+     `inf E[τ] ≥ (b / d) * (1 + ε ⌈b / d⌉)` for large `b`. The tools are LimitTheorems 4.3, 4.6 and
+     5.
+6. **Ten properties of a null and an alternative** [EVR26, e-values atlas]. Fix `Q₁` and a null `S₁`
+   of probability measures with `klInf Q₁ S₁ < ∞`; let `E* n` be the numeraire of the first `n`
+   observations. The projection of `Q₁` is the measure `(numeraire Q₁ S₁)⁻¹ • Q₁`, and for an
+   e-process `M` the loss at the time `t` is `E_Q[log (E* t / M t)]` and the price at the horizon
+   `T` is `Γ_T`, the infimum over the e-processes of the largest loss at the times `t ≤ T`. Define
+   the properties:
+   - **C**, `S₁` is convex; **J**, the numeraire of one observation is the likelihood ratio of `Q₁`
+     to a null law that dominates it; **K**, `a 1 = klInf Q₁ S₁`; **P**, the numeraires are the
+     products of those of one observation; **O**, one e-process is a numeraire at every bounded
+     stopping time; **E**, versions of the numeraires form an e-process;
+   - **S** and **M**, a test supermartingale, or a test martingale, attains the rate,
+     `(1/n) E_Q[log (M n)] → d` along the lower limit; **B**, the prices `Γ_T` are bounded; **D**,
+     `d = klInf Q₁ S₁`.
+   - Prove the implications, which are instances of the statements of this layer and of Layer 1:
+     - *on every measurable space*: J ⇒ K ⇒ P ⇒ O ⇒ E ⇒ B, K ⇒ D, C ⇒ P ⇒ S and M ⇒ S; moreover P
+       holds exactly when `a 1 = d`;
+     - *on a finite alphabet, for a closed null and `Q₁` of full support*: also C ⇒ K ⇒ J, E ⇒ J, S
+       ⇒ B, and D always holds;
+     - *on a finite alphabet, for a closed null of laws of full support*: also S ⇒ J.
+   - Of the 90 ordered pairs of distinct properties, the transitive closures of these implications
+     contain 26, 49 and 59. Prove that no other pair is an implication in its setting, with one
+     lemma per example that gives the ten truth values:
+     - on two letters, `{Ber(1/5), Ber(4/5)}` against `Ber(1/2)` (D and B only),
+       `{Ber(p) | 1/10 ≤ p ≤ 1/2}` against `Ber(3/4)` (all but M), `{Ber(1/10), δ₁}` against
+       `Ber(1/2)` (D, S, M and B only) and `{Ber(p) | 0 < p < 1/2}` against `Ber(3/4)` (all but J
+       and M);
+     - on three letters, `{(1/3, 1/3, 1/3), (1/2, 1/4, 1/4)}` against `(1/3, 1/2, 1/6)` (all but C),
+       and the sphere `{P | KL(Q₁, P) = κ}` (D only);
+     - on general spaces, the mixtures `(F + Q₁) / 2` with `F` finitely supported and `Q₁` atomless
+       (all but J, K and D), the mixtures of Lebesgue measure on the circle and of uniform laws on
+       finite cosets (D only), a null of laws on arcs that shrink (D and S only), and three nulls
+       built with a random coloring of the words, for which hold exactly O, E and B; E, S, M, B and
+       D; and S, M and D.
+   - **Two observations decide** (E ⇒ J). For a nonempty null compact in total variation whose laws
+     dominate `Q₁`, prove the equivalence of: E; validity of versions of the numeraires at the
+     stopping times with values in `{1, 2}`; `E* 2` is the product of the numeraires of one
+     observation; P; J; and the projection of `Q₁` is the part of a null law absolutely continuous
+     with respect to `Q₁` (the null law itself when the null laws are equivalent to `Q₁`). O is then
+     equivalent to them. When only `klInf Q₁ S₁` is finite, J, `a 1 = klInf Q₁ S₁` and
+     `a 2 = 2 * a 1` are equivalent. On a finite alphabet, with `Q₁` and one null law of full
+     support, the same holds with the closure of the null, except for the stopping times with values
+     in `{1, 2}`, for which a null on four letters is a counterexample. The tool is that a product
+     `m ⊗ m` below a mixture over a compact space of products `κ k ⊗ κ k` is one of them, once some
+     function has mean `1` under `m` and at most `1` under every `κ k`.
+   - **The rates of test supermartingales and martingales.** Let `𝒫` be the set of the null laws
+     that dominate `Q₁`. For every null on every space, prove that every test supermartingale has
+     `E_Q[log (M n)] ≤ n * klInf Q₁ (convexHull 𝒫)` and every test martingale
+     `E_Q[log (M n)] ≤ n * klInf Q₁ (span 𝒫)`, with the probability measures of the linear span. For
+     a finite null, and for every null on a finite alphabet, prove that both rates are attained,
+     almost surely and in expectation, by the delayed bets of Layer 2.1; and that a test
+     supermartingale, or a test martingale, is almost surely unbounded under `Q` exactly when `Q₁`
+     is not in the closed convex hull, or in the linear span, of `𝒫`.
+   - **The price.** For `k` null laws that dominate `Q₁`, `Γ_T ≤ log k` (Layer 4.3). For the null of
+     the laws `𝒩(u, I)` with `‖u‖ = 1` against `𝒩(0, I)`, prove that `Γ_T` is `(1/4) * log T` in
+     dimension two and `(1/2) * log T` in dimension at least three, up to `C * (1 + log (log T))`;
+     and for the sphere of the relative entropy on three letters, `(1/4) * log T`. The upper bounds
+     are the losses of universal inference, and the lower bounds a general inequality: if the
+     numeraires at `N` times are likelihood ratios to mixtures that select disjoint sets of null
+     laws, every e-process loses `log N`, up to constants, at one of the times.
 
 Generalization: arbitrary i.i.d. composite nulls with no domination, convexity or compactness, for
 the growth rate and the existence of power-one tests [RR26], where [RW, Proposition 7.12] and
 [WSJ26] treat a simple null and portfolio nulls; the rate `d` in the almost sure bound, the Stein
 lemma and the bounds on expected stopping times, where [WSJ26] and [ARR26] have
 $\mathrm{KL}_{\inf}$, which can be larger; the equality of `d` and $\mathrm{KL}_{\inf}$ on any
-measurable space, where [RR26] assumes a Polish space; the Wald inequality with a design for any
-observation spaces, any set of instances and the rate of blocks of observations, where [GK16]
-and [KCG16] state relative entropies for exponential families or real rewards.
+measurable space, where [RR26] assumes a Polish space; a formula for `d` and `D*` with one
+observation of each source, for every null and every set of instances on every space, where [DS26]
+has countable alphabets; the exponents of type II errors with no moment condition, where [For26]
+proves an inequality, with equality under conditions on `log E`; the Wald inequality with a design
+for any observation spaces, any set of instances and the rate of blocks of observations, where
+[GK16] and [KCG16] state relative entropies for exponential families or real rewards.
 
 ## Layer 7: Merging e-values
 
@@ -2338,23 +2921,101 @@ form [XSF+26], where [WR22] treats e-variables and the false discovery rate at o
      4.15]: one test of `n` observations separating `S₁` from `T₁` uniformly (Layer 6.2), for every
      `η > 0` an optional-horizon valid family with these average run lengths and
      `⨆ Q ∈ T₁, J_Q (T γ) = O_η(log γ)`, and a fixed-horizon valid family with
-     `⨆ Q ∈ T₁, J_Q (T γ) / γ → 0`, are equivalent. Moreover, countably many finite-block events of
-     probability zero under the null, each alternative charging one of them, give an e-detector with
-     `⨆ γ ≥ 2, J_Q (T γ) < ∞` at every `Q ∈ T₁` [Ram26, Corollary 4.19].
-   - **Sharp detection rates** [Ram26, Proposition 4.7, Theorem 4.8, Corollaries 4.9 and 4.10].
-     For an alarm with `P^∞ {T ≤ n} ≤ n / γ` for every `n ≥ 1` and `P ∈ S₁`, and `Q` with
+     `⨆ Q ∈ T₁, J_Q (T γ) / γ → 0`, are equivalent.
+   - **Auxiliary variables** [Lor71; Pol85; EVR26, Notes 60 and 61]. Define alarms on `𝓢 × (ℕ → 𝓧)`
+     that read auxiliary variables of a law `π` on `𝓢`, independent of the observations and revealed
+     along a filtration of `𝓢`, with their robust average run length, the laws with a change after
+     `k` observations, and the delays of Lorden (the supremum over `P ∈ S₁`, `k` and the events `A`
+     of time `k` of the mean of `(T - k)⁺` given `A`) and of Pollak (the supremum over `P` and `k`
+     of the mean of `T - k` given `k < T`), which is the smaller one; without auxiliary variables
+     the first is `J_Q`. Prove that one uniform variable known at the start replaces any auxiliary
+     variables; that the rate `d` does not change when each observation is enlarged with an
+     independent variable (Layer 6.1); and that, given the observations, the probability that a
+     sequential test with auxiliary variables stops by the time `n` is a function of the first `n`
+     observations, so that the lower bounds of Layer 6 hold for these tests.
+   - **Certificates of probability zero and bounded delays**
+     [Ram26, Corollary 4.19; EVR26, Note 65, Section 1]. Say that `(S₁, T₁)` has a sure certificate
+     when countably many finite-block events have probability zero under every law of the null and
+     every alternative charges one of them. Prove that this is equivalent to each of: alarms `T γ`,
+     optional-horizon valid at every scale `γ ≥ 1` and functions of the observations, with
+     `⨆ γ ≥ 2, J_Q (T γ) < ∞` at every `Q ∈ T₁`; the same with auxiliary variables; the same with
+     auxiliary variables and fixed-horizon validity only; a sequential test of level zero with
+     `E_Q[τ] < ∞` at every `Q ∈ T₁`; and level-`α` tests with `⨆ α, E_Q[τ α] < ∞` at every `Q ∈ T₁`.
+     With events `B m` of `n m` observations, the alarms can have mean exactly `⌈γ⌉` under every
+     null law and `J_Q (T γ) ≤ n m / Q^{⊗ n m} (B m)` for all `m` and `Q`; conversely, alarms with
+     fixed-horizon validity along scales that tend to infinity give, for every `n`, one event of `n`
+     observations, null under every null law, of probability at least `1 - C / (n + 1)` under every
+     `Q`, with `C` the supremum of the delays at `Q`.
+   - Prove that a robust average run length at least `γ`, with no other validity, and bounded delays
+     give a sure certificate when finitely many null laws dominate the null, in particular for a
+     finite null, and not for a countable null: for the law `Q` of a uniform variable and of
+     independent fair bits, and the null of the same laws with the `k`-th bit fixed to `1`, some
+     alarms have mean at least `γ` under the null, delay at most `2`, and no finite-block event
+     separates `Q` from the null [Ram26, Example 4.21]. Prove that it is enough that the lower limit
+     of `J_Q (T γ)` along the integers is finite at every `Q`, and not along the reals: give, for
+     the uniform law on `[0, 1]` and all the laws singular to it, alarms that are optional-horizon
+     valid at every real scale, with `J_Q (T γ) = 1` for arbitrarily large `γ` at every `Q`, and no
+     sure certificate [EVR26, Note 65].
+   - **Sharp detection rates** [Ram26, Proposition 4.7, Theorem 4.8, Corollaries 4.9 and 4.10]. For
+     an alarm with `P^∞ {T ≤ n} ≤ n / γ` for every `n ≥ 1` and `P ∈ S₁`, and `Q` with
      `μ = E_{Q^∞}[T] < ∞` and `d(Q) < ∞` (the rate of Layer 6.1), prove
-     `d(Q) μ + μ log μ - (μ - 1) log (μ - 1) ≥ log γ`, hence `d(Q) μ + log μ + 1 ≥ log γ`
-     [Ram26, Proposition 4.7]: it follows from the Wald inequality of Layer 6.3 applied to the
-     e-variable that the false-alarm bounds give at the alarm time. When `0 < d ≤ ∞` on `T₁`, prove
-     that the following are equivalent: the countable rate recovery of Layer 6.1; a fixed-horizon
-     valid family with `limsup_{γ → ∞} J_Q (T γ) / log γ ≤ 1 / d(Q)` at every `Q ∈ T₁`; and, for
-     every `η > 0`, one e-detector whose threshold family has the calibrated average run lengths of
-     the previous bullet and `J_Q (T γ) / log γ → 1 / d(Q)` [Ram26, Theorem 4.8]. The same holds at
+     `d(Q) μ + μ log μ - (μ - 1) log (μ - 1) ≥ log γ`, hence `d(Q) μ + log μ + 1 ≥ log γ` [Ram26,
+     Proposition 4.7]: it follows from the Wald inequality of Layer 6.3 applied to the e-variable
+     that the false-alarm bounds give at the alarm time. When `0 < d ≤ ∞` on `T₁`, prove that the
+     following are equivalent: the countable rate recovery of Layer 6.1; a fixed-horizon valid
+     family with `limsup_{γ → ∞} J_Q (T γ) / log γ ≤ 1 / d(Q)` at every `Q ∈ T₁`; and, for every
+     `η > 0`, one e-detector whose threshold family has the calibrated average run lengths of the
+     previous bullet and `J_Q (T γ) / log γ → 1 / d(Q)` [Ram26, Theorem 4.8]. The same holds at
      every attainable profile `r ≤ d` of Layer 6.1 in place of `d` [Ram26, Corollary 4.9]; and one
      calibrated e-detector attains `1 / d(Q)` for alternatives separable in total variation, and
-     `1 / KL_inf(Q, S₁)` where `KL_inf(·, S₁)` is weakly lower semicontinuous on a Polish space,
-     in particular outside a weakly compact null [Ram26, Corollary 4.10].
+     `1 / KL_inf(Q, S₁)` where `KL_inf(·, S₁)` is weakly lower semicontinuous on a Polish space, in
+     particular outside a weakly compact null [Ram26, Corollary 4.10]. For one post-change law, with
+     no hypothesis on the null, some alarms that are optional-horizon valid at every scale have
+     `limsup J_Q (T γ) / log γ ≤ 1 / d(Q)`, through the Shiryaev–Roberts statistic along blocks of
+     observations, and no fixed-horizon valid family has a smaller limit, for the delays of Lorden
+     and of Pollak and with auxiliary variables [EVR26, Note 61].
+   - **The constant under the control of the average run length only** [EVR26, Note 61]. A guessing
+     scheme for `Q` against `S₁` observes `t` values and a uniform seed, and then chooses a bet on
+     the next `m` observations with values in an interval `[δ, B]`, `δ > 0`; its rate is at least
+     `r` when every bet has expected logarithm at least `m * r` under `Q`, and its confidence is
+     `c > 0` when, under every `P ∈ S₁`, the bet has mean at most `1` under `P^{⊗ m}` with
+     probability at least `c`. Let `Δ(Q, S₁)` be the supremum of the rates of the guessing schemes,
+     and `0` if there is none. Prove `d ≤ Δ ≤ KL_inf(Q, S₁)`, that every confidence below `1` is
+     available at every rate below `Δ`, that `Δ > 0` exactly when `d > 0`, and that `Δ` against a
+     union is the smaller of the two values. Then:
+     - for every null, some alarms with auxiliary variables and robust average run length at least
+       `γ` have `limsup J_Q (T γ) / log γ ≤ 1 / Δ`;
+     - if `Q` is uniformly absolutely continuous with respect to `S₁`
+       (`⨆ P ∈ S₁, Q {dQ/dP > c} → 0`), every family with robust average run length at least `γ` has
+       `liminf` of the delay of Pollak over `log γ` at least `1 / Δ`, and a delay at least `γ` when
+       `d = 0`, which an alarm that does not read the observations attains;
+     - `Δ = d` when the null laws have uniformly integrable densities with respect to one
+       probability measure. If `Q` is uniformly absolutely continuous with respect to `S₁`, the
+       conditions `d > 0`, a test of some block with a power larger than its size, delays of order
+       `log γ` under the control of the average run length, and one alarm with a delay smaller than
+       its average run length at least `γ`, are equivalent;
+     - the three constants can differ with bounded likelihood ratios: with hidden bits, `d = ℓ`,
+       `Δ = ℓ + kl(1/2, θ₁)` and `KL_inf = ℓ + kl(1/2, θ₁) + kl(1/2, θ₂)`, and
+       `d = Δ = 0 < KL_inf < ∞` for one hidden bit of unknown position.
+   - **Between the two controls** [EVR26, Note 61]. For alarms with robust average run length at
+     least `γ` and `P^∞ {T ≤ n} ≤ a_γ + n / γ`, with `log (1 / a_γ) / log γ → β ∈ [0, ∞]`, prove
+     that the smallest limit of the delay over `log γ` is `max (min β 1 / d) (1 / Δ)`, the upper
+     bound for every null and the lower one under uniform absolute continuity; and that for
+     fixed-horizon valid alarms the changes after a time `w γ * log γ`, `w γ → ∞`, can be detected
+     with the constant `1 / Δ`, while `w` constant is not enough in general. When the control of the
+     average run length is asked under each `P ∈ S₁` for large `γ` only, prove that the constant is
+     `1 / KL_inf(Q, S₁)`: a lower bound for every null, attained for a countable one
+     [RR26, for the lower bound]. For a sequence of null laws with relative entropies growing at
+     least like `c₀ * log (j + 2)`, alarms with robust average run length at least `γ` attain
+     `1 / KL_inf` even when `d = Δ = 0`.
+   - **Several streams** [EVR26, Note 61]. For alarms on data that an algorithm collects from
+     finitely many sources (Layer 6.4), with pre-change instances `Λ` and a post-change instance
+     `μ`, prove `log γ ≤ D* E_μ[T] + 2 * log (1 + E_μ[T])` under fixed-horizon validity, for every
+     adaptive choice of the streams; that for every positive `D' < D*` a periodic choice of the
+     streams has optional-horizon valid alarms with delay of Lorden at most `(log γ) / D' + C`; and
+     that one family of alarms attains `1 / D*(μ, Λ)` at every `μ` of a class exactly when one
+     sequence of experts determines `D*` on it (Identification 5.4), in particular when the laws of
+     each stream are dominated by one s-finite measure on a countably generated space.
    - Instances [Ram26, Examples 4.14, 4.18 and 4.21]: one-sided changes of the mean; an alarm
      whose robust average run length is infinite while its delay is bounded, so that a bare
      comparison with the robust average run length is vacuous; and pre-change and post-change
@@ -2373,7 +3034,90 @@ form [XSF+26], where [WR22] treats e-variables and the false discovery rate at o
      an instance.
 
 Generalization: invariance under any involution, where [SR23] treats the two-sample problem and
-symmetry separately.
+symmetry separately; change detection with auxiliary variables, delays of Lorden and of Pollak, and
+the constants under each control of the false alarms, where [Ram26] has the fixed-horizon one.
+
+## Layer 10: Markov, hidden Markov and stationary nulls
+
+The observations are the letters of a sequence in a countable set `A` with the discrete σ-algebra,
+with the filtration `piLT`, and a null `N` is a set of laws of sequences, not a set of laws of one
+observation. For a law `Q` of sequences, let `a n` be the largest e-power under the law of the first
+`n` letters of an e-variable of these letters for `N` (`seqLogGrowth`). The likelihoods are the
+probabilities `wordProb P n ω = P {ω' | ω' k = ω k for k < n}` of the first `n` letters. The
+probability of Markov and stationary laws is that of LimitTheorems 1–3; the results of this layer
+are those of [EVR26, Note 62].
+
+1. **Two e-processes.** For a law `Q` of sequences, the likelihood ratio
+   `wordProb Q n / ⨆ P ∈ N, wordProb P n`; and, on a finite alphabet, the universal likelihood
+   ratio, whose numerator is the mixture over the orders `k` of the probabilities that Laplace's
+   rule for Markov chains of order `k` gives to the words (LMLExplore's `laplacePredictor` applied
+   after each word of `k` letters), a law of sequences. Prove, for every null `N` of probability
+   measures, that both are e-processes for `N`; the second depends on `N` only.
+2. **Markov nulls on a finite set, for any Markov alternative.** Let the null laws be the chains of
+   initial laws `μ i` and kernels `κ i`, `i` in any type, and `Q` the chain of initial law `ν` and
+   kernel `η`, neither irreducible nor stationary. The rate is the random variable
+   `𝐝 = ⨅ i, ∑ x, π_C {x} * KL(η x ‖ κ i x)`, over the `i` such that `μ i` and `κ i` charge the
+   initial state and the transitions of the path, with `π_C` the invariant law of the class where
+   the path ends (LimitTheorems 3.2). Prove:
+   - the likelihood ratio of `Q` has `(1/n) log (M n) → 𝐝` almost surely, and every sequence of
+     e-variables of the first `n` letters has `limsup (1/n) log (M n) ≤ 𝐝` almost surely;
+   - `a n / n → E_Q[𝐝]`; for level-`α` tests `τ α`, `liminf E_Q[τ α] / log (1/α) ≥ E_Q[1 / 𝐝]`,
+     which the first time the likelihood ratio reaches `1/α` attains; the two means differ when `𝐝`
+     is random, as for a letter drawn once and repeated forever;
+   - events of `n` letters of probability at most `exp (-n * r)` under the null occur finitely often
+     on `{𝐝 < r}`, and those where the likelihood ratio is at least `exp (n * r)` eventually always
+     on `{𝐝 > r}`; the smallest size of a test of `n` letters with power at least `β` has exponent
+     the largest `r` with `Q {𝐝 ≥ r} ≥ β`, when `Q {𝐝 ≥ r} > β` at this `r`.
+3. **Irreducible alternatives.** For an irreducible `η`, of any period, with invariant law `π`, and
+   a null that contains, for each kernel at finite divergence, a law whose initial law charges the
+   initial states of `Q`, prove that `𝐝` is the constant `d = ⨅ i, ∑ x, π {x} * KL(η x ‖ κ i x)`, a
+   minimum over the closure of the set of kernels, and that it is the limit of `a n / n`, of
+   `log (1/α) / inf E_Q[τ]` over the level-`α` tests, and the exponent of the size of the tests at
+   every power in `(0, 1)`. With `H` the largest mean hitting time of `Q` and null laws with the
+   initial law of `Q`, prove `a (n + 1) ≤ d * (n + H)`, `a (n + 1) ≤ d * n` for the invariant
+   initial law, `E_Q[τ] ≥ log (1/α) / d + 1 - H`, and, for every null of Markov laws at finite `d`,
+   `a n ≥ n * d - c * (1 + d) * √n` with `c` depending on `Q` only. The first bounds come from the
+   Wald inequality `E_Q[log (M τ)] ≤ KL(ν ‖ μ) + D(η ‖ κ) * (E_Q[τ] - 1 + H)` at a stopping time,
+   through the Poisson equation (ReinforcementLearning 1.8).
+4. **Markov nulls of order `k`, for every stationary ergodic alternative.** On a finite alphabet,
+   let the null laws be Markov of order `k` with kernels `κ i` from the words of `k` letters, and
+   `Q` stationary and ergodic. Prove that the universal likelihood ratio, which does not depend on
+   `Q`, attains almost surely and in expectation the rate, the infimum over the null laws that
+   charge the first `k` letters of the path of `E_Q[log (1 / κ i (X_k | X_0, …, X_{k-1}))] - h(Q)`,
+   with `h(Q)` the entropy rate (LimitTheorems 2); that no sequence of e-variables has a larger
+   almost sure growth; and that the first time it reaches `1/α` has the smallest first-order
+   expected value for Markov alternatives of any order. For the null of all the Markov laws of order
+   `k`, prove that the rate is `H(X_k | X_0, …, X_{k-1}) - h(Q)`, which is `0` exactly when `Q` is a
+   Markov law of order `k`.
+5. **Hidden Markov nulls.** For hidden states in a finite set, any set of transition and emission
+   kernels with all the initial laws, and `Q` stationary ergodic on a finite alphabet, prove that
+   `(1/n) KL(Q_n ‖ P_n)` converges for every parameter, to a limit that does not depend on an
+   initial law that charges every hidden state; that the smallest limit is a minimum over the
+   closure of the set of parameters; and that it is the limit of `a n / n`, the almost sure rate of
+   the universal likelihood ratio, an upper bound of the almost sure growth of every sequence of
+   e-variables, and the constant of the lower bound on expected stopping times.
+6. **Countable alphabets.** For any set of kernels on a countable `A`, with all the initial states,
+   and `Q` stationary ergodic, prove that `a n / n` converges to the infimum, attained, over the
+   pointwise closure of the set of matrices, whose rows have sums at most `1`, of
+   `D(Q | S) = E_Q[∑ y, q {y} * log (q {y} / S X y)]`, with `q` the conditional law of a letter
+   given the past and `X` the last letter of the past; that some e-process attains it almost surely;
+   and the converses as in item 5. The closure can be replaced by the set when this set is closed
+   for the pointwise convergence, for instance when its rows are tight and it contains its
+   stochastic limits. Examples: a null whose kernels are all at infinite divergence rate, of rate
+   `log 2`; and kernels for which the rate is `log 2` with all the initial states and infinite with
+   the invariant initial laws only.
+7. **Stationary nulls beyond these classes.** For the law `Q` of independent fair bits, give: a
+   weakly compact null of stationary laws, each at infinite relative entropy for large `n`, with
+   `a n ≤ log n`, so that every level-`α` test has `E_Q[τ] ≥ 1 / (2 α) - α`; for every `C`, a weakly
+   compact null of stationary ergodic hidden Markov laws, with a number of hidden states that is not
+   bounded, each with a relative entropy rate at least `C`, with `a n ≤ log (2 n)` for large `n`;
+   and a weakly compact null of stationary laws with `liminf a n / n ≤ 1` and `limsup a n / n = ∞`.
+   So weak compactness, enough for i.i.d. nulls (Layer 6.1), gives neither the rate nor its
+   existence here.
+
+Generalization: nulls of any set of Markov laws and alternatives with several classes, where the
+rate is random; alternatives that are only stationary and ergodic; a universal e-process that does
+not depend on the alternative.
 
 ## Completion checks
 
@@ -2439,6 +3183,22 @@ symmetry separately.
   true-null p-variable independent of the others making them PRDS on it; only the equality needs
   the leave-one-out identity.
 
+- The formula for the rate of Layer 6.1 gives, with no other proof, `klDiv Q₁ P₁` for a simple null,
+  the minimum over the pointwise closure on a finite alphabet, `a 1` for a convex null, and the
+  characterization `d = 0` exactly when `Q₁` is in the saturation; the formula for `D*` of Layer 6.4
+  gives it for one source.
+- The e-process of Layer 4.6 for a finite alphabet and the partition in points is the ratio of the
+  Krichevsky–Trofimov mixture to the largest likelihood of the null, and Layer 10 on independent
+  letters gives back the rate of Layer 6.1 on a finite alphabet.
+- The second-order term of Layer 6.5 is zero for a simple null, for which `a n = n * d`; and every
+  example of Layer 6.6 is checked against every property, so that the table of implications has no
+  undecided entry.
+- The band of Layer 5.5 for one point and i.i.d. observations contains the confidence sequences of
+  Layer 5.3 for a Bernoulli mean up to constants, and the mixture wealth of Layer 5.6 is the betting
+  wealth of Layer 4.4 for one mean constraint.
+- The delays of Layer 9.3 without auxiliary variables are those of its definitions, and
+  `d ≤ Δ ≤ KL_inf` orders the three constants.
+
 Compilation of the suggested signatures checks their types, not the truth of their admitted
 theorems or the completion of these milestones.
 
@@ -2464,6 +3224,8 @@ Original sources cited in the layers:
   nonparametric problems*, Ann. Math. Statist. 27 (1956) (Layers 1.1, 6.2).
 - [BS99] W. Brannath and W. Schachermayer, *A bipolar theorem for `L⁰₊(Ω, F, P)`*, Séminaire de
   Probabilités XXXIII, Lecture Notes in Math. 1709 (1999) (Layer 1.1).
+- [CKC25] S. Cortinovis, V. Kilian and F. Caron, *Confidence sequences with informative,
+  bounded-influence priors*, arXiv:2506.22925v3 (Layer 5.4).
 - [Cle24] E. Clerico, *Optimal e-value testing for properly constrained hypotheses*,
   arXiv:2412.21125v3 (Layer 1.4).
 - [Cle25] E. Clerico, *On the optimality of coin-betting for mean estimation*, arXiv:2412.02640v4
@@ -2472,8 +3234,12 @@ Original sources cited in the layers:
   arXiv:2512.09708v3 (Layer 7.1).
 - [Cle26b] E. Clerico, *Sequential testing of conditionally constrained hypotheses*,
   arXiv:2606.06769v2 (Layers 1.4, 4.4).
+- [CLRG26] B. Chugg, T. Lardy, A. Ramdas and P. Grünwald, *On admissibility in post-hoc hypothesis
+  testing*, arXiv:2508.00770 (Layer 0.4).
 - [CR26] Y. J. Choe and A. Ramdas, *Combining evidence across filtrations*, arXiv:2402.09698v5,
   to appear in J. R. Stat. Soc. Ser. B (Layer 3.4).
+- [Csi75] I. Csiszár, *I-divergence geometry of probability distributions and minimization
+  problems*, Ann. Probab. 3 (1975) (Layer 1.1).
 - [CT06] T. M. Cover and J. A. Thomas, *Elements of Information Theory*, 2nd edition, Wiley,
   2006 (Layer 1.6).
 - [DdRSSVV11] A. P. Dawid, S. de Rooij, G. Shafer, A. Shen, N. Vereshchagin and V. Vovk, *Insuring
@@ -2490,12 +3256,14 @@ Original sources cited in the layers:
   PNAS 58 (1967) (Layer 5.1).
 - [DS26] R. Degenne and G. Serré, *The optimal rates of sequential testing and bandit
   identification*, arXiv:2612.05673v1.
-- [EVR26] *Answers to open questions in e-values and anytime-valid inference*, notes 01 to 56 and
-  the Lean library `EValuesResearch` of github.com/RemyDegenne/evalues_research, 2026; written and
-  refereed by AI agents, with part of the results cited here proved in Lean (Existing
-  formalizations) (Layers 0–8).
+- [EVR26] *Answers to open questions in e-values and anytime-valid inference*, notes 01 to 72, the
+  e-values atlas and the Lean library `EValuesResearch` of github.com/RemyDegenne/evalues_research,
+  2026; written and refereed by AI agents. The results cited from Notes 58 to 72 and from the atlas
+  are proved in Lean, and part of the others (Existing formalizations) (Layers 0–10).
 - [FDR09] H. Finner, T. Dickhaus and M. Roters, *On the false discovery rate and an asymptotically
   optimal rejection curve*, Ann. Statist. 37 (2009) (Layer 8.5).
+- [For26] P. Forré, *The type-II error of test supermartingales: e-power versus the Chernoff–Stein
+  exponent*, arXiv:2609.27765 (Layer 6.2).
 - [FR25] L. Fischer and A. Ramdas, *Admissible online closed testing must employ e-values*,
   arXiv:2407.15733v4 (Layer 8.3).
 - [FS16] H. Föllmer and A. Schied, *Stochastic Finance: An Introduction in Discrete Time*, 4th
@@ -2516,6 +3284,8 @@ Original sources cited in the layers:
   data-driven alpha*, PNAS 121 (2024), arXiv:2205.00901v3 (Layer 0.4).
 - [Gut09] A. Gut, *Stopped Random Walks: Limit Theorems and Applications*, 2nd edition, Springer,
   2009 (Layer 6.3).
+- [Han78] T. S. Han, *Nonnegative entropy measures of multivariate symmetric correlations*, Inform.
+  and Control 36 (1978) (Layer 1.1).
 - [HGLLA24] Y. Hao, P. Grünwald, T. Lardy, L. Long and R. Adams, *E-values for k-sample tests with
   exponential families*, arXiv:2303.00471 (Layer 1.5).
 - [HL25] N. Hartog and L. Lei, *Family-wise error rate control with e-values*, arXiv:2501.09015v4
@@ -2526,6 +3296,8 @@ Original sources cited in the layers:
   nonasymptotic confidence sequences*, Ann. Statist. 49 (2021) (Layers 4.2, 5).
 - [HT15] J. Honda and A. Takemura, *Non-asymptotic analysis of a new bandit algorithm for
   semi-bounded rewards*, JMLR 16 (2015) (Layer 1.4).
+- [HZR26] B. Hultberg, D. Zachariah and A. H. Ribeiro, *Anytime valid confidence bands for
+  distribution functions*, arXiv:2610.36149 (Layer 5.5).
 - [IWR] N. Ignatiadis, R. Wang and A. Ramdas, *Asymptotic and compound e-values: multiple testing
   and empirical Bayes*, arXiv:2409.19812v4 (Layer 8.2).
 - [IWR24] N. Ignatiadis, R. Wang and A. Ramdas, *E-values as unnormalized weights in multiple
@@ -2537,6 +3309,7 @@ Original sources cited in the layers:
   (Layer 1.4).
 - [KCG16] E. Kaufmann, O. Cappé and A. Garivier, *On the complexity of best-arm identification in
   multi-armed bandit models*, J. Mach. Learn. Res. 17 (2016), arXiv:1407.4443 (Layer 6.4).
+- [Kec95] A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995 (Layer 1.4).
 - [KG22] W. M. Koolen and P. Grünwald, *Log-optimal anytime-valid e-values*, Int. J. Approx.
   Reason. 141 (2022) (Layers 1.2, 4.5).
 - [Kon23] N. W. Koning, *Post-hoc α hypothesis testing and the post-hoc p-value*,
@@ -2547,8 +3320,12 @@ Original sources cited in the layers:
   monotonic lower bounds and thresholds*, arXiv:2502.16019 (Layer 2.3).
 - [Kru54] W. Kruskal, *The monotonicity of the ratio of two noncentral t density functions*, Ann.
   Math. Statist. 25 (1954) (Layer 1.5).
+- [KT81] R. Krichevsky and V. Trofimov, *The performance of universal encoding*, IEEE Trans. Inform.
+  Theory 27 (1981) (Layer 4.6).
 - [LGH24] T. Lardy, P. Grünwald and P. Harremoës, *Reverse information projections and optimal
   e-statistics*, IEEE Trans. Inform. Theory 70 (2024), arXiv:2306.16646 (Layer 1.2).
+- [Lor71] G. Lorden, *Procedures for reacting to a change in distribution*, Ann. Math. Statist. 42
+  (1971) (Layer 9.3).
 - [LRR25] M. Larsson, A. Ramdas and J. Ruf, *The numeraire e-variable and reverse information
   projection*, Ann. Statist. 53 (2025), arXiv:2402.18810v4 (Layers 1, 4.3).
 - [LRR26] M. Larsson, A. Ramdas and J. Ruf, *Testing hypotheses generated by constraints*, Math.
@@ -2558,6 +3335,8 @@ Original sources cited in the layers:
 - [Lue69] D. G. Luenberger, *Optimization by Vector Space Methods*, Wiley, 1969 (Layer 1.4).
 - [MD26] I. Meah and S. Döhler, *Improved null proportion estimators for multiple discrete tests
   with plug-in FDR control*, Comput. Statist. Data Anal. 224 (2026), arXiv:2307.13557 (Layer 8.2).
+- [MH23] P. Mineiro and S. R. Howard, *Time-uniform confidence bands for the CDF under
+  nonstationarity*, arXiv:2302.14248 (Layer 5.5).
 - [MRS+26] W. Ming, A. Ramdas, Y. Shen, R. Wang and I. Waudby-Smith, *Combining e-values using
   demi-supermartingales*, arXiv:2603.10329v4 (Layer 7.2).
 - [PBKR23] A. Podkopaev, P. Blöbaum, S. Kasiviswanathan and A. Ramdas, *Sequential kernelized
@@ -2565,6 +3344,8 @@ Original sources cited in the layers:
 - [PLdHG24] M. F. Pérez-Ortiz, T. Lardy, R. de Heide and P. Grünwald, *E-statistics, group
   invariance and anytime-valid testing*, Ann. Statist. 52 (2024) (Layer 1.5, for the scale group;
   outside the roadmap otherwise).
+- [Pol85] M. Pollak, *Optimal detection of a change in distribution*, Ann. Statist. 13 (1985)
+  (Layer 9.3).
 - [RBWJ19] A. Ramdas, R. F. Barber, M. J. Wainwright and M. I. Jordan, *A unified treatment of
   multiple testing with prior knowledge using the p-filter*, Ann. Statist. 47 (2019) (Layer 8.5).
 - [RGVS23] A. Ramdas, P. Grünwald, V. Vovk and G. Shafer, *Game-theoretic statistics and safe
@@ -2579,6 +3360,8 @@ Original sources cited in the layers:
   (Layers 0.3, 2.3, 7.4).
 - [Rob70] H. Robbins, *Statistical methods related to the law of the iterated logarithm*, Ann.
   Math. Statist. 41 (1970) (Layer 4.2).
+- [Rog67] H. Rogers, *Theory of Recursive Functions and Effective Computability*, McGraw-Hill, 1967,
+  Chapter 16 (Layer 4.6).
 - [Ram26] A. Ramdas, *A complete characterization of sequential testability and change
   detectability in i.i.d. models*, arXiv:2609.05752v2 (Layers 6.1–6.3, 9.3).
 - [RR26] A. Ram and A. Ramdas, *The optimal betting wealth growth rate*, arXiv:2604.25280v1
@@ -2622,6 +3405,7 @@ Original sources cited in the layers:
   Ser. B 84 (2022), arXiv:2009.02824v5 (Layers 0.1, 0.2, 8.2, 8.5).
 - [WR23] H. Wang and A. Ramdas, *The extended Ville's inequality for nonintegrable nonnegative
   supermartingales*, arXiv:2304.01163v3 (Layer 2.3).
+- [WR26] H. Wang and A. Ramdas, *M-estimation with e-statistics*, arXiv:2605.30485 (Layer 5.6).
 - [WRB20] L. Wasserman, A. Ramdas and S. Balakrishnan, *Universal inference*, PNAS 117 (2020),
   arXiv:1912.11436v4 (Layer 4.3).
 - [WSA+24] I. Waudby-Smith, D. Arbour, R. Sinha, E. H. Kennedy and A. Ramdas, *Time-uniform central
@@ -2645,6 +3429,8 @@ Original sources cited in the layers:
   (Layer 8).
 - [XWR24] Z. Xu, R. Wang and A. Ramdas, *Post-selection inference for e-value based confidence
   intervals*, Electron. J. Statist. 18(1) (2024), 2292–2338 (Layer 8.4).
+- [YAZ22] S. Yin, S. Agrawal and A. Zeevi, *Online allocation and learning in the presence of
+  strategic agents*, arXiv:2209.12112 (Layer 5.5).
 - [YH52] K. Yosida and E. Hewitt, *Finitely additive measures*, Trans. Amer. Math. Soc. 72 (1952),
   46–66 (Layer 1.1).
 - [ZRW24] Z. Zhang, A. Ramdas and R. Wang, *On the existence of powerful p-values and e-values for

@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 import Mathlib.Basic.Real.ENatENNReal
 import Mathlib.Data.List.TFAE
+import Mathlib.Dynamics.Ergodic.Ergodic
 import Mathlib.InformationTheory.KullbackLeibler.Basic
 import Mathlib.MeasureTheory.Measure.AddContent
 import Mathlib.Probability.Independence.Basic
@@ -12,6 +13,7 @@ import Mathlib.Probability.HasCondDistrib
 import Mathlib.Probability.ProductMeasure
 import Statlib.EValues.NumeraireExistence
 import Statlib.EValues.RIPr
+import TauCeti.Probability.Process.MarkovChain
 
 /-!
 # E-values, e-processes and anytime-valid inference: suggested target signatures
@@ -745,6 +747,20 @@ theorem IsEProcess.exists_le_prod_of_finitary {𝓧 Θ : Type*} [MeasurableSpace
       ∀ n ω, E n ω ≤ ∏ k ∈ Finset.range (n + 1), h (θ k ω) (ω k) := by
   sorry
 
+/-- The mixture likelihood ratio of i.i.d. observations with the densities `f θ` and a prior of
+any mass (Layer 5.4). -/
+def mixtureLR {Θ 𝓨 : Type*} [MeasurableSpace Θ] (f : Θ → 𝓨 → ℝ≥0∞) (prior : Measure Θ) {n : ℕ}
+    (y : Fin n → 𝓨) (θ₀ : Θ) : ℝ≥0∞ :=
+  (∫⁻ θ, ∏ i, f θ (y i) ∂prior) / ∏ i, f θ₀ (y i)
+
+/-- The extended Ville set at level `α` (Layer 5.4) [CKC25; WR23]: the parameters at which the
+bound of the extended Ville inequality on the probability to reach the present value of the mixture
+likelihood ratio is at least `α`. -/
+def extendedVilleSet {Θ 𝓨 : Type*} [MeasurableSpace Θ] [MeasurableSpace 𝓨] (ρ : Measure 𝓨)
+    (f : Θ → 𝓨 → ℝ≥0∞) (prior : Measure Θ) (α : ℝ≥0∞) {n : ℕ} (y : Fin n → 𝓨) : Set Θ :=
+  {θ₀ | α ≤ ∫⁻ z, min (mixtureLR f prior (fun _ : Fin 1 ↦ z) θ₀ / mixtureLR f prior y θ₀) 1
+    ∂(ρ.withDensity (f θ₀))}
+
 /-! ## Layer 6: growth rates, power, expected stopping times and designs -/
 
 /-- The filtration of the strict past on `ℕ → 𝓧` (Layer 6.1): at time `n`, the first `n`
@@ -825,6 +841,14 @@ theorem bipolarRate_eq_zero_iff_mem_iidSaturation {𝓧 : Type*} [MeasurableSpac
     (Q₁ : Measure 𝓧) [IsProbabilityMeasure Q₁] {S₁ : Set (Measure 𝓧)}
     (hS₁ : ∀ P ∈ S₁, P univ ≤ 1) :
     bipolarRate Q₁ S₁ = 0 ↔ Q₁ ∈ iidSaturation S₁ := by
+  sorry
+
+/-- **A formula for the optimal growth rate** on every measurable space, for every null of measures
+of mass at most one (Layer 6.1) [EVR26, Note 58]: it is the smallest relative entropy to the i.i.d.
+saturation, and the minimum is attained. -/
+theorem isLeast_klIntegral_iidSaturation {𝓧 : Type*} [MeasurableSpace 𝓧] (Q₁ : Measure 𝓧)
+    [IsProbabilityMeasure Q₁] {S₁ : Set (Measure 𝓧)} (hS₁ : ∀ P ∈ S₁, P univ ≤ 1) :
+    IsLeast (klIntegral Q₁ '' iidSaturation S₁) (bipolarRate Q₁ S₁) := by
   sorry
 
 /-- The laws of the blocks of `k + 1` observations of `P`, as set functions (Layer 6.1). -/
@@ -1138,7 +1162,93 @@ theorem designRate_unique [Unique α] (μ : α → Measure 𝓨) [∀ a, IsProba
     designRate μ Λ = bipolarRate (μ default) ((fun l ↦ l default) '' Λ) := by
   sorry
 
+/-- The saturation of a set of instances (Layer 6.4): the families of finite measures whose tables
+are in the effective null of the tables of the instances, for every design. -/
+def designSaturation (Λ : Set (α → Measure 𝓨)) : Set (α → Measure 𝓨) :=
+  {S | (∀ a, IsFiniteMeasure (S a)) ∧ ∀ n : α → ℕ, n ≠ 0 →
+    (Measure.pi fun a ↦ Measure.pi fun _ : Fin (n a) ↦ S a) ∈
+      effectiveSet ((fun l ↦ Measure.pi fun a ↦ Measure.pi fun _ : Fin (n a) ↦ l a) '' Λ)}
+
+/-- **A formula for `D*`** on every measurable space (Layer 6.4) [EVR26, Note 58]: the value of the
+game of [GK16] played against the saturation of the set of instances. -/
+theorem designRate_eq_iSup_iInf_designSaturation [Nonempty α] (μ : α → Measure 𝓨)
+    [∀ a, IsProbabilityMeasure (μ a)] {Λ : Set (α → Measure 𝓨)}
+    (hΛ : ∀ l ∈ Λ, ∀ a, IsProbabilityMeasure (l a)) :
+    designRate μ Λ = ⨆ (w : α → ℝ≥0) (_ : ∑ a, w a = 1), ⨅ S ∈ designSaturation Λ,
+      ∑ a, ((w a : ℝ≥0∞) : EReal) * klIntegral (μ a) (S a) := by
+  sorry
+
 end Designs
+
+section TypeII
+
+variable {𝓧 : Type*} [MeasurableSpace 𝓧]
+
+/-- The Chernoff–Stein exponent of an e-variable under the alternative [For26] (Layer 6.2). -/
+def chernoffSteinExponent (P₁ : Measure 𝓧) (E : 𝓧 → ℝ≥0∞) : EReal :=
+  ⨆ s : ℝ≥0, -ENNReal.log (∫⁻ x, E x ^ (-(s : ℝ)) ∂P₁)
+
+/-- **The exponent of the type II error of a product of i.i.d. e-values**, for the test at a fixed
+time and for the sequential test, with no condition on the moments (Layer 6.2) [EVR26, Note 65]. -/
+theorem tendsto_neg_log_typeIIError_div {P₀ P₁ : Measure 𝓧} [IsProbabilityMeasure P₀]
+    [IsProbabilityMeasure P₁] (hac : P₁ ≪ P₀) {E : 𝓧 → ℝ≥0∞} (hE : IsEVar E {P₀}) {α : ℝ≥0∞}
+    (hα0 : α ≠ 0) (hα1 : α ≤ 1) :
+    Tendsto (fun t : ℕ ↦ -ENNReal.log (Measure.infinitePi (fun _ : ℕ ↦ P₁)
+        {ω | ∏ i ∈ Finset.range t, E (ω i) ≤ α⁻¹}) / (t : EReal)) atTop
+        (𝓝 (chernoffSteinExponent P₁ E)) ∧
+      Tendsto (fun t : ℕ ↦ -ENNReal.log (Measure.infinitePi (fun _ : ℕ ↦ P₁)
+        {ω | ∀ n ≤ t, ∏ i ∈ Finset.range n, E (ω i) ≤ α⁻¹}) / (t : EReal)) atTop
+        (𝓝 (chernoffSteinExponent P₁ E)) := by
+  sorry
+
+end TypeII
+
+section SecondOrder
+
+variable {𝓧 : Type*} [MeasurableSpace 𝓧]
+
+/-- The smallest expected number of observations under `Q₁` of a sequential test of level `α` of
+the i.i.d. null (Layer 6.5). -/
+def minSampleSize (Q₁ : Measure 𝓧) (S₁ : Set (Measure 𝓧)) (α : ℝ≥0∞) : ℝ≥0∞ :=
+  ⨅ (τ : (ℕ → 𝓧) → WithTop ℕ) (_ : IsLevelStoppingTime τ piLT (iidNull S₁) α),
+    ∫⁻ ω, ENat.toENNReal (τ ω) ∂Measure.infinitePi (fun _ : ℕ ↦ Q₁)
+
+/-- The likelihood ratio of two laws without absolute continuity, `∞` where only `Q₁` has a
+positive density (Layer 4.1). -/
+def likelihoodRatio (Q₁ P : Measure 𝓧) (x : 𝓧) : ℝ≥0∞ :=
+  Q₁.rnDeriv (Q₁ + P) x / P.rnDeriv (Q₁ + P) x
+
+/-- The generalized likelihood ratio test: the first time `n ≥ 1` at which all the likelihood
+ratios of `Q₁` against the null laws are at least `c` (Layer 6.5). -/
+def glrTime (Q₁ : Measure 𝓧) (S₁ : Set (Measure 𝓧)) (c : ℝ≥0∞) : (ℕ → 𝓧) → WithTop ℕ :=
+  hittingAfter (fun n ω ↦ ⨅ P ∈ S₁, ∏ i ∈ Finset.range n, likelihoodRatio Q₁ P (ω i)) (Ici c) 1
+
+/-- **A test optimal up to a constant against a finite null**, with no condition on the moments
+(Layer 6.5) [EVR26, Note 60]. -/
+theorem exists_lintegral_glrTime_le_minSampleSize_add (Q₁ : Measure 𝓧) [IsProbabilityMeasure Q₁]
+    {S₁ : Set (Measure 𝓧)} (hfin : S₁.Finite) (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P)
+    (hQ₁ : Q₁ ∉ S₁) :
+    ∃ C : ℝ≥0, ∀ b : ℝ, ∫⁻ ω, ENat.toENNReal (glrTime Q₁ S₁ (ENNReal.ofReal (Real.exp b)) ω)
+        ∂Measure.infinitePi (fun _ : ℕ ↦ Q₁) ≤
+      minSampleSize Q₁ S₁ (ENNReal.ofReal (Real.exp (-b))) + C := by
+  sorry
+
+/-- The projection of the alternative is a null law, property J of Layer 6.6: the numeraire of one
+observation is its likelihood ratio against a null law that dominates it. -/
+def ProjectionInNull (Q₁ : Measure 𝓧) (S₁ : Set (Measure 𝓧)) : Prop :=
+  ∃ P ∈ S₁, Q₁ ≪ P ∧ numeraire Q₁ S₁ =ᵐ[Q₁] Q₁.rnDeriv P
+
+/-- For a null in which one law attains the smallest relative entropy, the projection is in the null
+exactly when the largest e-power of one observation is `KL_inf` (Layer 6.6) [EVR26, e-values
+atlas]. -/
+theorem projectionInNull_iff_maxLogGrowth_one_eq {Q₁ : Measure 𝓧} [IsProbabilityMeasure Q₁]
+    {S₁ : Set (Measure 𝓧)}
+    (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) (hfin : klInf Q₁ S₁ < ⊤)
+    (hmin : ∃ P ∈ S₁, klIntegral Q₁ P = klInf Q₁ S₁) :
+    ProjectionInNull Q₁ S₁ ↔ maxLogGrowth Q₁ S₁ 1 = klInf Q₁ S₁ := by
+  sorry
+
+end SecondOrder
 
 /-! ## Layer 7: merging e-values -/
 
@@ -1317,6 +1427,113 @@ theorem isOptionallyARLValid_iff_exists_isEDetector (S₁ : Set (Measure 𝓧)) 
       IsEDetector M piLT (iidNull S₁) ∧ (∀ ω, M 0 ω = 0) ∧ ∀ ω, T ω = hittingAfter M (Ici γ) 1 ω := by
   sorry
 
+/-- Countably many events of finitely many observations, null under every pre-change law, one of
+which each post-change law charges (Layer 9.3) [Ram26, Corollary 4.19]. -/
+def HasSureCertificate (S₁ T₁ : Set (Measure 𝓧)) : Prop :=
+  ∃ (n : ℕ → ℕ) (B : (m : ℕ) → Set (Fin (n m) → 𝓧)), (∀ m, n m ≠ 0) ∧
+    (∀ m, MeasurableSet (B m)) ∧
+    (∀ m, ∀ P ∈ S₁, Measure.pi (fun _ : Fin (n m) ↦ P) (B m) = 0) ∧
+    ∀ Q ∈ T₁, ∃ m, Measure.pi (fun _ : Fin (n m) ↦ Q) (B m) ≠ 0
+
+/-- **Bounded detection delays are equivalent to a sure certificate** (Layer 9.3) [EVR26, Note 65];
+the forms with auxiliary variables and with fixed-horizon validity are in the README. -/
+theorem hasSureCertificate_iff_exists_lordenDelay_le {S₁ T₁ : Set (Measure 𝓧)}
+    (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) (hT₁ : ∀ Q ∈ T₁, IsProbabilityMeasure Q) :
+    HasSureCertificate S₁ T₁ ↔ ∃ T : ℝ → (ℕ → 𝓧) → WithTop ℕ,
+      (∀ γ, 1 ≤ γ → IsOptionallyARLValid S₁ (ENNReal.ofReal γ) (T γ)) ∧
+      ∀ Q ∈ T₁, ∃ C ≠ ∞, ∀ γ, 2 ≤ γ → lordenDelay S₁ Q (T γ) ≤ C := by
+  sorry
+
+/-- A guessing scheme for `Q` against `S₁` (Layer 9.3) [EVR26, Note 61]: a guess is made of a
+uniform seed and `t` observations, and `E h` is a bet on the next `m` observations, of rate at
+least `r` under `Q` and valid for each `P ∈ S₁` with probability at least `c`. -/
+structure IsGuessingScheme (Q : Measure 𝓧) (S₁ : Set (Measure 𝓧)) (t m : ℕ) (c r : ℝ)
+    (E : ℝ × (Fin t → 𝓧) → (Fin m → 𝓧) → ℝ) : Prop where
+  length_ne_zero : m ≠ 0
+  confidence_pos : 0 < c
+  rate_pos : 0 < r
+  measurable : Measurable (Function.uncurry E)
+  bounded : ∃ δ B : ℝ, 0 < δ ∧ ∀ h x, E h x ∈ Icc δ B
+  rate_le : ∀ h, m * r ≤ ∫ x, Real.log (E h x) ∂Measure.pi fun _ : Fin m ↦ Q
+  confidence_le : ∀ P ∈ S₁, ENNReal.ofReal c ≤ ((volume.restrict (Icc (0 : ℝ) 1)).prod
+    (Measure.pi fun _ : Fin t ↦ P)) {h | ∫ x, E h x ∂(Measure.pi fun _ : Fin m ↦ P) ≤ 1}
+
+/-- The rate `Δ` of the guessing schemes (Layer 9.3): the inverse of the constant of the smallest
+detection delays under the control of the average run length, for a uniformly absolutely continuous
+post-change law. -/
+def guessRate (Q : Measure 𝓧) (S₁ : Set (Measure 𝓧)) : EReal :=
+  0 ⊔ ⨆ (t : ℕ) (m : ℕ) (c : ℝ) (r : ℝ) (E : ℝ × (Fin t → 𝓧) → (Fin m → 𝓧) → ℝ)
+    (_ : IsGuessingScheme Q S₁ t m c r E), (r : EReal)
+
+/-- `d ≤ Δ ≤ KL_inf`, and `Δ` is positive exactly when `d` is (Layer 9.3). -/
+theorem guessRate_mem_Icc (Q : Measure 𝓧) [IsProbabilityMeasure Q] {S₁ : Set (Measure 𝓧)}
+    (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) :
+    guessRate Q S₁ ∈ Icc (bipolarRate Q S₁) (klInf Q S₁) ∧
+      (0 < guessRate Q S₁ ↔ 0 < bipolarRate Q S₁) := by
+  sorry
+
 end ARL
+
+/-! ## Layer 10: Markov, hidden Markov and stationary nulls -/
+
+section DependentNulls
+
+variable {A : Type*} [MeasurableSpace A]
+
+/-- The first `n` letters of a sequence. In LMLExplore it is `initSeg`. -/
+def initSeg (n : ℕ) (ω : ℕ → A) : Fin n → A := fun i ↦ ω i
+
+/-- The largest e-power of the first `n` letters under a law of sequences, for a null of laws of
+sequences: the number `a n` of Layer 10. -/
+def seqLogGrowth (Q : Measure (ℕ → A)) (N : Set (Measure (ℕ → A))) (n : ℕ) : EReal :=
+  maxEPower (Q.map (initSeg n)) (mapNull (initSeg n) N)
+
+/-- For an i.i.d. null, it is the growth of Layer 6.1. -/
+theorem seqLogGrowth_iidNull (Q₁ : Measure A) [IsProbabilityMeasure Q₁] {S₁ : Set (Measure A)}
+    (hS₁ : ∀ P ∈ S₁, IsProbabilityMeasure P) (n : ℕ) :
+    seqLogGrowth (Measure.infinitePi fun _ : ℕ ↦ Q₁) (iidNull S₁) n = maxLogGrowth Q₁ S₁ n := by
+  sorry
+
+/-- The likelihood ratio of the first `n` letters of a law `U` of sequences against the largest
+likelihood of the null (Layer 10.1). -/
+def seqLikelihoodRatio (U : Measure (ℕ → A)) (N : Set (Measure (ℕ → A))) (n : ℕ) (ω : ℕ → A) :
+    ℝ≥0∞ :=
+  U {η | ∀ i < n, η i = ω i} / ⨆ P ∈ N, P {η | ∀ i < n, η i = ω i}
+
+/-- **The likelihood ratio against the largest likelihood is an e-process** for every null of laws
+of sequences on a countable alphabet (Layer 10.1) [WRB20]. -/
+theorem isEProcess_seqLikelihoodRatio [Countable A] [MeasurableSingletonClass A]
+    {U : Measure (ℕ → A)} [IsProbabilityMeasure U] {N : Set (Measure (ℕ → A))}
+    (hN : ∀ P ∈ N, IsProbabilityMeasure P) :
+    IsEProcess (seqLikelihoodRatio U N) piLT N := by
+  sorry
+
+/-- The relative entropy rate of two laws of sequences. -/
+def relEntropyRate (Q P : Measure (ℕ → A)) : ℝ≥0∞ :=
+  limsup (fun n : ℕ ↦ klDiv (Q.map (initSeg n)) (P.map (initSeg n)) / n) atTop
+
+/-- The law of the observations of a hidden Markov model with initial law `μ`, transition kernel
+`T` and emission kernel `B` (LimitTheorems 3.5). -/
+def hiddenMarkovLaw {S : Type*} [MeasurableSpace S] (μ : Measure S) (T : Kernel S S)
+    [IsMarkovKernel T] (B : Kernel S A) [IsMarkovKernel B] : Measure (ℕ → A) :=
+  (TauCeti.Probability.markovChainLaw (μ ⊗ₘ B)
+    ((T ⊗ₖ B.prodMkLeft S).comap Prod.fst measurable_fst)).map fun ω t ↦ (ω t).2
+
+/-- **The rate of a hidden Markov null** (Layer 10.5) [EVR26, Note 62]: against a stationary ergodic
+law on a finite alphabet, for any set of parameters with all the initial laws, `a n / n` converges
+to the smallest relative entropy rate, computed with an initial law `μ₀` that charges every hidden
+state. The Markov chains are the case of an emission kernel that shows the state. -/
+theorem tendsto_seqLogGrowth_hiddenMarkov_div [Finite A] [MeasurableSingletonClass A]
+    {S ι : Type*} [Finite S] [MeasurableSpace S] [MeasurableSingletonClass S]
+    (T : ι → Kernel S S) [∀ i, IsMarkovKernel (T i)] (B : ι → Kernel S A)
+    [∀ i, IsMarkovKernel (B i)] {Q : Measure (ℕ → A)} [IsProbabilityMeasure Q]
+    (hQ : Ergodic (fun (ω : ℕ → A) n ↦ ω (n + 1)) Q) {μ₀ : Measure S} [IsProbabilityMeasure μ₀]
+    (hμ₀ : ∀ s, μ₀ {s} ≠ 0) :
+    Tendsto (fun n : ℕ ↦ seqLogGrowth Q {P | ∃ (i : ι) (μ : Measure S), IsProbabilityMeasure μ ∧
+        P = hiddenMarkovLaw μ (T i) (B i)} n / (n : EReal)) atTop
+      (𝓝 ((⨅ i, relEntropyRate Q (hiddenMarkovLaw μ₀ (T i) (B i)) : ℝ≥0∞) : EReal)) := by
+  sorry
+
+end DependentNulls
 
 end LMLRoadmaps.EValues

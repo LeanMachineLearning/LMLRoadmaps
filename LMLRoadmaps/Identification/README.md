@@ -15,7 +15,13 @@ are:
 - the elimination algorithms with gap-dependent guarantees;
 - successive rejects and sequential halving with the fixed-budget lower bounds, including the
   non-existence of a complexity in fixed-budget best arm identification;
-- the characteristic time and asymptotically optimal algorithms of linear identification.
+- the characteristic time and asymptotically optimal algorithms of linear identification;
+- the complexity of tasks with several correct answers, for arms with any laws: `log (1/δ)` over the
+  largest rate of designs `D*` of a correct answer when these are finitely many, and over a rate
+  with a randomized answer otherwise;
+- the second-order term of the expected number of samples: `(1/2) log log (1/δ)` in the worst case
+  over a compact set of Gaussian best arm instances, and the `√(log (1/δ))` that fixed proportions
+  and C-tracking lose.
 
 Build the surrounding library at the generality the research literature uses, so that papers in
 the area can be written on top of it:
@@ -52,7 +58,8 @@ convergence in distribution).
 This roadmap owns identification in stochastic bandits with a finite set of arms (pure
 exploration): fixed-confidence and fixed-budget identification for arbitrary identification
 tasks, with single or multiple correct answers, in unstructured models and in linear models.
-It also owns three sequential-learning tools that the Bandits and ReinforcementLearning roadmaps
+It also owns the stochastic bandit with seeds and the algorithms that start again or switch
+(Layer 0.6), and three sequential-learning tools that the Bandits and ReinforcementLearning roadmaps
 build on: the chain rule for the divergence of stopped histories (Layer 2.1), the transfer from
 runs to the per-arm observation streams (Layer 4.1), and conditional domination of moment
 generating functions with its exponential supermartingales (Layer 4.2). It owns the separability
@@ -75,6 +82,8 @@ separable pseudo-metrizable space (Layer 5.4).
 | Fenchel conjugates, Bregman divergences | Tau Ceti `Analysis/Convex/Conjugate.lean` (`fenchelConjugate`, for a bilinear pairing), LML `ForMathlib/Analysis/Convex/Bregman/Basic.lean` (`bregDiv`) |
 | Minimax theorems, continuity of suprema over compact sets | Mathlib `Topology/Sion.lean` (`Sion.minimax`, `Sion.exists_isSaddlePointOn`), Tau Ceti `Topology/Sion.lean`, Mathlib `Topology/Order/Compact.lean` (`IsCompact.continuous_sSup`, `IsCompact.continuous_sInf`) |
 | Designs: their value, rate and growth, and the Wald inequality with a design | EValues roadmap, Layer 6.4; LMLExplore `EValues/BipolarRate/Design/` (`designLaw`, `designValue`, `designRate`, `designGrowth`, `designBlockEquiv`, `Learning.IsAlgEnvSeq.eintegral_log_le_designRate_mul_lintegral`, `Learning.IsAlgEnvSeq.eintegral_log_le_designGrowth`), `Probability/ProductMeasure/Table.lean` (`restartShape`), `Identification/Task/DesignRate.lean` (`IdentTask.designRate_le_inv_charTime`), `Identification/LowerBound.lean` (`IdentTask.IsDeltaCorrect.klBer_le_designRate_mul_expectedStoppingTime`) |
+| Vector central limit theorem, expected maxima of Gaussian vectors, supremum of a random walk with negative drift, partial sums of powers | LimitTheorems roadmap, Layers 4 and 5 |
+| Mean map of a vector exponential family; explicit e-processes | EValues roadmap, Layers 1.5 and 4.6 |
 | Convergence in distribution, joint lower semicontinuity of the relative entropy | Mathlib `MeasureTheory/Measure/LevyProkhorovMetric.lean` (`LevyProkhorov.probabilityMeasureHomeomorph`, pseudo-metrizability of `ProbabilityMeasure X` for a separable pseudo-metrizable `X`), Tau Ceti `InformationTheory/KullbackLeibler/Variational.lean` (`TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`), `MeasureTheory/Measure/ProbabilityMeasure/Separable.lean` (separability for second-countable standard Borel spaces) |
 
 Build missing material in this roadmap where it is listed as a target, and consume existing
@@ -100,8 +109,8 @@ Outside this roadmap:
   $\mathrm{KL}_{\inf}$ for nonparametric classes (bounded or heavy-tailed arms), including the
   bounded-arm Top Two results of [JDBdHK22]. The $\mathrm K_{\inf}$ transportation costs of these
   classes (Layer 1.4), their lower bounds (Layer 2.3), the elimination algorithms for
-  sub-Gaussian or bounded arms (Layers 7, 8.1–8.2) and the algorithm of Layer 5.4, which attains
-  $T^*$ for the best arm among the laws on $[0,1]$, are in scope;
+  sub-Gaussian or bounded arms (Layers 7, 8.1–8.2) and the algorithms of Layers 5.4 and 5.5, which
+  attain $T^*$ for the best arm among the laws on $[0,1]$, are in scope;
 - the Borel model of [DS26, Counterexample A.5], in which no algorithm attains $D^*$ at
   every model, and the one-stream counterexample it is built on
   [DS26, Counterexample A.4]: their proofs rest on an analytic set that is not Borel.
@@ -218,18 +227,18 @@ forms above, and that development may be adapted to them.
 
 | Layer | Content | Prerequisites |
 | --- | --- | --- |
-| 0 | Identification algorithms, correctness, sample complexity and phased elimination | LML `IdentAlg` |
+| 0 | Identification algorithms, correctness, sample complexity, phased elimination, seeds and restarts | LML `IdentAlg` |
 | 1 | Identification tasks, exponential families and product models | Layer 0 |
 | 2 | Change of measure and lower bounds | Layers 0–1; Bandits roadmap Layer 4; EValues roadmap Layer 6.4 for item 3 |
 | 3 | The pure exploration game | Layer 1; Bandits roadmap Layer 8 (design operators) |
 | 4 | Deviation inequalities and GLR stopping rules | Layers 1, 3; Bandits roadmap Layer 1 |
-| 5 | Tracking and asymptotically optimal sampling rules | Layers 2–4; EValues roadmap Layers 6.1 and 6.4 for item 4 |
+| 5 | Tracking, asymptotically optimal sampling rules, several correct answers, second-order terms | Layers 0.6, 2–4; EValues roadmap Layers 6.1 and 6.4 for items 4 and 5, and 1.5 for item 6; LimitTheorems roadmap Layers 4 and 5 for item 6 |
 | 6 | Game-based, Top Two and Frank–Wolfe sampling rules | Layers 3–5; Bandits roadmap Layer 6 |
 | 7 | Elimination and confidence-bound algorithms | Layers 0–2, 4 |
 | 8 | Fixed-budget identification | Layers 0–3; EValues roadmap Layers 3 and 4 for item 5 |
 | 9 | Linear identification | Layers 2–6; Bandits roadmap Layer 8 |
 
-## Layer 0: Identification algorithms, correctness, sample complexity and phased elimination
+## Layer 0: Identification algorithms, correctness, sample complexity, phases and seeds
 
 1. **Constructions and canonical runs.**
    - Construct an identification algorithm from per-length rules: a sampling rule, measurable
@@ -299,6 +308,41 @@ forms above, and that development may be adapted to them.
    - Successive elimination (Layer 7.1), median elimination (Layer 7.2), successive rejects
      (Layer 8.1), sequential halving (Layer 8.2) and RAGE (Layer 9.3) are instances: construct each
      of them through this constructor and prove their results through these lemmas.
+6. **Seeds, rounds and restarts** [EVR26, Notes 59 and 61].
+   - Define the *stochastic bandit with seeds*, the stationary environment in which the learner
+     observes at the start of every round a seed of law `π`, independent of the past, and in which
+     the feedback of the arm `a` has law `ν a` whatever the seeds are. With `π` a Dirac mass it is
+     `Environment.bandit`. An identification algorithm in this environment can randomize its
+     stopping rule and its answer, and use its earlier randomization. Prove the reduction: an
+     algorithm that uses the seed of a round only after the action of this round is an algorithm of
+     the bandit whose feedbacks are the pairs of a feedback and a seed, with the same stopping time
+     and the same law of the answer.
+   - Build the array model of LMLExplore's `Bandits/ArrayModel/` for algorithms with seeds: the
+     history as a function of the seeds and of a table of observations, the shape of the entries
+     read before a stopping time of the rounds, which determines the stopped history, and the law of
+     the sequence of rounds. The Wald inequality with a design (EValues 6.4) and the bounds of Layer
+     2 then hold for algorithms with seeds; the case without seeds is a corollary.
+   - For an identification algorithm, define the conditional law of its answer, on the event that it
+     stops within `n` rounds, given the first `n` rounds: a kernel that does not depend on the
+     environment.
+   - Define the algorithm that starts `alg` again, without its past, every `N` rounds, and the one
+     that runs `alg` for `m` rounds and then an algorithm chosen by a function of these rounds. For
+     an environment that is stationary from the round `m` on, prove that, given an event of the
+     first `m` rounds on which the policies of the next rounds are those of an algorithm `alg'`, the
+     rounds from `m` on have the law of the first rounds of `alg'`; and that, given an event of the
+     first `j N` rounds, the blocks of `N` rounds of the restarted algorithm from the round `j N` on
+     are independent and have the law of the first one. EValues 9.3 uses it for changes in several
+     streams.
+   - Define the *repeated test*: attempts that each observe a table of a fixed design, choose from
+     it a decision in a countable type, and accept it or not after a table of a design that depends
+     on the decision, until the first acceptance, after which the answer is drawn from a law that
+     depends on the decision. Prove that the attempts are independent, that the probability of a
+     wrong answer is at most the sum over the attempts of the probabilities to accept a wrong
+     decision, and that the expected number of rounds is at most the length of the first attempt
+     plus a term proportional to the probability of failure of an attempt.
+   - Define, for two identification algorithms with the same sampling rule, the algorithm that stops
+     with the first of them, and the algorithm whose answer is drawn from a kernel applied to the
+     answer. Prove the bounds on their stopping times and error probabilities.
 
 ## Layer 1: Identification tasks, exponential families and product models
 
@@ -854,6 +898,14 @@ the alternatives, and conditional domination by any cumulant generating function
      convergence of the proportions when the targets converge) [GK16, Lemmas 7, 8, 15, 17, 20,
      Proposition 9].
    - Prove cumulative tracking [DKM19, Lemma 7].
+   - **Tracking the sums of any targets.** Define the rule that pulls an arm maximizing
+     `∑ s ≤ t, w_a(s) - N_a(t)`, for any targets `w(s)` in the simplex computed from the history.
+     C-tracking is this rule for the projections of [GK16] on the truncated simplex, which have a
+     measurable choice, and for LMLExplore's mixtures `(1 - K ε_s) w(s) + ε_s`. Prove that the
+     counts of an arm differ from the sum of its targets by at most a constant that depends on `K`
+     only, and that when `w(s) → w` and `ε_s √s → e` the mixtures are
+     `w(s) + v / (2 √s) + o(1 / √s)` with `v = 2 e (1 - K w)`. LMLExplore's `cTracking` becomes an
+     instance. The shift `v` appears in the second-order term of Layer 5.6.
    - **Sufficient exploration in event form** [GK16, Lemma 19]. For arms dominated by exponential
      families and any sampling rule, prove: if on events $G_T$ every arm has at least $g(t)$ pulls
      at every round $t\in[h(T),T]$, for a nondecreasing $g$, then the probability of $G_T$ and of
@@ -882,6 +934,10 @@ the alternatives, and conditional domination by any cumulant generating function
    - For the two-parameter Gaussian model, prove that Track-and-Stop with the empirical means and
      variances as estimator and the thresholds of Layer 4.5 is $\delta$-PAC and asymptotically
      optimal for the characteristic time of that model [JDK23a].
+   - Prove that, along a measurable map into a set of models on which the costs of the alternatives
+     to `i` are upper semicontinuous, the value `D(θ, ¬i)` of the game is measurable and the optimal
+     allocations have a measurable selection [EVR26, Note 67], so that the plug-in rules above need
+     no continuity of `w*`.
    - Prove that for multiple answers Track-and-Stop reaches only
      $\max_{w\in\mathrm{conv}\,w^*(\mu)}D(\mu,w)^{-1}$ [DK19, Theorems 7, 9].
 3. **Sticky Track-and-Stop** [DK19, Algorithm 1].
@@ -1080,12 +1136,147 @@ the alternatives, and conditional domination by any cumulant generating function
      algorithm of this item with these experts attains `T*` at all these models, with no
      hypothesis on the optimal allocations.
 
+   - **Families with a vector statistic, and Gaussian arms with unknown variances**
+     [EVR26, Note 71]. The same for arms in the families of Layer 1.3: with the coordinates of a
+     vector statistic as the test functions of the arm, the envelopes agree with the costs at every
+     admissible model `θ` and answer `i` at which the costs of the alternatives are lower
+     semicontinuous, since `KL(κ, ρ_η) ≥ KL(ρ_{η'}, ρ_η)` for every law `κ` under which the
+     statistic is integrable with the mean that it has under `ρ_{η'}`. So `D* = 1/T*(θ)` at the
+     models with a single correct answer. For the best arm among Gaussian arms of means `m_a` and
+     unknown variances `σ_a² > 0`, prove that the characteristic time is given by `1/T* = ⨆ w, ⨅ b ≠
+     i, ⨅ x, (w_i / 2) log (1 + (m_i - x)² / σ_i²) + (w_b / 2) log (1 + (m_b - x)² / σ_b²)`
+     [JDK23a], that it is positive, that `D* = 1/T*`, and that the algorithm of this item attains it
+     with experts computed from finite partitions of the line and their Krichevsky–Trofimov mixtures
+     (EValues 4.6), with no selection of the experts.
+5. **Several correct answers** [EVR26, Note 59]. The tasks have any set of answers, a measurable
+   space, and any measurable sets of correct answers; the algorithms have seeds (Layer 0.6) and are
+   `δ`-correct when they stop (Conventions). Let `D*_i(θ) = D*(θ, ¬i)`, `D_max(θ) = ⨆ i, D*_i(θ)`,
+   to which the wrong answers do not contribute at an admissible model, and `C(θ, δ)` the infimum of
+   `E_θ[τ]` over the `δ`-correct algorithms.
+   - **Strong converse for designs.** For `ρ > D*(κ, Λ)` and `ε > 0`, prove that there is an `n₀`
+     such that for all `n ≥ n₀`, all seeds and all sampling rules, a function of the first `n`
+     rounds with values in `[0, 1]` and mean at most `exp (-ρ n)` under every instance of `Λ` has
+     mean at most `ε` under `κ`. For independent observations, prove the form that is uniform in the
+     space, the law and the null along finitely many sparse scales. Prove that if `Z t` has mean at
+     most `1` under the instances of `Λ`, for functions of `t` rounds of any sampling rules, then
+     `limsup (1/t) log (Z t) ≤ D*` almost surely under `κ`.
+   - **Lower bounds for finitely many correct answers.** At an admissible model `θ` with `m` correct
+     answers, prove for every `c < 1 / D_max(θ)` and `ε > 0` that, for `δ` small enough, every
+     `δ`-correct algorithm has `P_θ(τ ≤ c log (1/δ)) ≤ ε`, the threshold on `δ` depending on neither
+     the algorithm nor its seeds; that `liminf C(θ, δ) / log (1/δ) ≥ 1 / D_max(θ)`, which contains
+     [DK19, Theorem 1] and the last bullet of Layer 2.3; the same almost surely, for stopping times
+     that are nonincreasing in `δ` and along sequences of levels with `∑ k, δ k ^ ε < ∞` for all
+     `ε > 0`; and, if `D_max(θ) = 0`, that every `δ`-correct algorithm stops with probability at
+     most `(1 + m) δ`. At a fixed level, prove `E_θ[τ] ≥ kl(p, δ) / D*_i(θ)` when the answer `i` has
+     probability `p ≥ δ`, and `E_θ[τ] ≥ kl((1 - δ)/m, δ) / D_max(θ)` when `(1 - δ)/m ≥ δ`; Layer 2.3
+     is the case `m = 1`.
+   - **Domination.** Say that a tuple `S` of measures of mass at most `1`, one for each arm,
+     dominates `Λ` at `κ` when for all sampling and stopping rules and every e-variable `Y ≥ 0` for
+     `Λ` of the stopped history, `E_κ[Y ∏ t < τ, dS_{A t}/dκ_{A t} (Y t) 1{τ < ∞}] ≤ 1`. Prove that
+     geometric mixtures of finitely many instances of `Λ` dominate, that `D*(κ, Λ)` is the infimum
+     over the dominating tuples of `max a, H(κ a | S a)`, the relative entropy with respect to a
+     measure of mass at most `1` (by a minimax theorem for finitely many costs in `[0, ∞]` of which
+     a mixture of two decisions is at least a third one, with no topology on the decisions), and
+     the non-asymptotic lower bound
+     `P_θ(τ ≤ n) ≤ δ + m (η + n v / x²)`, `x = log (η/δ) - n h > 0`, when the alternatives to each
+     correct answer are dominated with divergences at most `h` and log-likelihood ratios of variance
+     at most `v`.
+   - **Algorithms.** A sequence of experts (item 4) determines `D_max` at `θ` when the supremum of
+     its values at `θ`, over all the answers, is `D_max(θ)`. Prove that for every sequence of
+     experts one family of `δ`-correct algorithms has `limsup E_θ[τ_δ] / log (1/δ) ≤ 1 / D_max(θ)`
+     at every model `θ` at which the sequence determines `D_max`, whatever the number of correct
+     answers. So `C(θ, δ) / log (1/δ) → 1 / D_max(θ)` at every admissible `θ` with finitely many
+     correct answers, and one family attains it at all the dominated models of a task with countably
+     many answers and countably generated observations, and at all the models of a countable set.
+     Item 4's algorithm, with one product for each answer, can be twice as slow: give the example
+     with two Bernoulli arms and two correct answers.
+   - **One sampling rule for all the levels.** Prove the same with a sampling rule that does not
+     depend on `δ` and draws its answer at random times with seeds uniform on `[0, 1]`; and, without
+     random times, that for each `ε > 0` one sampling rule that sticks to an answer reaches, in mean
+     and almost surely, `1 / (D_ε - 2 ε)` with `D_ε = min (D_max(θ)) (1/ε)`, when `D_ε > 2 ε`.
+   - **Infinitely many correct answers.** Let `ω(θ, s)` be the infimum, over the laws of an answer
+     `i` and of a design `r ≠ 0`, of the largest probability that a nonempty set `Λ` of admissible
+     models, all alternatives to `i`, has its rate for the blocks of shape `r` smaller than `s |r|`;
+     and `D_rand(θ)` the infimum of the `s > 0` with `ω(θ, s) > 0`. Prove `D_max ≤ D_rand`, with
+     equality when for every `s > D_max(θ)` finitely many sets `Λ` of admissible models with
+     `D*(θ, Λ) < s` cover the answers, in particular for finitely many correct answers. Prove that
+     for every set of answers no `δ`-correct algorithm stops before `log (1/δ) / s`,
+     `s > D_rand(θ)`, with a probability that does not tend to `0`, uniformly over the algorithms,
+     hence `liminf C(θ, δ) / log (1/δ) ≥ 1 / D_rand(θ)`.
+   - Say that `θ` has *uniform exponents* when each arm has events of `n` observations of
+     probability tending to `1` under `θ` and at most `exp (-n ((1 - ε) KL(θ a, θ' a) - ε))` under
+     every admissible `θ'`, for `n ≥ n₀` with an `n₀` that does not depend on `θ'`. Prove that this
+     holds for finite alphabets and for one-parameter exponential families, that `D*_i` is then the
+     value `D(θ, ¬i)` of the game of Layer 3, so that `1 / D_max` is the characteristic time of
+     [DK19], that `C(θ, δ) / log (1/δ) → 1 / D_rand(θ)`, and that in both cases one family of
+     algorithms attains this limit at every admissible model, for any set of admissible models and
+     any measurable sets of correct answers.
+   - **Examples.** A blind task: infinitely many answers, at most one of them wrong at each model,
+     which needs no observation although `0 < D_max < ∞`; a task with
+     `D_max(θ) = kl(1/2, 3/10) < D_rand(θ) = kl(1/2, 1/10)`, whose complexity is
+     `log (1/δ) / D_rand(θ)`; and one with one arm, countably many answers, all of them correct at
+     `θ`, `D_max(θ) = 0`, `D_rand(θ) = ∞` and `E_θ[τ] ≥ δ⁻³ / 4096` for every `δ`-correct algorithm
+     with `δ ≤ 1/8`, so that `1 / D_rand` is not the constant in general.
+6. **Second-order terms** [EVR26, Note 67]. Let the *excess* of a `δ`-correct algorithm at a model
+   `θ` with a single correct answer be `D* E_θ[τ] - log (1/δ)`, with `D* = 1/T*(θ)`, and let
+   `b = log (1/δ)`.
+   - **The noise of a bandit run.** For functions `f a` of the feedback of the arm `a`, centered
+     under `ν a`, prove for the sums `∑ s < t, f (A s) (Y s)` along any sampling rule: mean zero and
+     the second moment `∑ a, E[N_a(σ)] Var(f a)` at a bounded stopping time `σ` of
+     `filtrationAction`; the central limit theorem, with the limit of the characteristic functions,
+     when the counts `N_a(σ k) / k` converge in mean; and the maximal inequalities after a given
+     time, on an event of the past, for sub-Gaussian feedback and for functions with
+     `∫ exp (f a) dν a ≤ 1`.
+   - **Gaussian best arm: the optimal proportions.** For arms of variance one, `a` the best arm of
+     `μ` and `e_j = (μ_a - μ_j)² / 2`, prove that the optimal proportions are `w_a = D* / r` and
+     `w_j = D* / (e_j - r)`, for the `r` with `∑ j ≠ a, (r / (e_j - r))² = 1` and `0 < r ≤ e_j / 2`,
+     and that they and `D*` are Lipschitz near `μ`, `D*` with a Lipschitz derivative (condition
+     (R)).
+   - **Worst case.** On a compact set `U` of instances with a unique best arm and of positive
+     Lebesgue measure, prove that the infimum over the `δ`-correct algorithms of the largest excess
+     on `U` is `(1/2) log b + O(1)`, for `δ ≤ 1/e`. Upper bound: D-tracking with a stopping rule
+     that compares explicit evidences, functions of the history and of `δ` that depend on neither
+     `U` nor `μ`, with `(K - 1) / δ`, has excess at most `(1/2) log b + C` on every compact set; an
+     evidence that does not depend on `δ` gives `log b + C`. Lower bound: for a prior on `U` with
+     density at most `B`, `∫ D* E_μ[τ] dπ ≥ b + (1/2) log b - log B - C`.
+   - **At one instance.** Prove that the infimum over the `δ`-correct algorithms of the excess at
+     `μ` stays bounded, uniformly on `U`; that the set of the `μ ∈ U` with excess at most
+     `(1/2) log b - x` has Lebesgue measure at most `C exp (-x)`; and that for algorithms at levels
+     `δ k → 0` the excess divided by `log b` has an upper limit at least `1/2` at almost every
+     instance, and a lower limit at least `1/2` when `∑ k, b k ^ (-ε) < ∞` for all `ε > 0`.
+   - **Fixed proportions and C-tracking.** With `G` a standard Gaussian vector and
+     `ϱ_j = w_j / (w_a + w_j)`, let `κ(μ) = E[max j ≠ a, √ϱ_j G_a + √(1 - ϱ_j) G_j]`, which is `0`
+     for two arms and positive for three or more. Prove that every `δ`-correct algorithm that pulls
+     the arms of a fixed sequence with counts `t w + o(√t)` has excess at least
+     `κ(μ) √(2 b) - o(√b)`, attained by an explicit stopping rule; that a data-independent sampling
+     rule, even one that depends on `μ` and `δ`, loses at least `κ̲(μ) √(2 b)` with a constant
+     `0 < κ̲ ≤ κ` for three or more arms; and that rules whose counts are the sums of the plug-in
+     proportions up to `√t v + o(√t)` lose the constant `E[max j ≠ a, Y_j - x_j(v)]`, with `Y` the
+     Gaussian vector above and `x(v)` linear in `v`. Instances: the C-tracking of [GK16] with
+     projections, constant `κ(μ)`; C-tracking with mixtures (item 1), a constant that is positive
+     for three or more arms.
+   - **Exponential families.** For a task with finitely many answers and arms in regular minimal
+     exponential families (Layer 1.3) with `d` real parameters in total, prove that D-tracking with
+     evidences that are mixtures of likelihood ratios, under a prior that charges small balls as the
+     volume does uniformly on bounded sets (one exists on every finite-dimensional normed space, for
+     instance from Cauchy laws), has excess at most `(d/2) log b + C` at every model with a single
+     correct answer that satisfies (R), and that (R) holds for the best arm in a one-parameter
+     family and for Gaussian thresholding at instances with no zero mean, where
+     `D* = 1 / (2 ∑ a, μ_a⁻²)`. Prove two lower bounds of order `√b`: for fixed proportions, when at
+     least two limits of alternatives share the optimal dual weights, with the constant given by the
+     Gaussian vector of their log-likelihood ratios; and for every `δ`-correct algorithm, when the
+     game has two optimal dual weights with different fluctuations, with the constant
+     `s / √(2 π D*)`, `s²` the variance of the difference of the mixed log-likelihood ratios.
+
 Generalization: arbitrary tasks, where [GK16] treats best arm identification; the rate `D*` of
 designs on any observation space, attained by one algorithm on every class of models on which a
 sequence of experts determines it, dominated or not, with these classes characterized (item 4),
 where Track-and-Stop has exponential families and `T*`; `D* = 1/T*` for every task on per-arm
-exponential families whose costs are lower semicontinuous, where [DS26, Corollary 6.21]
-treats best arm identification in one family.
+exponential families whose costs are lower semicontinuous, with a real or vector statistic, where
+[DS26, Corollary 6.21] treats best arm identification in one family; several correct answers for
+arms with any laws and any set of answers, where [DK19] has finitely many answers and exponential
+families (item 5); second-order terms for tasks on vector exponential families, where the sharp
+constants are proved for Gaussian best arm identification (item 6).
 
 ## Layer 6: Game-based, Top Two and Frank–Wolfe sampling rules
 
@@ -1295,6 +1486,13 @@ all runs. Check in particular:
   where $\mathrm{KL}(\mu_a,\cdot)$ is continuous with values in $[0,\infty]$, the bullet on
   weakly compact sets with $K$ the closure of the laws at the alternatives gives the
   finite-alphabet equality $D^*=1/T^*$ of EValues 6.4.
+- **Several correct answers:** at a model with a single correct answer `D_max = D*`, and the bounds
+  of Layer 5.5 are those of Layers 2.3 and 5.4; on the common tasks the limit of Layer 5.5 is that
+  of Sticky Track-and-Stop (Layer 5.3).
+- **Second-order terms:** `κ(μ) = 0` for two Gaussian arms, and the upper bound `(d/2) log b + C` of
+  Layer 5.6 and the first-order limits of Layer 5.2 agree at first order for the same task.
+- **Seeds:** with seeds of a Dirac law, the statements of Layer 5.5 are statements on the algorithms
+  of `Environment.bandit`.
 
 Compilation of the suggested signatures checks their types, not the truth of their admitted
 theorems or the completion of these milestones.
@@ -1344,9 +1542,9 @@ Section 4.6 describes the stack-of-rewards model.
   decision processes*, COLT 2002.
 - [EMM06] E. Even-Dar, S. Mannor and Y. Mansour, *Action elimination and stopping conditions for
   the multi-armed bandit and reinforcement learning problems*, JMLR 7 (2006).
-- [EVR26] *Answers to open questions in e-values and anytime-valid inference*, notes 01 to 55 and
-  the Lean library `EValuesResearch` of github.com/RemyDegenne/evalues_research, 2026; written and
-  refereed by AI agents. The EValues roadmap cites it in full.
+- [EVR26] *Answers to open questions in e-values and anytime-valid inference*, notes 01 to 72, the
+  e-values atlas and the Lean library `EValuesResearch` of github.com/RemyDegenne/evalues_research,
+  2026; written and refereed by AI agents. The EValues roadmap cites it in full.
 - [FJJR19] T. Fiez, L. Jain, K. Jamieson and L. Ratliff, *Sequential experimental design for
   transductive linear bandits*, NeurIPS 2019.
 - [FKV14] E. A. Feinberg, P. O. Kasyanov and M. Voorneveld, *Berge's maximum theorem for

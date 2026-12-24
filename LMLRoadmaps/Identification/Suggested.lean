@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.InformationTheory.KullbackLeibler.Basic
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.Tilted
+import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Martingale.Basic
 import Mathlib.Probability.Moments.MGFAnalytic
 import Mathlib.Probability.Moments.SubGaussian
@@ -823,5 +824,122 @@ theorem designRate_eq_inv_charTime_of_expFamily (task : IdentTask α (α → ℝ
   sorry
 
 end LearningTheDesign
+
+/-! ## Layers 0.6 and 5.5: seeds and several correct answers -/
+
+section SeveralAnswers
+
+variable {𝓢 : Type*} [MeasurableSpace 𝓢]
+
+/-- The stochastic bandit with seeds (Layer 0.6): at the start of every round the learner observes a
+seed of law `ρ`, independent of the past; the feedback of the arm `a` has law `ν a`, whatever the
+seeds are. -/
+def seededBandit (ρ : Measure 𝓢) [IsProbabilityMeasure ρ] (ν : Kernel α 𝓨) [IsMarkovKernel ν] :
+    Environment 𝓢 α 𝓨 :=
+  Environment.stationary ρ (ν.prodMkLeft 𝓢)
+
+/-- The expected number of rounds of an algorithm with seeds in the environment `env`. -/
+def seededExpectedStoppingTime (A : IdentAlg 𝓢 α 𝓨 ℐ) (env : Environment 𝓢 α 𝓨) : ℝ≥0∞ :=
+  ∫⁻ ω, ENat.toENNReal (A.stoppingTime IT.obs IT.action IT.feedback ω) ∂(trajMeasure A.alg env)
+
+namespace IdentTask
+
+variable (task : IdentTask α Θ ℐ 𝓨)
+
+/-- An algorithm with seeds is `δ`-correct when it stops: at every admissible model it stops with a
+wrong answer with probability at most `δ` (Layer 5.5). -/
+def IsSeededDeltaCorrect (ρ : Measure 𝓢) [IsProbabilityMeasure ρ] (A : IdentAlg 𝓢 α 𝓨 ℐ)
+    (δ : ℝ) : Prop :=
+  ∀ θ ∈ task.M, (stoppedHistMeasure A.alg (seededBandit ρ (task.ν θ)) A.stopSet ⊗ₘ A.output)
+    {p | p.1 ∈ A.stopSet ∧ p.2 ∉ task.correct θ} ≤ ENNReal.ofReal δ
+
+/-- The complexity at a model: the smallest expected number of rounds of a `δ`-correct algorithm
+with seeds of law `ρ` (Layer 5.5). -/
+def identComplexity (ρ : Measure 𝓢) [IsProbabilityMeasure ρ] (θ : Θ) (δ : ℝ) : ℝ≥0∞ :=
+  ⨅ (A : IdentAlg 𝓢 α 𝓨 ℐ) (_ : task.IsSeededDeltaCorrect ρ A δ),
+    seededExpectedStoppingTime A (seededBandit ρ (task.ν θ))
+
+/-- `D_max(θ) = ⨆ i, D*(θ, ¬i)`, the largest rate of designs of an answer (Layer 5.5). -/
+def maxRate (θ : Θ) : EReal :=
+  ⨆ i, designRate (fun a ↦ task.ν θ a) (task.altInstances i)
+
+/-- **The complexity with finitely many correct answers** (Layer 5.5) [EVR26, Note 59]: to first
+order it is `log (1/δ) / D_max(θ)`, for arms with any laws on any measurable space. -/
+theorem tendsto_identComplexity_div_log [Nonempty α] [MeasurableSingletonClass ℐ]
+    (ρ : Measure 𝓢) [IsProbabilityMeasure ρ] {θ : Θ} (hθ : θ ∈ task.M)
+    (hfin : (task.correct θ).Finite) :
+    Tendsto (fun δ ↦ task.identComplexity ρ θ δ / ENNReal.ofReal (log (1 / δ))) (𝓝[>] 0)
+      (𝓝 (task.maxRate θ).toENNReal⁻¹) :=
+  sorry
+
+/-- The rate of the blocks of shape `r` at `θ` against the models of `Λ`. -/
+def blockRate (θ : Θ) (r : α → ℕ) (Λ : Set Θ) : EReal :=
+  designRate (fun _ : Unit ↦ designLaw (fun a ↦ task.ν θ a) r)
+    ((fun θ' _ ↦ designLaw (fun a ↦ task.ν θ' a) r) '' Λ)
+
+/-- The function `ω(θ, s)` of Layer 5.5, for a countable set of answers: an answer and a design are
+drawn at random, and a set of models is dangerous for them when the answer is wrong at all of them
+and the blocks of the design do not reject it at the speed `s`. -/
+def dangerProb (θ : Θ) (s : ℝ) : ℝ≥0∞ :=
+  ⨅ (P : Measure (ℐ × {r : α → ℕ // r ≠ 0})) (_ : IsProbabilityMeasure P),
+    ⨆ (Λ : Set Θ) (_ : Λ ⊆ task.M) (_ : Λ.Nonempty),
+      P {p | Λ ⊆ task.alt p.1 ∧
+        task.blockRate θ p.2.1 Λ < ((s * (∑ a, p.2.1 a : ℕ) : ℝ) : EReal)}
+
+/-- The rate `D_rand(θ)` with a randomized answer (Layer 5.5). -/
+def randRate (θ : Θ) : ℝ≥0∞ :=
+  ⨅ (s : ℝ) (_ : 0 < s) (_ : 0 < task.dangerProb θ s), ENNReal.ofReal s
+
+/-- **The lower bound for every set of answers**, finite or not, of correct answers (Layer 5.5)
+[EVR26, Note 59]. -/
+theorem inv_randRate_le_liminf_identComplexity_div_log [Nonempty α] [Countable ℐ]
+    [MeasurableSingletonClass ℐ] (ρ : Measure 𝓢) [IsProbabilityMeasure ρ] (θ : Θ) :
+    (task.randRate θ)⁻¹ ≤
+      liminf (fun δ ↦ task.identComplexity ρ θ δ / ENNReal.ofReal (log (1 / δ))) (𝓝[>] 0) :=
+  sorry
+
+/-! ## Layer 5.6: second-order terms -/
+
+/-- The excess `D* E_θ[τ] - log (1/δ)` of an algorithm at a model, with `D* = 1 / T*(θ)`
+(Layer 5.6). -/
+def excess (A : IdentAlg Unit α 𝓨 ℐ) (δ : ℝ) (θ : Θ) : EReal :=
+  ((task.gameValue θ * expectedStoppingTime A (Environment.bandit (task.ν θ)) : ℝ≥0∞) : EReal) -
+    ((log (1 / δ) : ℝ) : EReal)
+
+end IdentTask
+
+/-- Best arm identification with Gaussian arms of variance one. -/
+abbrev gaussianBai (α : Type*) [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α] :
+    IdentTask α (α → ℝ) α ℝ :=
+  baiTask (productBandit fun _ m ↦ gaussianReal m 1) id
+
+/-- **The smallest worst-case excess for the best Gaussian arm** (Layer 5.6) [EVR26, Note 67]: on a
+compact set of instances with a unique best arm and of positive Lebesgue measure, it is
+`(1/2) log log (1/δ) + O(1)`. -/
+theorem exists_iInf_iSup_excess_mem_Icc [Nontrivial α] {U : Set (α → ℝ)} (hU : IsCompact U)
+    (hU0 : MeasureTheory.volume U ≠ 0)
+    (hUM : U ⊆ (gaussianBai α).M) :
+    ∃ C : ℝ, ∀ δ : ℝ, 0 < δ → δ ≤ exp (-1) →
+      (⨅ (A : IdentAlg Unit α ℝ α) (_ : (gaussianBai α).IsDeltaCorrectOnStop A δ),
+        ⨆ μ ∈ U, (gaussianBai α).excess A δ μ) ∈
+      Set.Icc ((log (log (1 / δ)) / 2 - C : ℝ) : EReal)
+        ((log (log (1 / δ)) / 2 + C : ℝ) : EReal) :=
+  sorry
+
+/-- The share `w_j / (w_a + w_j)` of a rival `j` of the best arm `a`. -/
+def rivalShare (w : α → ℝ) (a j : α) : ℝ := w j / (w a + w j)
+
+/-- The constant `κ` of the term of order `√(log (1/δ))` that fixed proportions `w` lose, for
+Gaussian arms with best arm `a` (Layer 5.6). -/
+def kappa (w : α → ℝ) (a : α) : ℝ :=
+  ∫ g, ⨆ j : {j // j ≠ a}, (√(rivalShare w a j) * g a + √(1 - rivalShare w a j) * g j)
+    ∂Measure.pi fun _ : α ↦ gaussianReal 0 1
+
+/-- The constant is positive exactly for three arms or more (Layer 5.6). -/
+theorem kappa_pos_iff [Nontrivial α] {w : α → ℝ} (hw : ∀ a, 0 < w a) (a : α) :
+    0 < kappa w a ↔ 3 ≤ Fintype.card α :=
+  sorry
+
+end SeveralAnswers
 
 end LMLRoadmaps.Identification

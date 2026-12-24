@@ -73,7 +73,10 @@ targets here:
   `martingale_predictorLikelihoodRatio` and `integral_predictorLikelihoodRatio`
   (`Probability/Martingale/LikelihoodRatio.lean`) as the case of a finite alphabet and
   observations of one law independent of the past of the likelihood ratios of sequential
-  predictors.
+  predictors; EValues 6.1: the formulas of the rate for countable alphabets and for nulls whose
+  generalized null laws are products, as cases of the infimum over the i.i.d. saturation; EValues
+  6.4: the design rate on finite and countable alphabets, as cases of the infimum over the
+  saturation of the set of instances.
 
 ## Conventions
 
@@ -114,7 +117,7 @@ targets here:
 | Layer | Content | Prerequisites | Unblocks |
 | --- | --- | --- | --- |
 | 0 | Generalizations that new work builds on | merged LMLExplore code; EValues 0.1, 0.5, 0.6, 1.1, 3.2, 3.3, 4.5, 6.1 for the e-values targets | Identification 1.1, 1.4, 2.1, 4, 5, 6, 7, 9.1; Bandits 6.3–6.6, 7, 8.2–8.5, 9, 10; ReinforcementLearning 6, 8–12, 23; EValues 1.1, 1.3, 3.6, 4.4, 5.3, 6.1–6.4 |
-| 1 | Consolidation of finished developments | Layer 0 targets as listed; Identification 0.5, 1.1, 3.6, 5.4; ReinforcementLearning 0.6, 8.1; EValues 0.1, 0.2, 1.2, 1.4, 5.3, 6.1, 6.4, 7, 8; Bandits 4.4 | Identification 3.6, 4.2, 4.4, 5.2–5.3, 7, 8.1–8.2; Bandits 4.5, 6.4, 7.2–7.4, 8.4; ReinforcementLearning 1.4–1.5, 9.4, 10, 12.2; EValues 6.1, 6.3, 6.4 |
+| 1 | Consolidation of finished developments | Layer 0 targets as listed; Identification 0.5, 0.6, 1.1, 3.6, 5.1, 5.4, 5.5; ReinforcementLearning 0.6, 8.1; EValues 0.1, 0.2, 1.1, 1.2, 1.4, 5.3, 6.1, 6.4, 7, 8; Bandits 4.4 | Identification 3.6, 4.2, 4.4, 5.2–5.3, 5.5, 7, 8.1–8.2; Bandits 4.5, 6.4, 7.2–7.4, 8.4; ReinforcementLearning 1.4–1.5, 9.4, 10, 12.2; EValues 4.6, 5.6, 6.1, 6.3, 6.4, 6.6, 9.3, 10 |
 | 2 | Material Tau Ceti provides | merged LMLExplore code | none |
 
 ## Layer 0: Generalizations that new work builds on
@@ -911,6 +914,111 @@ targets here:
       own, which both bounds call.
     - Why: one bound proved for a log-radius independent of the direction, when the proof works
       for every law of (log-radius, direction).
+42. **The laws of the tables of a design.** Prerequisite: EValues 6.4.
+    - In `EValues/BipolarRate/Design/`, state for any measures of the sources, not only probability
+      measures, that `designLaw` is the only measure with the given masses of the boxes, is monotone
+      in the instance, scales as `c ^ (∑ a, n a)`, and is invariant under the permutations of the
+      observations of a source; give the laws of one and of two entries; and state that the blocks
+      of a design read in one infinite table are independent with law `designLaw`. Derive the law of
+      the blocks of `designBlockEquiv` in a finite table from the last statement.
+    - Why: the proofs on designs read blocks of a table in several files, each with its own
+      indexing.
+    - Unblocks: EValues 6.4 (the saturation of designs), Identification 5.5.
+43. **The filtration of a run in the array model, and Wald's identity for one source.**
+    Prerequisite: Identification 0.6.
+    - Define the filtration of a run in the array model, generated at time `t` by the seeds up to
+      `t` and the history of `t` rounds, prove that its stopping times and the variables known at
+      them satisfy `Bandits.ArrayModel.IsStoppedVar`, and restate the lemmas on `IsStoppedVar` with
+      it. State the product of densities along the entries that a run reads, and Wald's identity for
+      a function of the observations of one source at a stopping time of finite mean, of which the
+      identities of Identification 0.3 for finite arms are sums.
+    - Why: `IsStoppedVar` is a hypothesis that each user proves by hand, when it is measurability
+      for a filtration.
+44. **The i.i.d. saturation beyond countable nulls.** Prerequisite: EValues 6.1.
+    - State that a measure `R` with `R s ≤ liminf (P i s)` for every measurable `s`, along any
+      filter, is in the i.i.d. saturation when the `P i` are in the null, through the same property
+      of finite products; `mem_iidSaturation_range_cond` and `pointwiseClosure_subset_iidSaturation`
+      become its cases. State the saturation, the effective null and the rate along a measurable
+      embedding, for nulls of mass at most `1`.
+    - Why: two closures proved separately, each a lower setwise limit.
+45. **The Krichevsky–Trofimov mixture as a law of words, with sharp constants.**
+    - In `InformationTheory/KrichevskyTrofimov.lean`, state that `krichevskyTrofimovMixture` is a
+      law on the words of each length, indexed by any finite type, and prove the bound of
+      `pow_mul_one_sub_pow_le_two_mul_sqrt_mul_integral_betaMeasure` with the factor `√(π (n + 1))`
+      in place of `2 √n`, for every `n`. It implies the present bound for `n ≥ 4`; the three other
+      cases remain a computation. Derive from it the regret of the universal portfolio on two assets
+      of OnlineLearning 11.2.
+    - Why: words with one letter only have the factor `√(π n)` to first order, so the constant `√π`
+      is sharp, and the present statement needs `n ≥ 1`.
+    - Unblocks: EValues 4.6, 5.6.
+46. **Asymptotic independence from pairwise independent variables.**
+    - In `Probability/Independence/Pairwise.lean`, state that for pairwise independent random
+      variables `Y i` with values in finite types and an event `A`, the mean of
+      `|P(A | Y i) - P(A)|` tends to `0` along the cofinite filter, and derive
+      `tendsto_measureReal_inter_sub_mul_of_pairwise` from it.
+    - Why: the statement for events is the case of indicators.
+47. **The smallest size of a test through the filtration of the observations.**
+    - In `EValues/BipolarRate/Stein.lean`, state that for laws of sequences, i.i.d. or not,
+      `minTestSize` of the laws of the first `n` terms is the infimum over the events of time `n` of
+      `Filtration.piLT` with power at least `β`, and use it in the converse and in the achievability
+      of the Stein lemma.
+    - Why: the exponents of tests for dependent observations use the same quantity.
+    - Unblocks: EValues 10.2.
+48. **The time to reach a level, on one path.**
+    - In `Probability/Process/LevelCrossing.lean`, complete
+      `limsup_toENNReal_hittingAfter_div_log_le` with the lower bound: if
+      `limsup (1/n) log (E n) ≤ L` on a path, then `liminf τ_α / log (1/α) ≥ 1/L` for the first time
+      `τ_α` at which `E` reaches `1/α`; and with the limit `1/d` when `(1/n) log (E n) → d` in
+      `[0, ∞]`. Derive from it the almost sure limits of the e-values files.
+    - Why: the lower bound is proved again for each e-process.
+    - Unblocks: EValues 10.
+49. **The algorithm that learns the design, with any rule for the choice of the expert.**
+    Prerequisites: Identification 0.6, 5.5.
+    - In `Identification/DesignLearning/`, restate the run lemmas, the correctness, the growth of
+      the products and the bound on the expected stopping time for a decision rule, a measurable
+      choice of the expert of each round among those admitted, and for a measurable space of
+      answers. `designLearning` is the case of the largest estimate, and the algorithms of
+      Identification 5.5 are other cases.
+    - Why: the proofs use the choice of the expert only through the rounds in which it is good.
+50. **C-tracking as tracking of the sums of targets.** Prerequisite: Identification 5.1.
+    - In `Identification/CTracking.lean`, state the tracking bound and the convergence of the
+      proportions for the rule that follows the sums of any targets in the simplex, and derive
+      `cTracking` as the case of the mixtures with the uniform allocation, with the asymptotics of
+      its exploration rate.
+    - Why: the plug-in rule of [GK16] projects its targets and the rules of Identification 5.6 use
+      other ones, with the same index and the same proofs.
+51. **Bets on fixed designs from a round on a table.** Prerequisites: 1.42, EValues 6.4.
+    - In `EValues/BipolarRate/Design/`, state publicly that a round on a table with a payoff in
+      `[δ, B]`, `δ > 0`, restarted `m` times and read in the table of a design, is an e-variable of
+      this design with nearly `m` times its expected logarithm. Derive the private lemmas of
+      `Identification/Task/Expert/OfAlgorithm.lean` that build the experts of
+      `exists_isExpert_determinesDesignRate_of_isDeltaCorrectOnStop` as the case of the round of an
+      identification algorithm.
+    - Why: the construction concerns designs, and change detection on several streams uses it too.
+    - Unblocks: EValues 9.3.
+52. **The effective null of a compact null.** Prerequisite: EValues 1.1.
+    - In `EValues/EffectiveSet/`, describe the effective null of a null `{κ k | k ∈ K}`, with `K`
+      compact Hausdorff and `κ k s` continuous in `k` for every measurable `s`, as the measures
+      below a mixture of the `κ k`, and derive `mem_effectiveSet_range_iff` from the case of a
+      finite `K`; state the case of a null that is compact in total variation, with its `n`-sample
+      versions.
+    - Why: finite nulls are the finite case of the same minimax argument.
+53. **The one-step condition of a test supermartingale at almost every past.**
+    - In `EValues/TestSupermartingale/`, state for a supermartingale for `Filtration.piLT` under the
+      i.i.d. law of `μ` that `∫⁻ y, M (n + 1) (update ω n y) ∂μ ≤ M n ω` for almost every `ω` under
+      the i.i.d. law of every `Q ≪ μ`, on every measurable space, with equality for a martingale,
+      and the converse construction of a test supermartingale almost surely equal to a process with
+      this property. Derive `IsENNSupermartingale.lintegral_update_le_of_infinitePi`, at the pasts
+      of positive probability, from it.
+    - Why: the present statement is empty for laws without atoms.
+    - Unblocks: EValues 6.6.
+54. **Two elementary inequalities with their full range.**
+    - Replace `Real.log_one_add_le_sub_sq_div_four` (`Analysis/SpecialFunctions/Log/Basic.lean`) by
+      `log (1 + y) ≤ y - y² / (2 (1 + Y))` for `-1 < y ≤ Y` and `0 ≤ Y`, of which it is the case
+      `Y = 1`. State Hoeffding's inequality for one tail of the empirical mean of a bounded
+      variable, with the constant `1`, and derive the two-sided
+      `measureReal_le_abs_sum_sub_integral_le` from it.
+    - Why: users with other ranges prove the inequality again.
 
 ## Layer 2: Material Tau Ceti provides
 
